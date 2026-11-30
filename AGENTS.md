@@ -3,7 +3,7 @@
 ## What this repo is
 
 - `izmir-open-data-js` v2.2.0: single-package TypeScript ESM library + CLI + MCP server wrapping the Izmir Büyükşehir Belediyesi open-data APIs. No monorepo.
-- `package.json` `"type": "module"`, Node >= 18. Published package ships only `dist/`; `main`/`types` are `dist/index.js` / `dist/index.d.ts`. `dist/` is generated and gitignored. `prepublishOnly` runs `npm run build`.
+- `package.json` `"type": "module"`, docs target Node >= 18 (see engine caveat below). Published package ships only `dist/`; `main`/`types` are `dist/index.js` / `dist/index.d.ts`. `dist/` is generated and gitignored. `prepublishOnly` runs `npm run build`.
 - Three shipped entrypoints:
   - Library `IzmirAPI` from `src/index.ts` (`dist/index.js`).
   - CLI `izmir-cli` from `src/cli/index.ts` (`dist/cli/index.js`); commands `get <dataset_id>`, `search <query>`, `datastore <resource_id>`. Homebrew formula also installs `izmir` alias. `izmir-cli --version` is hardcoded `2.0.0`, independent of package version.
@@ -30,28 +30,30 @@
   - Add a new endpoint: create `src/endpoints/x.ts`, in `src/index.ts` `import`, `public readonly x;`, `this.x = x(this.client);`, add tests in `tests/`, keep TypeScript types. No registry list; MCP `getEndpoints()` discovers methods dynamically.
   - `docs/ENDPOINTS.md` lists methods; `docs/CLI.md`, `docs/MCP.md`, `docs/EXAMPLES.md`, `docs/specs/`, `tests/README.md` are reference docs. README.md (Turkish) + README.en.md.
 - `src/client.ts` `IzmirClient`: `get`, `getCKAN`, `getCKANDump`, `getCSV`; `src/common/`: `cache/memoryCache`, `retry/retryMiddleware`, `types`, `utils/{dateUtils,geojson}`.
-- `src/cli/index.ts`: `commander`, `cli-table3`, `picocolors`; `dataset_id` / `resource_id` regex-validated; prints first 6 columns. `src/mcp/index.ts`: `Server` + `StdioServerTransport`; `call_endpoint` passes `args` array; blocked names `__proto__`, `constructor`, `prototype`, `client`, `cache`, `clearCache`; own-property checks. `Formula/` is a Homebrew tap formula pinned to an npm tarball `url`+`sha256`, not built by `npm run build`.
+- One endpoint bypasses `IzmirClient`: `eshot.scrapEshotSiraliDurakListesi` POSTs to `https://www.eshot.gov.tr`, scrapes HTML with `cheerio`, swallows failures as `[]`, and gets no cache/retry. It is covered only by the live integration suite, not `tests/api.test.ts`.
+- `src/cli/index.ts`: `commander`, `cli-table3`, `picocolors`; `dataset_id` / `resource_id` regex-validated; prints first 6 columns. `src/mcp/index.ts`: `Server` + `StdioServerTransport`; `call_endpoint` passes `args` array; blocked names `__proto__`, `constructor`, `prototype`, `client`, `cache`, `clearCache`; own-property checks. `Formula/` is a Homebrew tap formula pinned to a specific npm tarball `url`+`sha256`, independent of `package.json`; update `url`/`sha256` and `Formula/README.md` together, and do not expect `npm run build` to touch it.
 
 ## Client behavior
 
 - Defaults: `baseUrl https://openapi.izmir.bel.tr/api/`; `ckanBaseUrl https://acikveri.bizizmir.com/api/3/action/`; `ckanDumpBaseUrl https://acikveri.bizizmir.com/datastore/dump/`. No auth; upstream may rate-limit.
-- `get(path)`: strip leading `/`, reject `..` and `scheme:` (SSRF / path traversal); `GET`; `!res.ok` -> `API response error: <status>`; JSON. `getCKAN(action, params)`: strip leading `/` from action, reject `..`/scheme, drop `null`/`undefined`, JSON-stringify object params, unwrap `success` -> `result`, error `error.message`. `getCKANDump(resourceId)`: `encodeURIComponent`, `?format=json`. `getCSV(url, delimiter=';')`; CSV header prototype-pollution keys (`__proto__`,`constructor`,`prototype`, empty) skipped; number coercion.
+- `get(path)`: strip leading `/`, reject `..` and `scheme:` (SSRF / path traversal); `GET`; `!res.ok` -> `API response error: <status>`; JSON. `getCKAN(action, params)`: strip leading `/` from action, reject `..`/scheme, drop `null`/`undefined`, JSON-stringify object params, unwrap `success` -> `result`, error `error.message`. `getCKANDump(resourceId)`: `encodeURIComponent`, `?format=json`. `getCSV(url, delimiter=';')` takes an absolute URL with no host/scheme validation (do not pass untrusted URLs); CSV header prototype-pollution keys (`__proto__`,`constructor`,`prototype`, empty) are skipped; number coercion.
 - Browser vs Node: `isBrowser = typeof window !== 'undefined'`; CKAN + dump use JSONP (`fetch-jsonp`, `callback`, timeouts 10s/30s) in browser, `fetch` in Node. Library is ESM for Node >= 18 and browsers.
 - Cache: off unless `cache` passed; `cache: true` -> `MemoryCache` (TTL 300_000 ms / 5 min, max 500, FIFO evict); `MemoryCacheOptions { defaultTtlMs, maxItems }`; custom `CacheProvider`. Keys `GET:`/`CKAN:`/`DUMP:`/`CSV:`. `clearCache()`. Not persisted.
 - Retry: off unless `retry` passed; `retry: true` or `RetryConfig`; `executeWithRetry`; defaults `retries 3`, `baseDelayMs 300`, `maxDelayMs 3000`, `jitter true`, `statusCodes [408,429,500,502,503,504]`, transient network phrases; `retry:false`. Applied to `get`, `getCKAN`, `getCKANDump`, `getCSV`. `DEFAULT_RETRY_CONFIG` exported.
 
 ## Code style and language
 
-- ESM; `moduleResolution: Node`; `target ES2020`; `strict: true`; relative TS imports use `.js` extension (`./client.js`, `../client.js`); build emits `.js` + `.d.ts`. No `engines` pin, but Node >= 18 required.
+- ESM; `moduleResolution: Node`; `target ES2020`; `strict: true`; relative TS imports use `.js` extension (`./client.js`, `../client.js`); build emits `.js` + `.d.ts`. No `engines` pin; Node >= 18 is documented, not enforced (see engine caveat).
 - Prettier (`plugin:prettier` + `eslint-plugin-prettier`): `printWidth 120`, `tabWidth 4`, `singleQuote false`, `semi true`, `trailingComma all`, `endOfLine auto`. Code is 4-space. `.editorconfig` says `indent_size = 2`, but Prettier config governs TS; don't reformat to 2. `.markdownlint.json`; `.gitattributes` LF; `.gitignore`.
 - Project language is Turkish: comments, JSDoc, error strings (`Geçersiz veya güvensiz istek yolu`, `API response error`, `CKAN Hatası`, ...), test names, docs. Upstream API field names are Turkish (`Eczane.Adi`, `Eczane.Telefon`, `LokasyonX`/`LokasyonY`, `BOYLAM`/`ENLEM`, `kayitlar`, `onemliyer`, `HAT_NO`, `HAT_ADI`, `ILCE`, `TARIH`, ...); don't rename.
-- Runtime deps: `@modelcontextprotocol/sdk`, `cheerio`, `cli-table3`, `commander`, `fetch-jsonp`, `picocolors`. Dev: `typescript`, `vitest`, `@vitest/*`, `eslint*`, `prettier`, `@types/*`, `dotenv`. No `tsx` direct dep.
+- Runtime deps: `@modelcontextprotocol/sdk`, `cheerio`, `cli-table3`, `commander`, `fetch-jsonp`, `picocolors`.
+- Node engine caveat: `package.json` has no `engines` field and docs/CI mention Node >= 18, but installed `commander@15` declares `>=22.12` and `cheerio@1.2` declares `>=20.18`. `npm ci` only warns on older Node, so do not assume Node 18 actually works.
 
 ## Testing conventions
 
 - Vitest `tests/**/*.test.ts`, `environment node`, `testTimeout 30000`, `setupFiles: ['dotenv/config', './tests/setup.ts']`. `tests/setup.ts` polyfills `globalThis.File`. `tests/globals.d.ts`. `tsconfig.test.json`.
 - Unit tests are offline: mock global `fetch` (`vi.stubGlobal`, `vi.fn`, `vi.unstubAllGlobals`, `vi.restoreAllMocks`, `vi.clearAllMocks`, `mockResolvedValue`/`mockImplementation`, `mockResolvedValueOnce`). `tests/helpers/mockFetch.ts` `installMockFetch`. `tests/helpers/retry.ts` `withRetry`/`withTimeout`. Fetch contract: `{ ok, status, json }` (+ `text` for CSV); CKAN expects `{ success, result }` / `{ success:false, error.message }`.
-- `tests/api.test.ts`: `IzmirClient` URL/errors + route contract calling every endpoint method with mocked fetch (unit + CKAN variants). `tests/ckan.test.ts`, `tests/new_modules.test.ts`, `tests/roadmap_v210.test.ts`, `tests/security.test.ts` (CSV prototype pollution, SSRF, path traversal, CKAN action, resource id encoding), `tests/integration/` live. `tests/README.md`.
+- `tests/api.test.ts`: `IzmirClient` URL/errors + a hand-maintained route-contract list of endpoint calls with mocked fetch. New endpoint methods are not auto-discovered; add a call there manually. `tests/ckan.test.ts`, `tests/new_modules.test.ts`, `tests/roadmap_v210.test.ts`, `tests/security.test.ts` (CSV prototype pollution, SSRF, path traversal, CKAN action, resource id encoding), `tests/integration/` live. `tests/README.md`.
 - Add tests under `tests/`, `*.test.ts`. Coverage excludes `src/index.ts`. `npm test` excludes `tests/integration/**`. `LIVE_API_TESTS` must be exactly `1`.
 - Anti-slop for docs/tests: no hyperbolic adjectives ("seamless", "revolutionary", "blazingly fast", etc.; CI forbids marketing words in `README.md`), no emojis in comments/docs, no fabricated metrics, declarative sentences ending in periods, no em-dash `—` in `README.md`. `CONTRIBUTING.md`.
 
