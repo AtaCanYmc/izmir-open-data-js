@@ -6,7 +6,7 @@
 
 ## Gereksinimler
 
-- Node.js 18 veya üzeri.
+- Node.js 22.12 veya üzeri.
 - `npm ci` ile kurulmuş proje bağımlılıkları.
 - Örneklerin sorguladığı belediye servislerine ağ erişimi.
 - TypeScript betiklerini çalıştırmak için `tsx`. Paket doğrudan `tsx` bağımlılığı içermez; `npx --yes tsx` gerektiğinde aracı indirir.
