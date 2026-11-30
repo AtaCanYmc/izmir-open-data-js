@@ -15,6 +15,8 @@
 
 [Türkçe](README.md) | [English](README.en.md) | [Canlı Tanıtım Ekranı](https://atacanymc.github.io/izmir-open-data-js/)
 
+[![izmir-open-data-js tanıtım videosu: 40 saniyede 35 servis, 260+ veri seti, tek şehir.](https://img.youtube.com/vi/YiMzMLCQuxw/maxresdefault.jpg)](https://youtu.be/YiMzMLCQuxw)
+
 ---
 
 ## İçindekiler

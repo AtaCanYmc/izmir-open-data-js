@@ -15,6 +15,8 @@ TypeScript and JavaScript client SDK, terminal CLI utility, and Model Context Pr
 
 [English](README.en.md) | [Türkçe](README.md) | [Live Showcase Site](https://atacanymc.github.io/izmir-open-data-js/)
 
+[![izmir-open-data-js launch video: 35 services, 260+ datasets, one city in 40 seconds.](https://img.youtube.com/vi/YiMzMLCQuxw/maxresdefault.jpg)](https://youtu.be/YiMzMLCQuxw)
+
 ---
 
 ## Table of Contents

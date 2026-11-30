@@ -33,6 +33,7 @@ ehthumbs.db
 
 # Documentation build output
 docs/api/
+brag-output/
 
 # Logs
 npm-debug.log*
