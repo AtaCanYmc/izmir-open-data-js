@@ -40,37 +40,9 @@ TypeScript and JavaScript client SDK, terminal CLI utility, and Model Context Pr
 
 The package provides a unified client layer across application runtimes, terminal users, and autonomous LLM agents. The underlying client engine relies on native `fetch` in Node.js environments and switches automatically to JSONP in browser contexts to bypass CKAN cross-origin constraints.
 
-```mermaid
-flowchart TD
-    subgraph Consumers["Client and Consumer Layer"]
-        Apps["Node.js and Web Applications"]
-        CLI["izmir-cli (Terminal Interface)"]
-        LLM["AI Agents / Claude Desktop (izmir-mcp)"]
-    end
+![System architecture connecting applications, CLI, and MCP clients through the core client to municipal web, CKAN, GIS, and CSV services.](docs/diagrams/architecture-en.svg)
 
-    subgraph Core["Core Package (izmir-open-data-js)"]
-        API["IzmirAPI Client"]
-        Client["IzmirClient (HTTP and JSONP Engine)"]
-        Modules["Service Modules (eshot, eczaneler, bisim, izsu, metro, otopark)"]
-    end
-
-    subgraph Upstream["İzmir Open Data Infrastructure"]
-        OpenAPI["Municipal Web Services (acikveri.bizizmir.com)"]
-        CKAN["CKAN Datastore API (api/3/action)"]
-        CBS["GIS Spatial Web Services"]
-        CSV["Batch CSV Datasets"]
-    end
-
-    Apps -->|"Import"| API
-    CLI -->|"Command Execution"| API
-    LLM -->|"stdio JSON-RPC"| API
-    API --> Modules
-    Modules --> Client
-    Client -->|"HTTPS GET / Fetch"| OpenAPI
-    Client -->|"Datastore Queries"| CKAN
-    Client -->|"REST / JSONP"| CBS
-    Client -->|"CSV Stream Parsing"| CSV
-```
+Editable diagram source: [architecture-en.html](docs/diagrams/architecture-en.html).
 
 ---
 

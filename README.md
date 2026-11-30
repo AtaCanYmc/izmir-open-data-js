@@ -40,37 +40,9 @@
 
 Kütüphane; uygulama kodları, komut satırı kullanıcıları ve yapay zeka ajanları için ortak bir istemci katmanı sunar. İstemci motoru Node.js üzerinde yerel `fetch` API'sini, tarayıcı ortamlarında ise CKAN kısıtlamalarını aşmak için JSONP mekanizmasını kullanır.
 
-```mermaid
-flowchart TD
-    subgraph Consumers["İstemci ve Tüketici Katmanı"]
-        Apps["Node.js ve Web Uygulamaları"]
-        CLI["izmir-cli (Terminal Arayüzü)"]
-        LLM["AI Ajanları / Claude Desktop (izmir-mcp)"]
-    end
+![İzmir Açık Veri JS uygulamalarını, CLI'ı ve MCP istemcilerini çekirdek istemci ile belediye veri servislerine bağlayan sistem mimarisi.](docs/diagrams/architecture-tr.svg)
 
-    subgraph Core["Çekirdek Kütüphane (izmir-open-data-js)"]
-        API["IzmirAPI İstemcisi"]
-        Client["IzmirClient (HTTP ve JSONP Motoru)"]
-        Modules["Servis Modülleri (eshot, eczaneler, bisim, izsu, metro, otopark)"]
-    end
-
-    subgraph Upstream["İzmir Büyükşehir Belediyesi Açık Veri Altyapısı"]
-        OpenAPI["Belediye Web Servisleri (acikveri.bizizmir.com)"]
-        CKAN["CKAN Datastore API (api/3/action)"]
-        CBS["CBS Coğrafi Veri Servisleri"]
-        CSV["Toplu Veri Setleri"]
-    end
-
-    Apps -->|"Import"| API
-    CLI -->|"Komut Yürütme"| API
-    LLM -->|"stdio JSON-RPC"| API
-    API --> Modules
-    Modules --> Client
-    Client -->|"HTTPS GET / Fetch"| OpenAPI
-    Client -->|"Datastore Sorguları"| CKAN
-    Client -->|"REST / JSONP"| CBS
-    Client -->|"CSV Akış Çözümleme"| CSV
-```
+Düzenlenebilir diyagram kaynağı: [architecture-tr.html](docs/diagrams/architecture-tr.html).
 
 ---
 
