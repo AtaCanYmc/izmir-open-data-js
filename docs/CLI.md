@@ -2,7 +2,7 @@
 
 # CLI Kullanım Kılavuzu
 
-`izmir-open-data-js`, İzmir Büyükşehir Belediyesi Açık Veri Portalı verilerini doğrudan terminal üzerinden sorgulamak ve ASCII tabloları halinde listelemek için `izmir-cli` ikili dosyasını sunar.
+`izmir-open-data-js`, İzmir Büyükşehir Belediyesi Açık Veri Portalı verilerini terminalden sorgulamak için `izmir-cli` komutunu sunar. Komutlar varsayılan olarak tablo yazar; `--format json` ile API yanıtını eksiksiz JSON olarak stdout'a aktarır.
 
 ---
 
@@ -43,15 +43,29 @@ npx izmir-cli get <dataset_id>
 
 ---
 
-## Komut ve Parametre Referansı
+## Komutlar
 
 | Komut | Parametre | Açıklama |
 | --- | --- | --- |
-| `get` | `<dataset_id>` | Belirtilen veri seti kimliğine ait kayıtları çeker ve terminal tablosunda listeler. |
-| `search` | `<query> [-l limit]` | Portaldaki 260+ veri setini arar ve kaynak sayılarıyla birlikte listeler. |
-| `datastore` | `<resource_id> [-l limit] [-q query]` | Herhangi bir CKAN Datastore UUID'sinden canlı kayıtları çeker ve tablolar. |
-| `--help` | - | Komut satırı kullanım kılavuzunu ve mevcut seçenekleri gösterir. |
-| `--version` | - | Yüklü paket sürümünü görüntüler. |
+| `get` | `<dataset_id> [--format table\|json]` | Veri setini çeker ve tabloda veya JSON olarak gösterir. |
+| `search` | `<query> [-l limit] [--offset number] [--format table\|json]` | CKAN kataloğunda arama yapar. |
+| `datastore` | `<resource_id> [-l limit] [--offset number] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--format table\|json]` | CKAN Datastore kaynağını filtreleyip sıralar ve sayfalar. `--filter` birden fazla kez kullanılabilir. |
+
+## Seçenekler
+
+| Seçenek | Kapsam | Varsayılan | Açıklama |
+| --- | --- | --- | --- |
+| `-f, --format <format>` | `get`, `search`, `datastore` | `table` | `table` veya `json`. JSON yanıtı stdout'a, hata mesajları stderr'e yazılır. |
+| `-l, --limit <number>` | `search`, `datastore` | `10` | Döndürülecek en fazla sonuç veya kayıt sayısı. Pozitif tam sayı olmalıdır. |
+| `--offset <number>` | `search`, `datastore` | `0` | Sonuç kümesindeki başlangıç indeksi. Sıfır veya pozitif tam sayı olmalıdır. |
+| `-q, --query <string>` | `datastore` | - | CKAN Datastore tam metin araması. |
+| `--filter <field=value>` | `datastore` | - | Alan filtresi. Birden çok alan için tekrarlanabilir. Değer `=` karakteri içerebilir. |
+| `--fields <field,...>` | `datastore` | - | Döndürülecek virgülle ayrılmış alan adları. |
+| `--sort <field [direction]>` | `datastore` | - | CKAN sıralama ifadesi, örneğin `ADI asc`. |
+| `-h, --help` | Tümü | - | Komut veya seçenek yardımını gösterir. |
+| `--version` | CLI | - | CLI sürümünü gösterir. |
+
+Geçersiz girdi, sayısal seçenek veya başarısız API isteği sıfırdan farklı çıkış kodu üretir. Hata açıklaması stderr'e yazılır. Başarılı boş sonuçlar hata sayılmaz. JSON modunda sonuç boş liste veya boş `results`/`records` alanı olsa da stdout geçerli JSON olarak kalır.
 
 ---
 
@@ -98,10 +112,34 @@ Belirli bir CKAN Resource UUID'sinden doğrudan kayıtları listelemek için:
 npx izmir-cli datastore d87de3c1-9bc0-4a8c-842a-90cd2a30d03a -l 5
 ```
 
+## JSON ve Shell Pipeline Kullanımı
+
+JSON biçimi her komutun tam sonuç nesnesini korur. `get` upstream veri yanıtını değiştirmeden yazar. `search` CKAN paket arama sonucunu, `datastore` kayıtlar, alan tanımları ve sayfalama bilgilerini içeren Datastore sonucunu yazar. CKAN istemcisi API'nin `result` alanını döndürür; JSON çıktısı HTTP zarfını içermez. Tablo görünümündeki sütun ve hücre kısaltmaları JSON çıktısına uygulanmaz.
+
+Arama sonuçlarının veri seti kimliklerini `jq` ile yazdırın:
+
+```bash
+npx izmir-cli search otopark --format json | jq -r '.results[].name'
+```
+
+Bir datastore kaynağından yalnızca seçilen alanları alın ve JSON olarak aktarın:
+
+```bash
+npx izmir-cli datastore d87de3c1-9bc0-4a8c-842a-90cd2a30d03a \
+  --filter ILCE=KONAK \
+  --fields ILCE,ADI \
+  --sort "ADI asc" \
+  --limit 50 \
+  --offset 0 \
+  --format json | jq '.records'
+```
+
+Bir komut hata verirse sıfırdan farklı çıkış kodu döner ve açıklama stderr'e yazılır. Boş sonuçta JSON modu boş listeyi ya da boş `results`/`records` alanını üretir ve çıkış kodu sıfır kalır.
+
 ---
 
 ## Çıktı ve Formatlama Kuralları
 
 - **ASCII Tablo Formatı:** Veri alanları `cli-table3` ve `picocolors` kullanılarak yapılandırılmış terminal tablosuna dönüştürülür.
-- **Sütun Sınırlandırması:** Çok sütunlu geniş veri setlerinde terminal genişliğini korumak için ilk 6 sütun tabloda gösterilir. Kalan alanlar tablonun altında dipnot olarak listelenir.
-- **Hata Yönetimi:** Geçersiz `dataset_id` veya ağ erişim sorunlarında sıfırdan farklı çıkış kodu (`exit code 1`) ve hata detayları terminale iletilir.
+- **Sütun Sınırlandırması:** Tablo görünümünde ilk 6 sütun gösterilir; diğer alanlar dipnotta listelenir. JSON çıktısı alanları kısaltmaz.
+- **Hata Yönetimi:** Geçersiz girdi, seçenek veya API isteği sıfırdan farklı çıkış kodu üretir; hata stderr'e yazılır. Başarılı boş sonuçlar hata sayılmaz.

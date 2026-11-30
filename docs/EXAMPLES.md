@@ -2,41 +2,64 @@
 
 # Örnek Kullanım Kılavuzu
 
-Bu dizin, `izmir-open-data-js` kütüphanesinin tüm uç noktaları için hazırlanmış çalıştırılabilir örnek betikleri açıklar.
+`examples/` dizinindeki TypeScript betikleri İzmir belediye servislerine ve CKAN kataloğuna canlı istek gönderir. Bunlar çevrimdışı birim testleri değildir. İstek yapılan servis erişilemezse toplu betik hata vererek durabilir.
 
----
+## Gereksinimler
+
+- Node.js 18 veya üzeri.
+- `npm ci` ile kurulmuş proje bağımlılıkları.
+- Örneklerin sorguladığı belediye servislerine ağ erişimi.
+- TypeScript betiklerini çalıştırmak için `tsx`. Paket doğrudan `tsx` bağımlılığı içermez; `npx --yes tsx` gerektiğinde aracı indirir.
+- JSON çıktılarını süzmek için `jq` yalnızca ilgili komut örneklerinde gereklidir.
 
 ## Çalıştırma
 
-TypeScript dosyalarını doğrudan çalıştırmak için `tsx` çalıştırıcısını kullanabilirsiniz:
+Komutları depo kök dizininden çalıştırın. Tek bir alan örneği:
 
 ```bash
-# Belirli bir alana ait örneği çalıştırma
-npx tsx examples/eczaneler.ts
-
-# Toplu örnekleri sırayla yürütme
-npx tsx examples/all.ts
+npx --yes tsx examples/eczaneler.ts
+npx --yes tsx examples/ckan-ve-yeni-moduller.ts
 ```
 
----
+`all.ts`, birden fazla belediye servisini sırayla sorgular. Daha uzun sürebilir ve upstream servis hatasında durur:
 
-## Örnek Dosyaları Dizini
+```bash
+npx --yes tsx examples/all.ts
+```
 
-Detaylı dosya listesi ve çalıştırma yönergeleri için [examples/README.md](../examples/README.md) dosyasını inceleyebilirsiniz.
+CLI örnek betiği derlenmiş paketi kullanır. Önce build alın:
 
-| Dosya | Açıklama |
+```bash
+npm run build
+bash examples/run-cli.sh
+```
+
+`run-cli.sh`, depo kökünü kendi konumundan bulur ve farklı bir çalışma dizininden de çağrılabilir.
+
+MCP istemci örneği yerel MCP sunucusunu `npx tsx` ile başlatır ve canlı BİSİM verisi ister:
+
+```bash
+npx --yes tsx examples/mcp-client.ts
+```
+
+## Örnek dosyaları
+
+| Dosya | Gösterdiği sorgular |
 | --- | --- |
-| `examples/eshot-example.ts` | ESHOT durak ve hat sorguları. |
-| `examples/bisim-example.ts` | BİSİM istasyon durumları ve anlık bisiklet sayıları. |
-| `examples/run-cli.sh` | Komut satırı aracının terminal üzerinden kullanımı. |
-| `examples/mcp-client.ts` | Model Context Protocol sunucusuna programatik istemci bağlantısı. |
-| `examples/eczaneler.ts` | Nöbetçi eczaneler ve tüm eczane verileri. |
-| `examples/ulasim.ts` | ESHOT, Metro, Tramvay, İZBAN ve Vapur seferleri. |
-| `examples/izsu.ts` | Su üretimi, baraj doluluk oranları ve kesinti listeleri. |
-| `examples/saglik.ts` | Hastaneler, poliklinikler ve acil yardım istasyonları. |
-| `examples/egitim.ts` | Okullar, üniversiteler ve halk eğitim merkezleri. |
-| `examples/kultur.ts` | Kütüphaneler, müzeler ve etkinlik mekanları. |
-| `examples/kamu.ts` | Noterler, PTT şubeleri ve kamu binaları. |
-| `examples/cografi.ts` | Coğrafi alanlar, parklar ve kıyı şeridi bilgileri. |
-| `examples/diger.ts` | Açık Wi-Fi noktaları, pazar yerleri ve taksi durakları. |
-| `examples/all.ts` | Tüm örnekleri sırayla yürüten test koşucusu. |
+| `examples/all.ts` | Eczane, ulaşım, su, sağlık, eğitim, kültür, kamu, coğrafya, tarih, Wi-Fi ve afet servislerinden sıralı sorgular. |
+| `examples/bisim-example.ts` | BİSİM istasyonları, konum ve bisiklet sayıları. |
+| `examples/ckan-ve-yeni-moduller.ts` | CKAN araması, akıllı tuvaletler, itfaiye grupları ve İZUM trafik verisi. |
+| `examples/cografi.ts` | Dağ, göl, orman, körfez, meydan ve tarihi yerler. |
+| `examples/diger.ts` | Wi-Fi, muhtarlık, pazar, taksi, afet, hizmet noktaları, huzurevi ve plajlar. |
+| `examples/eczaneler.ts` | Nöbetçi eczaneler ve eczane konumları. |
+| `examples/egitim.ts` | Üniversite, okul ve halk eğitim verileri. |
+| `examples/eshot-example.ts` | Yakın durak ve ESHOT hat sorguları. |
+| `examples/izsu.ts` | Baraj, su üretimi ve analizi, kesintiler, şubeler ve vezneler. |
+| `examples/kamu.ts` | Banka, belediye, PTT, noter, vergi dairesi, itfaiye ve konsolosluk verileri. |
+| `examples/kultur.ts` | Etkinlik, kütüphane, müze, tiyatro ve sinema sorguları. |
+| `examples/mcp-client.ts` | MCP araçlarını ve uç noktaları listeleme, BİSİM uç noktasını çağırma. |
+| `examples/run-cli.sh` | Paketi derleyip iki canlı CLI veri seti sorgusu çalıştırma. |
+| `examples/saglik.ts` | Hastane, acil yardım, aile sağlığı, kan merkezi ve veterinerlik verileri. |
+| `examples/ulasim.ts` | ESHOT, metro, tramvay, İZBAN, vapur, otopark, havaalanı, tren ve otobüs terminali verileri. |
+
+Dosyaların ayrıntılı listesi için [examples/README.md](../examples/README.md) sayfasına bakın.

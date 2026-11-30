@@ -14,7 +14,7 @@ async function main() {
 
   const transport = new StdioClientTransport({
     command: "npx",
-    args: ["tsx", serverPath],
+    args: ["--yes", "tsx", serverPath],
   });
 
   const client = new Client(

@@ -139,7 +139,7 @@
         <div class="doc-hero-text">
           <h1 class="doc-title">Terminal CLI Kılavuzu</h1>
           <p class="doc-lead">
-            <code>izmir-open-data-js</code>, belediye açık veri portallarını terminal üzerinden sorgulamak, filtrelemek ve ASCII tabloları halinde görselleştirmek için <code>izmir-cli</code> komut satırı aracını sunar.
+            <code>izmir-cli</code> belediye veri setlerini terminalden sorgular. Sonuçlar varsayılan olarak tablo biçiminde gösterilir; <code>--format json</code> tam sonucu stdout'a yazar.
           </p>
         </div>
         <div class="doc-hero-image-wrap">
@@ -182,7 +182,7 @@ npx izmir-cli get cbs/bisimistasyon</div>
       </div>
 
       <div class="doc-section">
-        <h2>Komut Referansı</h2>
+        <h2>Komutlar</h2>
         <div class="doc-card" style="margin-top: 1rem;">
           <div class="doc-table-wrapper">
             <table class="doc-table">
@@ -196,33 +196,86 @@ npx izmir-cli get cbs/bisimistasyon</div>
               <tbody>
                 <tr>
                   <td><code class="method-chip">get</code></td>
-                  <td><code>&lt;dataset_id&gt;</code></td>
-                  <td>Belirtilen veri seti kimliğine ait kayıtları çeker ve terminal tablosunda listeler.</td>
+                  <td><code>&lt;dataset_id&gt; [--format table|json]</code></td>
+                  <td>Veri setini çeker ve tablo veya JSON olarak gösterir.</td>
                 </tr>
                 <tr>
                   <td><code class="method-chip">search</code></td>
-                  <td><code>&lt;query&gt; [-l limit]</code></td>
-                  <td>Portaldaki 260+ veri setini arar ve kaynak sayılarıyla birlikte listeler.</td>
+                  <td><code>&lt;query&gt; [-l limit] [--offset number] [--format table|json]</code></td>
+                  <td>CKAN kataloğunda arama yapar.</td>
                 </tr>
                 <tr>
                   <td><code class="method-chip">datastore</code></td>
-                  <td><code>&lt;resource_id&gt; [-l limit] [-q query]</code></td>
-                  <td>Herhangi bir CKAN Datastore UUID'sinden canlı kayıtları çeker ve tablolar.</td>
-                </tr>
-                <tr>
-                  <td><code class="method-chip">--help</code></td>
-                  <td>-</td>
-                  <td>Komut satırı kullanım kılavuzunu ve seçenekleri görüntüler.</td>
-                </tr>
-                <tr>
-                  <td><code class="method-chip">--version</code></td>
-                  <td>-</td>
-                  <td>Yüklü paket sürümünü görüntüler.</td>
+                  <td><code>&lt;resource_id&gt; [-l limit] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--offset number] [--format table|json]</code></td>
+                  <td>CKAN Datastore kayıtlarını arar, filtreler, sıralar ve sayfalar. <code>--filter</code> tekrarlanabilir.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
+      </div>
+
+      <div class="doc-section">
+        <h2>Seçenekler</h2>
+        <div class="doc-card" style="margin-top: 1rem;">
+          <div class="doc-table-wrapper">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Seçenek</th>
+                  <th>Kapsam</th>
+                  <th>Varsayılan</th>
+                  <th>Açıklama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>-f, --format &lt;format&gt;</code></td>
+                  <td>get, search, datastore</td>
+                  <td><code>table</code></td>
+                  <td><code>table</code> veya <code>json</code>. JSON stdout'a yazılır.</td>
+                </tr>
+                <tr>
+                  <td><code>-l, --limit &lt;number&gt;</code></td>
+                  <td>search, datastore</td>
+                  <td><code>10</code></td>
+                  <td>Pozitif tam sayı olmalıdır.</td>
+                </tr>
+                <tr>
+                  <td><code>--offset &lt;number&gt;</code></td>
+                  <td>search, datastore</td>
+                  <td><code>0</code></td>
+                  <td>Sıfır veya pozitif tam sayı olmalıdır.</td>
+                </tr>
+                <tr>
+                  <td><code>-q, --query &lt;string&gt;</code></td>
+                  <td>datastore</td>
+                  <td>-</td>
+                  <td>CKAN tam metin arama terimi.</td>
+                </tr>
+                <tr>
+                  <td><code>--filter &lt;field=value&gt;</code></td>
+                  <td>datastore</td>
+                  <td>-</td>
+                  <td>Alan filtresi. Birden fazla alan için tekrarlayın.</td>
+                </tr>
+                <tr>
+                  <td><code>--fields &lt;field,...&gt;</code></td>
+                  <td>datastore</td>
+                  <td>-</td>
+                  <td>Döndürülecek virgülle ayrılmış alan adları.</td>
+                </tr>
+                <tr>
+                  <td><code>--sort &lt;field [direction]&gt;</code></td>
+                  <td>datastore</td>
+                  <td>-</td>
+                  <td>CKAN sıralama ifadesi, örneğin <code>ADI asc</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="text-secondary">Geçersiz girdi ve API hataları sıfırdan farklı çıkış kodu üretir; hata açıklaması stderr'e yazılır. Boş sonuç başarılıdır. JSON modunda stdout yalnızca JSON içerir.</p>
       </div>
 
       <div class="doc-section">
@@ -302,18 +355,24 @@ izmir search tuvalet</div>
       </div>
 
       <div class="doc-section">
-        <h2>Boru Hatları & Kabuk Entegrasyonu (Pipelines)</h2>
+        <h2>JSON ve Shell Pipeline Kullanımı</h2>
         <p class="text-secondary">
-          <code>izmir-cli</code> komutları Unix felsefesine uygun olarak tasarlanmıştır. Çıktıları <code>grep</code>, <code>fzf</code>, <code>awk</code> veya <code>crontab</code> süreçlerine bağlayabilirsiniz.
+          JSON biçimi her komutun tam sonuç nesnesini korur. CKAN istemcisi API'nin <code>result</code> alanını döndürür; çıktı HTTP zarfını içermez. Tablo görünümündeki kısaltmalar JSON çıktısına uygulanmaz. Aşağıdaki örneklerde <code>jq</code> kullanılır.
         </p>
 
         <div class="doc-code-block" style="margin-top: 1rem;">
-          <div class="doc-code-header"><span>Boru Hattı Örneği</span></div>
-          <div class="doc-code-content"># Nöbetçi eczaneler arasından sadece Konak ilçesini filtreleme
-izmir get nobetcieczaneler | grep -i "Konak"
+          <div class="doc-code-header"><span>Pipeline Örnekleri</span></div>
+          <div class="doc-code-content"># Veri seti arayıp kimliklerini yazdırma
+izmir search otopark --format json | jq -r '.results[].name'
 
-# Günlük otopark durumunu bir metin dosyasına arşivleme (Cronjob)
-0 * * * * izmir get otopark/otoparklar >> /var/log/izmir_otopark.log</div>
+# Datastore kayıtlarını filtreleyip alanlarını seçme
+izmir datastore d87de3c1-9bc0-4a8c-842a-90cd2a30d03a \
+  --filter ILCE=KONAK \
+  --fields ILCE,ADI \
+  --sort "ADI asc" \
+  --limit 50 \
+  --offset 0 \
+  --format json | jq '.records'</div>
         </div>
       </div>
     </div>

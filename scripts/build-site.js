@@ -8,48 +8,57 @@ const rootDir = path.resolve(__dirname, "..");
 const docsDir = path.join(rootDir, "docs");
 const siteDir = path.join(rootDir, "site");
 
-function getCommonHead(title, description, relativeRoot = "", activePage = "", canonicalPath = "", breadcrumbName = "") {
-  const canonicalUrl = `https://atacanymc.github.io/izmir-open-data-js/${canonicalPath}`;
-  const ogImage = "https://atacanymc.github.io/izmir-open-data-js/assets/logo.svg";
+function getCommonHead(
+    title,
+    description,
+    relativeRoot = "",
+    activePage = "",
+    canonicalPath = "",
+    breadcrumbName = "",
+) {
+    const canonicalUrl = `https://atacanymc.github.io/izmir-open-data-js/${canonicalPath}`;
+    const ogImage = "https://atacanymc.github.io/izmir-open-data-js/assets/logo.svg";
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": canonicalUrl,
-        "url": canonicalUrl,
-        "name": `${title} — izmir-open-data-js`,
-        "description": description,
-        "inLanguage": "tr",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://atacanymc.github.io/izmir-open-data-js/#website",
-          "url": "https://atacanymc.github.io/izmir-open-data-js/",
-          "name": "İzmir Open Data JS"
-        }
-      },
-      breadcrumbName ? {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Ana Sayfa",
-            "item": "https://atacanymc.github.io/izmir-open-data-js/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": breadcrumbName,
-            "item": canonicalUrl
-          }
-        ]
-      } : null
-    ].filter(Boolean)
-  };
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": canonicalUrl,
+                url: canonicalUrl,
+                name: `${title} — izmir-open-data-js`,
+                description: description,
+                inLanguage: "tr",
+                isPartOf: {
+                    "@type": "WebSite",
+                    "@id": "https://atacanymc.github.io/izmir-open-data-js/#website",
+                    url: "https://atacanymc.github.io/izmir-open-data-js/",
+                    name: "İzmir Open Data JS",
+                },
+            },
+            breadcrumbName
+                ? {
+                      "@type": "BreadcrumbList",
+                      itemListElement: [
+                          {
+                              "@type": "ListItem",
+                              position: 1,
+                              name: "Ana Sayfa",
+                              item: "https://atacanymc.github.io/izmir-open-data-js/",
+                          },
+                          {
+                              "@type": "ListItem",
+                              position: 2,
+                              name: breadcrumbName,
+                              item: canonicalUrl,
+                          },
+                      ],
+                  }
+                : null,
+        ].filter(Boolean),
+    };
 
-  return `<!DOCTYPE html>
+    return `<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -114,10 +123,10 @@ ${JSON.stringify(jsonLd, null, 2)}
         <a href="${relativeRoot}index.html#playground" class="nav-link">Canlı Demo</a>
         <a href="${relativeRoot}index.html#features" class="nav-link">Özellikler</a>
         <a href="${relativeRoot}index.html#categories" class="nav-link">Kategoriler</a>
-        <a href="${relativeRoot}ENDPOINTS.html" class="nav-link ${activePage === 'endpoints' ? 'active' : ''}" ${activePage === 'endpoints' ? 'aria-current="page"' : ''}>Uç Noktalar</a>
-        <a href="${relativeRoot}CLI.html" class="nav-link ${activePage === 'cli' ? 'active' : ''}" ${activePage === 'cli' ? 'aria-current="page"' : ''}>CLI</a>
-        <a href="${relativeRoot}MCP.html" class="nav-link ${activePage === 'mcp' ? 'active' : ''}" ${activePage === 'mcp' ? 'aria-current="page"' : ''}>MCP</a>
-        <a href="${relativeRoot}specs/index.html" class="nav-link ${activePage === 'specs' ? 'active' : ''}" ${activePage === 'specs' ? 'aria-current="page"' : ''}>Şartnameler</a>
+        <a href="${relativeRoot}ENDPOINTS.html" class="nav-link ${activePage === "endpoints" ? "active" : ""}" ${activePage === "endpoints" ? 'aria-current="page"' : ""}>Uç Noktalar</a>
+        <a href="${relativeRoot}CLI.html" class="nav-link ${activePage === "cli" ? "active" : ""}" ${activePage === "cli" ? 'aria-current="page"' : ""}>CLI</a>
+        <a href="${relativeRoot}MCP.html" class="nav-link ${activePage === "mcp" ? "active" : ""}" ${activePage === "mcp" ? 'aria-current="page"' : ""}>MCP</a>
+        <a href="${relativeRoot}specs/index.html" class="nav-link ${activePage === "specs" ? "active" : ""}" ${activePage === "specs" ? 'aria-current="page"' : ""}>Şartnameler</a>
       </nav>
 
       <div class="header-actions">
@@ -143,7 +152,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 }
 
 function getCommonFooter(relativeRoot = "") {
-  return `  <!-- Site Footer -->
+    return `  <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -192,127 +201,127 @@ function getCommonFooter(relativeRoot = "") {
 
 // Map service titles to category icons
 const CATEGORY_MAP = {
-  afetler: { cat: "afet", icon: "afet.svg", label: "Afet & Acil Durum" },
-  itfaiye: { cat: "afet", icon: "afet.svg", label: "Afet & Acil Durum" },
-  
-  eshot: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
-  izban: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
-  metro: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
-  tramvay: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
-  vapur: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
-  tren: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
-  taksi: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
-  trafik: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
-  otopark: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
-  izmirimkart: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
-  izum: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
-  ulasim: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    afetler: { cat: "afet", icon: "afet.svg", label: "Afet & Acil Durum" },
+    itfaiye: { cat: "afet", icon: "afet.svg", label: "Afet & Acil Durum" },
 
-  eczaneler: { cat: "saglik", icon: "saglik.svg", label: "Sağlık & Eczane" },
-  saglik: { cat: "saglik", icon: "saglik.svg", label: "Sağlık & Eczane" },
-  turuncucember: { cat: "saglik", icon: "saglik.svg", label: "Sağlık & Eczane" },
+    eshot: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    izban: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    metro: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    tramvay: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    vapur: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    tren: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    taksi: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    trafik: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    otopark: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    izmirimkart: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    izum: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
+    ulasim: { cat: "ulasim", icon: "ulasim.svg", label: "Ulaşım & Hareketlilik" },
 
-  ckan: { cat: "dijital", icon: "dijital.svg", label: "Dijital & CKAN" },
-  veri: { cat: "dijital", icon: "dijital.svg", label: "Dijital & CKAN" },
-  iztek: { cat: "dijital", icon: "dijital.svg", label: "Dijital & CKAN" },
-  wizmirnet: { cat: "dijital", icon: "dijital.svg", label: "Dijital & CKAN" },
-  yardimci: { cat: "dijital", icon: "dijital.svg", label: "Dijital & CKAN" },
+    eczaneler: { cat: "saglik", icon: "saglik.svg", label: "Sağlık & Eczane" },
+    saglik: { cat: "saglik", icon: "saglik.svg", label: "Sağlık & Eczane" },
+    turuncucember: { cat: "saglik", icon: "saglik.svg", label: "Sağlık & Eczane" },
 
-  bisim: { cat: "rekreasyon", icon: "rekreasyon.svg", label: "Rekreasyon & Spor" },
-  spor: { cat: "rekreasyon", icon: "rekreasyon.svg", label: "Rekreasyon & Spor" },
-  plaj: { cat: "rekreasyon", icon: "rekreasyon.svg", label: "Rekreasyon & Spor" },
+    ckan: { cat: "dijital", icon: "dijital.svg", label: "Dijital & CKAN" },
+    veri: { cat: "dijital", icon: "dijital.svg", label: "Dijital & CKAN" },
+    iztek: { cat: "dijital", icon: "dijital.svg", label: "Dijital & CKAN" },
+    wizmirnet: { cat: "dijital", icon: "dijital.svg", label: "Dijital & CKAN" },
+    yardimci: { cat: "dijital", icon: "dijital.svg", label: "Dijital & CKAN" },
 
-  tarihi: { cat: "tarih", icon: "tarih.svg", label: "Tarih & Miras" },
-  tarih: { cat: "tarih", icon: "tarih.svg", label: "Tarih & Miras" },
+    bisim: { cat: "rekreasyon", icon: "rekreasyon.svg", label: "Rekreasyon & Spor" },
+    spor: { cat: "rekreasyon", icon: "rekreasyon.svg", label: "Rekreasyon & Spor" },
+    plaj: { cat: "rekreasyon", icon: "rekreasyon.svg", label: "Rekreasyon & Spor" },
 
-  egitim: { cat: "egitim", icon: "egitim.svg", label: "Eğitim" },
+    tarihi: { cat: "tarih", icon: "tarih.svg", label: "Tarih & Miras" },
+    tarih: { cat: "tarih", icon: "tarih.svg", label: "Tarih & Miras" },
 
-  etkinlikler: { cat: "kultur", icon: "kultur.svg", label: "Kültür Sanat" },
-  kutuphane: { cat: "kultur", icon: "kultur.svg", label: "Kültür Sanat" },
+    egitim: { cat: "egitim", icon: "egitim.svg", label: "Eğitim" },
 
-  izsu: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
-  iklim: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
-  cografi: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
-  pazarlar: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
-  sosyal: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
-  tuvalet: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
+    etkinlikler: { cat: "kultur", icon: "kultur.svg", label: "Kültür Sanat" },
+    kutuphane: { cat: "kultur", icon: "kultur.svg", label: "Kültür Sanat" },
 
-  kamu: { cat: "yonetim", icon: "yonetim.svg", label: "Yönetim & Hizmet" },
-  hizmet: { cat: "yonetim", icon: "yonetim.svg", label: "Yönetim & Hizmet" },
-  muhtarliklar: { cat: "yonetim", icon: "yonetim.svg", label: "Yönetim & Hizmet" }
+    izsu: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
+    iklim: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
+    cografi: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
+    pazarlar: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
+    sosyal: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
+    tuvalet: { cat: "yasam", icon: "yasam.svg", label: "Kentsel Yaşam" },
+
+    kamu: { cat: "yonetim", icon: "yonetim.svg", label: "Yönetim & Hizmet" },
+    hizmet: { cat: "yonetim", icon: "yonetim.svg", label: "Yönetim & Hizmet" },
+    muhtarliklar: { cat: "yonetim", icon: "yonetim.svg", label: "Yönetim & Hizmet" },
 };
 
 function resolveCategory(key) {
-  const norm = key.toLowerCase().replace(/[^a-z]/g, "");
-  for (const [k, v] of Object.entries(CATEGORY_MAP)) {
-    if (norm.includes(k)) return v;
-  }
-  return { cat: "dijital", icon: "dijital.svg", label: "Genel Veri" };
+    const norm = key.toLowerCase().replace(/[^a-z]/g, "");
+    for (const [k, v] of Object.entries(CATEGORY_MAP)) {
+        if (norm.includes(k)) return v;
+    }
+    return { cat: "dijital", icon: "dijital.svg", label: "Genel Veri" };
 }
 
 // ----------------------------------------------------------------------------
 // 1. Build ENDPOINTS.html
 // ----------------------------------------------------------------------------
 function buildEndpointsHtml() {
-  const mdContent = fs.readFileSync(path.join(docsDir, "ENDPOINTS.md"), "utf8");
-  const lines = mdContent.split("\n");
+    const mdContent = fs.readFileSync(path.join(docsDir, "ENDPOINTS.md"), "utf8");
+    const lines = mdContent.split("\n");
 
-  const sections = [];
-  let currentSection = null;
-  let inTable = false;
+    const sections = [];
+    let currentSection = null;
 
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
 
-    if (line.startsWith("## ")) {
-      const titleLine = line.substring(3).trim();
-      let title = titleLine;
-      let namespace = "";
-      const match = titleLine.match(/^(.*?)\s*\(`(.*?)`\)/);
-      if (match) {
-        title = match[1].trim();
-        namespace = match[2].trim();
-      }
+        if (line.startsWith("## ")) {
+            const titleLine = line.substring(3).trim();
+            let title = titleLine;
+            let namespace = "";
+            const match = titleLine.match(/^(.*?)\s*\(`(.*?)`\)/);
+            if (match) {
+                title = match[1].trim();
+                namespace = match[2].trim();
+            }
 
-      const catInfo = resolveCategory(title);
+            const catInfo = resolveCategory(title);
 
-      currentSection = {
-        title,
-        namespace,
-        category: catInfo.cat,
-        icon: catInfo.icon,
-        categoryLabel: catInfo.label,
-        methods: []
-      };
-      sections.push(currentSection);
-      inTable = false;
-      continue;
-    }
-
-    if (line.startsWith("|") && currentSection) {
-      if (line.includes("Metod Adı") || line.includes("Fonksiyon / Sınıf") || line.includes("---")) {
-        inTable = true;
-        continue;
-      }
-
-      const parts = line.split("|").map(p => p.trim()).filter(p => p.length > 0);
-      if (parts.length >= 2) {
-        let name = parts[0].replace(/`/g, "");
-        let desc = parts[1];
-        if (parts.length >= 3 && currentSection.title.includes("Yardımcı")) {
-          desc = `${parts[2]} (Modül: <code>${parts[1].replace(/`/g, "")}</code>)`;
+            currentSection = {
+                title,
+                namespace,
+                category: catInfo.cat,
+                icon: catInfo.icon,
+                categoryLabel: catInfo.label,
+                methods: [],
+            };
+            sections.push(currentSection);
+            continue;
         }
-        currentSection.methods.push({ name, desc });
-      }
+
+        if (line.startsWith("|") && currentSection) {
+            if (line.includes("Metod Adı") || line.includes("Fonksiyon / Sınıf") || line.includes("---")) {
+                continue;
+            }
+
+            const parts = line
+                .split("|")
+                .map((p) => p.trim())
+                .filter((p) => p.length > 0);
+            if (parts.length >= 2) {
+                let name = parts[0].replace(/`/g, "");
+                let desc = parts[1];
+                if (parts.length >= 3 && currentSection.title.includes("Yardımcı")) {
+                    desc = `${parts[2]} (Modül: <code>${parts[1].replace(/`/g, "")}</code>)`;
+                }
+                currentSection.methods.push({ name, desc });
+            }
+        }
     }
-  }
 
-  const totalMethods = sections.reduce((acc, s) => acc + s.methods.length, 0);
+    const totalMethods = sections.reduce((acc, s) => acc + s.methods.length, 0);
 
-  let cardsHtml = "";
-  for (const s of sections) {
-    if (s.methods.length === 0) continue;
-    cardsHtml += `
+    let cardsHtml = "";
+    for (const s of sections) {
+        if (s.methods.length === 0) continue;
+        cardsHtml += `
       <section class="doc-card endpoint-module-card" data-category="${s.category}" data-title="${s.title.toLowerCase()}" data-namespace="${s.namespace.toLowerCase()}">
         <div class="doc-card-header">
           <div class="doc-card-title">
@@ -336,20 +345,24 @@ function buildEndpointsHtml() {
               </tr>
             </thead>
             <tbody>
-              ${s.methods.map(m => `
+              ${s.methods
+                  .map(
+                      (m) => `
                 <tr class="endpoint-row" data-search="${m.name.toLowerCase()} ${m.desc.toLowerCase()}">
                   <td><code class="method-chip">${m.name}</code></td>
                   <td>${m.desc}</td>
                 </tr>
-              `).join("")}
+              `,
+                  )
+                  .join("")}
             </tbody>
           </table>
         </div>
       </section>
     `;
-  }
+    }
 
-  const bodyContent = `
+    const bodyContent = `
   <main class="doc-page">
     <div class="container">
       <nav class="breadcrumb-nav" aria-label="Ekmek kırıntısı">
@@ -393,7 +406,7 @@ function buildEndpointsHtml() {
             </button>
             <button type="button" class="quick-filter-btn" data-filter="ulasim">
               <img src="assets/categories/ulasim.svg" class="quick-filter-icon" alt="">
-              <span>Ulaşım (${sections.filter(s => s.category === 'ulasim').length})</span>
+              <span>Ulaşım (${sections.filter((s) => s.category === "ulasim").length})</span>
             </button>
             <button type="button" class="quick-filter-btn" data-filter="saglik">
               <img src="assets/categories/saglik.svg" class="quick-filter-icon" alt="">
@@ -515,24 +528,24 @@ function buildEndpointsHtml() {
   </script>
   `;
 
-  const finalHtml = `${getCommonHead(
-    "Uç Nokta Kataloğu (API Reference)",
-    "İzmir Büyükşehir Belediyesi Açık Veri Portalı tüm API uç noktaları, ESHOT, İZSU, BİSİM, CKAN ve coğrafi servis metotları referansı.",
-    "",
-    "endpoints",
-    "ENDPOINTS.html",
-    "Uç Noktalar"
-  )}\n${bodyContent}\n${getCommonFooter()}`;
+    const finalHtml = `${getCommonHead(
+        "Uç Nokta Kataloğu (API Reference)",
+        "İzmir Büyükşehir Belediyesi Açık Veri Portalı tüm API uç noktaları, ESHOT, İZSU, BİSİM, CKAN ve coğrafi servis metotları referansı.",
+        "",
+        "endpoints",
+        "ENDPOINTS.html",
+        "Uç Noktalar",
+    )}\n${bodyContent}\n${getCommonFooter()}`;
 
-  fs.writeFileSync(path.join(siteDir, "ENDPOINTS.html"), finalHtml, "utf8");
-  console.log("Generated site/ENDPOINTS.html");
+    fs.writeFileSync(path.join(siteDir, "ENDPOINTS.html"), finalHtml, "utf8");
+    console.log("Generated site/ENDPOINTS.html");
 }
 
 // ----------------------------------------------------------------------------
 // 2. Build CLI.html
 // ----------------------------------------------------------------------------
 function buildCliHtml() {
-  const bodyContent = `
+    const bodyContent = `
   <main class="doc-page">
     <div class="container" style="max-width: 920px;">
       <nav class="breadcrumb-nav" aria-label="Ekmek kırıntısı">
@@ -547,7 +560,7 @@ function buildCliHtml() {
         <div class="doc-hero-text">
           <h1 class="doc-title">Terminal CLI Kılavuzu</h1>
           <p class="doc-lead">
-            <code>izmir-open-data-js</code>, belediye açık veri portallarını terminal üzerinden sorgulamak, filtrelemek ve ASCII tabloları halinde görselleştirmek için <code>izmir-cli</code> komut satırı aracını sunar.
+            <code>izmir-cli</code> belediye veri setlerini terminalden sorgular. Sonuçlar varsayılan olarak tablo biçiminde gösterilir; <code>--format json</code> tam sonucu stdout'a yazar.
           </p>
         </div>
         <div class="doc-hero-image-wrap">
@@ -590,7 +603,7 @@ npx izmir-cli get cbs/bisimistasyon</div>
       </div>
 
       <div class="doc-section">
-        <h2>Komut Referansı</h2>
+        <h2>Komutlar</h2>
         <div class="doc-card" style="margin-top: 1rem;">
           <div class="doc-table-wrapper">
             <table class="doc-table">
@@ -604,33 +617,86 @@ npx izmir-cli get cbs/bisimistasyon</div>
               <tbody>
                 <tr>
                   <td><code class="method-chip">get</code></td>
-                  <td><code>&lt;dataset_id&gt;</code></td>
-                  <td>Belirtilen veri seti kimliğine ait kayıtları çeker ve terminal tablosunda listeler.</td>
+                  <td><code>&lt;dataset_id&gt; [--format table|json]</code></td>
+                  <td>Veri setini çeker ve tablo veya JSON olarak gösterir.</td>
                 </tr>
                 <tr>
                   <td><code class="method-chip">search</code></td>
-                  <td><code>&lt;query&gt; [-l limit]</code></td>
-                  <td>Portaldaki 260+ veri setini arar ve kaynak sayılarıyla birlikte listeler.</td>
+                  <td><code>&lt;query&gt; [-l limit] [--offset number] [--format table|json]</code></td>
+                  <td>CKAN kataloğunda arama yapar.</td>
                 </tr>
                 <tr>
                   <td><code class="method-chip">datastore</code></td>
-                  <td><code>&lt;resource_id&gt; [-l limit] [-q query]</code></td>
-                  <td>Herhangi bir CKAN Datastore UUID'sinden canlı kayıtları çeker ve tablolar.</td>
-                </tr>
-                <tr>
-                  <td><code class="method-chip">--help</code></td>
-                  <td>-</td>
-                  <td>Komut satırı kullanım kılavuzunu ve seçenekleri görüntüler.</td>
-                </tr>
-                <tr>
-                  <td><code class="method-chip">--version</code></td>
-                  <td>-</td>
-                  <td>Yüklü paket sürümünü görüntüler.</td>
+                  <td><code>&lt;resource_id&gt; [-l limit] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--offset number] [--format table|json]</code></td>
+                  <td>CKAN Datastore kayıtlarını arar, filtreler, sıralar ve sayfalar. <code>--filter</code> tekrarlanabilir.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
+      </div>
+
+      <div class="doc-section">
+        <h2>Seçenekler</h2>
+        <div class="doc-card" style="margin-top: 1rem;">
+          <div class="doc-table-wrapper">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Seçenek</th>
+                  <th>Kapsam</th>
+                  <th>Varsayılan</th>
+                  <th>Açıklama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>-f, --format &lt;format&gt;</code></td>
+                  <td>get, search, datastore</td>
+                  <td><code>table</code></td>
+                  <td><code>table</code> veya <code>json</code>. JSON stdout'a yazılır.</td>
+                </tr>
+                <tr>
+                  <td><code>-l, --limit &lt;number&gt;</code></td>
+                  <td>search, datastore</td>
+                  <td><code>10</code></td>
+                  <td>Pozitif tam sayı olmalıdır.</td>
+                </tr>
+                <tr>
+                  <td><code>--offset &lt;number&gt;</code></td>
+                  <td>search, datastore</td>
+                  <td><code>0</code></td>
+                  <td>Sıfır veya pozitif tam sayı olmalıdır.</td>
+                </tr>
+                <tr>
+                  <td><code>-q, --query &lt;string&gt;</code></td>
+                  <td>datastore</td>
+                  <td>-</td>
+                  <td>CKAN tam metin arama terimi.</td>
+                </tr>
+                <tr>
+                  <td><code>--filter &lt;field=value&gt;</code></td>
+                  <td>datastore</td>
+                  <td>-</td>
+                  <td>Alan filtresi. Birden fazla alan için tekrarlayın.</td>
+                </tr>
+                <tr>
+                  <td><code>--fields &lt;field,...&gt;</code></td>
+                  <td>datastore</td>
+                  <td>-</td>
+                  <td>Döndürülecek virgülle ayrılmış alan adları.</td>
+                </tr>
+                <tr>
+                  <td><code>--sort &lt;field [direction]&gt;</code></td>
+                  <td>datastore</td>
+                  <td>-</td>
+                  <td>CKAN sıralama ifadesi, örneğin <code>ADI asc</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="text-secondary">Geçersiz girdi ve API hataları sıfırdan farklı çıkış kodu üretir; hata açıklaması stderr'e yazılır. Boş sonuç başarılıdır. JSON modunda stdout yalnızca JSON içerir.</p>
       </div>
 
       <div class="doc-section">
@@ -710,42 +776,48 @@ izmir search tuvalet</div>
       </div>
 
       <div class="doc-section">
-        <h2>Boru Hatları & Kabuk Entegrasyonu (Pipelines)</h2>
+        <h2>JSON ve Shell Pipeline Kullanımı</h2>
         <p class="text-secondary">
-          <code>izmir-cli</code> komutları Unix felsefesine uygun olarak tasarlanmıştır. Çıktıları <code>grep</code>, <code>fzf</code>, <code>awk</code> veya <code>crontab</code> süreçlerine bağlayabilirsiniz.
+          JSON biçimi her komutun tam sonuç nesnesini korur. CKAN istemcisi API'nin <code>result</code> alanını döndürür; çıktı HTTP zarfını içermez. Tablo görünümündeki kısaltmalar JSON çıktısına uygulanmaz. Aşağıdaki örneklerde <code>jq</code> kullanılır.
         </p>
 
         <div class="doc-code-block" style="margin-top: 1rem;">
-          <div class="doc-code-header"><span>Boru Hattı Örneği</span></div>
-          <div class="doc-code-content"># Nöbetçi eczaneler arasından sadece Konak ilçesini filtreleme
-izmir get nobetcieczaneler | grep -i "Konak"
+          <div class="doc-code-header"><span>Pipeline Örnekleri</span></div>
+          <div class="doc-code-content"># Veri seti arayıp kimliklerini yazdırma
+izmir search otopark --format json | jq -r '.results[].name'
 
-# Günlük otopark durumunu bir metin dosyasına arşivleme (Cronjob)
-0 * * * * izmir get otopark/otoparklar >> /var/log/izmir_otopark.log</div>
+# Datastore kayıtlarını filtreleyip alanlarını seçme
+izmir datastore d87de3c1-9bc0-4a8c-842a-90cd2a30d03a \\
+  --filter ILCE=KONAK \\
+  --fields ILCE,ADI \\
+  --sort "ADI asc" \\
+  --limit 50 \\
+  --offset 0 \\
+  --format json | jq '.records'</div>
         </div>
       </div>
     </div>
   </main>
   `;
 
-  const finalHtml = `${getCommonHead(
-    "CLI Kullanım Kılavuzu",
-    "İzmir Açık Veri terminal aracı (izmir-cli) ve Homebrew tap kurulum kılavuzu. Canlı ESHOT, İZSU, BİSİM ve CKAN sorgulama komutları.",
-    "",
-    "cli",
-    "CLI.html",
-    "CLI Kılavuzu"
-  )}\n${bodyContent}\n${getCommonFooter()}`;
+    const finalHtml = `${getCommonHead(
+        "CLI Kullanım Kılavuzu",
+        "İzmir Açık Veri terminal aracı (izmir-cli) ve Homebrew tap kurulum kılavuzu. Canlı ESHOT, İZSU, BİSİM ve CKAN sorgulama komutları.",
+        "",
+        "cli",
+        "CLI.html",
+        "CLI Kılavuzu",
+    )}\n${bodyContent}\n${getCommonFooter()}`;
 
-  fs.writeFileSync(path.join(siteDir, "CLI.html"), finalHtml, "utf8");
-  console.log("Generated site/CLI.html");
+    fs.writeFileSync(path.join(siteDir, "CLI.html"), finalHtml, "utf8");
+    console.log("Generated site/CLI.html");
 }
 
 // ----------------------------------------------------------------------------
 // 3. Build MCP.html
 // ----------------------------------------------------------------------------
 function buildMcpHtml() {
-  const bodyContent = `
+    const bodyContent = `
   <main class="doc-page">
     <div class="container" style="max-width: 920px;">
       <nav class="breadcrumb-nav" aria-label="Ekmek kırıntısı">
@@ -931,28 +1003,28 @@ izmir-mcp</div>
   </main>
   `;
 
-  const finalHtml = `${getCommonHead(
-    "Model Context Protocol (MCP) Sunucusu",
-    "İzmir Açık Veri Portalı için Claude Desktop, Cursor ve yapay zeka ajanları uyumlu Model Context Protocol (MCP) sunucusu entegrasyon kılavuzu.",
-    "",
-    "mcp",
-    "MCP.html",
-    "MCP Sunucusu"
-  )}\n${bodyContent}\n${getCommonFooter()}`;
+    const finalHtml = `${getCommonHead(
+        "Model Context Protocol (MCP) Sunucusu",
+        "İzmir Açık Veri Portalı için Claude Desktop, Cursor ve yapay zeka ajanları uyumlu Model Context Protocol (MCP) sunucusu entegrasyon kılavuzu.",
+        "",
+        "mcp",
+        "MCP.html",
+        "MCP Sunucusu",
+    )}\n${bodyContent}\n${getCommonFooter()}`;
 
-  fs.writeFileSync(path.join(siteDir, "MCP.html"), finalHtml, "utf8");
-  console.log("Generated site/MCP.html");
+    fs.writeFileSync(path.join(siteDir, "MCP.html"), finalHtml, "utf8");
+    console.log("Generated site/MCP.html");
 }
 
 // ----------------------------------------------------------------------------
 // 4. Build specs/index.html
 // ----------------------------------------------------------------------------
 function buildSpecsHtml() {
-  const specsSiteDir = path.join(siteDir, "specs");
-  if (!fs.existsSync(specsSiteDir)) {
-    fs.mkdirSync(specsSiteDir, { recursive: true });
-  }
-  const bodyContent = `
+    const specsSiteDir = path.join(siteDir, "specs");
+    if (!fs.existsSync(specsSiteDir)) {
+        fs.mkdirSync(specsSiteDir, { recursive: true });
+    }
+    const bodyContent = `
   <main class="doc-page">
     <div class="container" style="max-width: 920px;">
       <nav class="breadcrumb-nav" aria-label="Ekmek kırıntısı">
@@ -1038,17 +1110,17 @@ function buildSpecsHtml() {
   </main>
   `;
 
-  const finalHtml = `${getCommonHead(
-    "Resmi Şartnameler (Specs)",
-    "İzmir Büyükşehir Belediyesi ve bağlı iştirakleri (İZBAN, İZSU, Metro) resmi web servis şartnameleri, veri modelleri ve entegrasyon kuralları.",
-    "../",
-    "specs",
-    "specs/index.html",
-    "Resmi Şartnameler"
-  )}\n${bodyContent}\n${getCommonFooter("../")}`;
+    const finalHtml = `${getCommonHead(
+        "Resmi Şartnameler (Specs)",
+        "İzmir Büyükşehir Belediyesi ve bağlı iştirakleri (İZBAN, İZSU, Metro) resmi web servis şartnameleri, veri modelleri ve entegrasyon kuralları.",
+        "../",
+        "specs",
+        "specs/index.html",
+        "Resmi Şartnameler",
+    )}\n${bodyContent}\n${getCommonFooter("../")}`;
 
-  fs.writeFileSync(path.join(specsSiteDir, "index.html"), finalHtml, "utf8");
-  console.log("Generated site/specs/index.html");
+    fs.writeFileSync(path.join(specsSiteDir, "index.html"), finalHtml, "utf8");
+    console.log("Generated site/specs/index.html");
 }
 
 buildEndpointsHtml();

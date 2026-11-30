@@ -118,7 +118,7 @@ console.log("BİSİM status:", bisim);
 
 ### 2. Terminal CLI Utility
 
-Inspect municipal datasets directly from your terminal rendered as ASCII tables using `izmir-cli`.
+Query municipal datasets from your terminal with `izmir-cli`. Results use tables by default; `--format json` writes the complete result to stdout for scripts.
 
 Install via Homebrew (macOS / Linux):
 
@@ -142,9 +142,15 @@ izmir get cbs/bisimistasyon
 
 # Query hospital locations and contact details
 izmir get cbs/hastaneler
+
+# Pipe complete dataset results to jq
+izmir get cbs/hastaneler --format json | jq '.onemliyer[0]'
+
+# Search datasets and print their IDs
+izmir search otopark --format json | jq -r '.results[].name'
 ```
 
-For complete command syntax and column handling rules, see [docs/CLI.md](docs/CLI.md).
+For datastore filters, fields, sorting, pagination, output formats, and shell examples, see [docs/CLI.md](docs/CLI.md).
 
 ### 3. Model Context Protocol (MCP) Server
 
@@ -271,20 +277,20 @@ For the complete parameter list and response types, consult [docs/ENDPOINTS.md](
 
 ## Code Examples
 
-The repository includes runnable TypeScript example scripts demonstrating domain queries. Run them directly using `tsx`:
+The repository includes TypeScript examples that make live requests to municipal APIs. Run a script from the repository root with `tsx`:
 
 ```bash
 # ESHOT bus line and stop queries
-npx tsx examples/eshot-example.ts
+npx --yes tsx examples/eshot-example.ts
 
 # BİSİM smart bike station queries
-npx tsx examples/bisim-example.ts
+npx --yes tsx examples/bisim-example.ts
 
 # İZSU dam water levels and production metrics
-npx tsx examples/izsu.ts
+npx --yes tsx examples/izsu.ts
 ```
 
-For the complete list of sample scripts, see [examples/README.md](examples/README.md) and [docs/EXAMPLES.md](docs/EXAMPLES.md).
+The project does not depend directly on `tsx`; `npx --yes` downloads it when needed. These examples require network access. For the full index and execution details, see [examples/README.md](examples/README.md) and [docs/EXAMPLES.md](docs/EXAMPLES.md).
 
 ---
 

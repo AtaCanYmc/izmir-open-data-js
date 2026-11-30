@@ -2,45 +2,58 @@
 
 # Code Examples
 
-This directory provides executable TypeScript examples demonstrating how to query municipal datasets using `izmir-open-data-js`.
+These scripts make live requests to İzmir municipal APIs. Run them from the repository root unless noted otherwise. They are demonstrations, not offline tests.
 
----
+## Requirements
 
-## Execution Instructions
+- Node.js 18 or later.
+- Project dependencies installed with `npm ci`.
+- Network access to the municipal services used by each example.
+- `tsx` for TypeScript scripts. It is not a direct project dependency, so `npx --yes tsx` downloads it when needed.
+- `jq` only for the JSON pipeline examples.
 
-Execute any example script using `tsx` or `ts-node` without a prior compilation step:
+Run a single example:
 
 ```bash
-# Execute a single domain example
-npx tsx examples/eczaneler.ts
+npx --yes tsx examples/eczaneler.ts
+npx --yes tsx examples/ckan-ve-yeni-moduller.ts
+```
 
-# Execute transportation queries
-npx tsx examples/ulasim.ts
+The aggregate runner queries several services in sequence and can take longer or stop when an upstream request fails:
 
-# Execute all examples sequentially
-npx tsx examples/all.ts
+```bash
+npx --yes tsx examples/all.ts
+```
 
-# Test CLI execution script
+To run the CLI examples, build the package first. The script resolves the repository root from its own location, so it can be started from any working directory:
+
+```bash
+npm run build
 bash examples/run-cli.sh
 ```
 
----
+The MCP client example starts the local MCP server through `npx tsx`, then makes a live BİSİM request:
 
-## File Index
+```bash
+npx --yes tsx examples/mcp-client.ts
+```
 
-| File | Domain | Key Queries Demonstrated |
-| --- | --- | --- |
-| `eczaneler.ts` | Health & Pharmacy | Duty pharmacies, all pharmacy locations |
-| `ulasim.ts` | Public Transit | Metro, Tramway, İZBAN, Ferry schedules, ESHOT lines |
-| `eshot-example.ts` | Bus Operations | Bus lines, stop locations, route connections |
-| `bisim-example.ts` | Micro-mobility | Smart bike rental stations and real-time bike counts |
-| `izsu.ts` | Water Utility | Dam occupancy levels, daily water production, outage records |
-| `saglik.ts` | Healthcare Facilities | Hospitals, emergency health stations, oral health centers |
-| `egitim.ts` | Education | Universities, primary schools, adult learning centers |
-| `kultur.ts` | Culture & Tourism | Museums, public libraries, theaters, exhibitions |
-| `kamu.ts` | Public Administration | Notaries, post offices, tax offices, municipal halls |
-| `cografi.ts` | Geographic Features | Mountains, lakes, bays, squares, public parks |
-| `diger.ts` | Municipal Services | Public Wi-Fi access points, street markets, taxi stands |
-| `mcp-client.ts` | AI Protocol | Model Context Protocol client querying the MCP server |
-| `run-cli.sh` | Terminal Automation | Shell script exercising CLI commands with tables |
-| `all.ts` | Suite Runner | Aggregated runner executing all domain queries |
+## File index
+
+| File | Demonstrates |
+| --- | --- |
+| `all.ts` | Sequential queries across pharmacy, transit, water, health, education, culture, public services, geography, history, Wi-Fi, and disaster endpoints. |
+| `bisim-example.ts` | BİSİM station locations and bike availability. |
+| `ckan-ve-yeni-moduller.ts` | CKAN search, smart toilets, fire stations, and İZUM traffic data. |
+| `cografi.ts` | Geographic and historical places, including mountains, lakes, bays, and monuments. |
+| `diger.ts` | Wi-Fi, neighborhood offices, markets, taxi stands, disaster areas, municipal service points, care homes, and beaches. |
+| `eczaneler.ts` | On-duty pharmacies and pharmacy locations. |
+| `egitim.ts` | Universities, schools, and adult education centers. |
+| `eshot-example.ts` | Nearby stops and ESHOT bus lines. |
+| `izsu.ts` | Dam levels, water production, water analysis, outages, offices, and payment locations. |
+| `kamu.ts` | Banks, municipal offices, post offices, notaries, tax offices, fire stations, and consulates. |
+| `kultur.ts` | Events, libraries, museums, theaters, and cinemas. |
+| `mcp-client.ts` | MCP tool discovery, endpoint listing, and a BİSİM endpoint call. |
+| `run-cli.sh` | Builds the package and runs two live CLI dataset queries. |
+| `saglik.ts` | Hospitals, emergency stations, family health centers, blood centers, and veterinary services. |
+| `ulasim.ts` | ESHOT, metro, tram, İZBAN, ferry, parking, airport, rail, and bus terminal data. |

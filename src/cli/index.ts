@@ -1,13 +1,12 @@
 #!/usr/bin/env node
-import { Command } from "commander";
+import { Command, Option } from "commander";
 import Table from "cli-table3";
 import pc from "picocolors";
+import { pathToFileURL } from "node:url";
 import { IzmirClient } from "../client.js";
 import { ckan } from "../endpoints/ckan.js";
 
-const program = new Command();
-
-program.name("izmir-cli").description("Izmir Open Data CLI").version("2.0.0");
+type OutputFormat = "table" | "json";
 
 const formatValue = (val: any) => {
     if (typeof val === "object" && val !== null) {
@@ -21,162 +20,247 @@ const formatValue = (val: any) => {
     return str;
 };
 
-program
-    .command("get")
-    .description("Fetch and display a dataset from Izmir Open Data API.")
-    .argument("<dataset_id>", "The ID of the dataset to fetch (e.g. 'cbs/adayarimada')")
-    .action(async (datasetId) => {
-        if (!/^[a-zA-Z0-9_\-/]+$/.test(datasetId) || datasetId.includes("..")) {
-            console.error(pc.bold(pc.red("Hata: ")) + pc.red("Geçersiz veya güvensiz dataset_id formatı."));
-            return;
+function parseInteger(value: string, option: string, allowZero = false): number {
+    if (!/^\d+$/.test(value)) {
+        throw new Error(`${option} pozitif bir tam sayı olmalıdır.`);
+    }
+
+    const parsed = Number(value);
+    if (!Number.isSafeInteger(parsed) || (allowZero ? parsed < 0 : parsed < 1)) {
+        throw new Error(`${option} ${allowZero ? "sıfır veya pozitif" : "pozitif"} bir tam sayı olmalıdır.`);
+    }
+
+    return parsed;
+}
+
+function parseFilters(filters: string[] = []): Record<string, string> {
+    const parsedFilters = Object.create(null) as Record<string, string>;
+    for (const filter of filters) {
+        const separator = filter.indexOf("=");
+        const field = filter.slice(0, separator).trim();
+        if (separator < 1 || !field || Object.prototype.hasOwnProperty.call(parsedFilters, field)) {
+            throw new Error(`Geçersiz veya yinelenen filtre: '${filter}'. --filter alan=değer biçiminde olmalıdır.`);
         }
-        const client = new IzmirClient();
-        try {
-            console.log(
-                pc.blue(`Fetching dataset: `) + pc.bold(pc.cyan(datasetId)) + pc.blue(` from İzmir Open Data...`),
-            );
+        parsedFilters[field] = filter.slice(separator + 1);
+    }
+    return parsedFilters;
+}
 
-            const data = await client.get(`ibb/${datasetId}`);
+function parseFields(fields?: string): string[] | undefined {
+    if (fields === undefined) {
+        return undefined;
+    }
+    const parsedFields = fields.split(",").map((field) => field.trim());
+    if (parsedFields.some((field) => !field)) {
+        throw new Error("--fields boş olmayan, virgülle ayrılmış alan adları almalıdır.");
+    }
+    return parsedFields;
+}
 
-            let items: any[] = [];
-            if (Array.isArray(data)) {
-                items = data;
-            } else if (typeof data === "object" && data !== null) {
-                const typedData = data as any;
-                if (Array.isArray(typedData.onemliyer)) {
-                    items = typedData.onemliyer;
-                } else if (Array.isArray(typedData.kayitlar)) {
-                    items = typedData.kayitlar;
-                } else {
-                    console.log(JSON.stringify(data, null, 2));
+function reportFailure(message: string): void {
+    console.error(pc.bold(pc.red("Hata: ")) + pc.red(message));
+    process.exitCode = 1;
+}
+
+function errorMessage(error: unknown): string {
+    return error instanceof Error ? error.message : String(error);
+}
+
+function outputFormatOption(): Option {
+    return new Option("-f, --format <format>", "Çıktı biçimi").choices(["table", "json"]).default("table");
+}
+
+function printJson(value: unknown): void {
+    console.log(JSON.stringify(value, null, 2));
+}
+
+function printTable(items: any[], emptyMessage: string): void {
+    if (items.length === 0) {
+        console.log(pc.yellow(emptyMessage));
+        return;
+    }
+
+    const allKeys = Object.keys(items[0]);
+    const keysToShow = allKeys.slice(0, 6);
+    const table = new Table({
+        head: keysToShow.map((key) => pc.bold(pc.magenta(key))),
+        style: { head: [], border: ["cyan"] },
+    });
+
+    for (const item of items) {
+        table.push(keysToShow.map((key) => formatValue(item[key])));
+    }
+
+    console.log(table.toString());
+
+    if (allKeys.length > 6) {
+        console.log(
+            pc.gray(
+                `\nNot: Terminale sığması için toplam ${allKeys.length} sütundan sadece ilk 6'sı gösteriliyor.\n` +
+                    `Görünmeyen sütunlar: ${allKeys.slice(6).join(", ")}`,
+            ),
+        );
+    }
+}
+
+export function createProgram(clientFactory: () => IzmirClient = () => new IzmirClient()): Command {
+    const program = new Command();
+    program.name("izmir-cli").description("Izmir Open Data CLI").version("2.0.0");
+
+    program
+        .command("get")
+        .description("Fetch and display a dataset from Izmir Open Data API.")
+        .argument("<dataset_id>", "The ID of the dataset to fetch (e.g. 'cbs/adayarimada')")
+        .addOption(outputFormatOption())
+        .action(async (datasetId: string, options: { format: OutputFormat }) => {
+            if (!/^[a-zA-Z0-9_\-/]+$/.test(datasetId) || datasetId.includes("..")) {
+                reportFailure("Geçersiz veya güvensiz dataset_id formatı.");
+                return;
+            }
+
+            try {
+                const data = await clientFactory().get(`ibb/${datasetId}`);
+                if (options.format === "json") {
+                    printJson(data);
                     return;
                 }
-            }
 
-            if (items.length === 0) {
-                console.log(pc.yellow("Veri bulunamadı veya liste boş."));
-                return;
-            }
-
-            const firstItem = items[0];
-            const allKeys = Object.keys(firstItem);
-            const keysToShow = allKeys.slice(0, 6);
-
-            const table = new Table({
-                head: keysToShow.map((k) => pc.bold(pc.magenta(k))),
-                style: {
-                    head: [],
-                    border: ["cyan"],
-                },
-            });
-
-            for (const item of items) {
-                const row = keysToShow.map((k) => formatValue(item[k]));
-                table.push(row);
-            }
-
-            console.log(table.toString());
-
-            if (allKeys.length > 6) {
                 console.log(
-                    pc.gray(
-                        `\nNot: Terminale sığması için toplam ${allKeys.length} sütundan sadece ilk 6'sı gösteriliyor.\n` +
-                            `Görünmeyen sütunlar: ${allKeys.slice(6).join(", ")}`,
-                    ),
+                    pc.blue("Fetching dataset: ") + pc.bold(pc.cyan(datasetId)) + pc.blue(" from İzmir Open Data..."),
                 );
+
+                let items: any[] = [];
+                if (Array.isArray(data)) {
+                    items = data;
+                } else if (typeof data === "object" && data !== null) {
+                    if (Array.isArray(data.onemliyer)) {
+                        items = data.onemliyer;
+                    } else if (Array.isArray(data.kayitlar)) {
+                        items = data.kayitlar;
+                    } else {
+                        console.log(JSON.stringify(data, null, 2));
+                        return;
+                    }
+                }
+
+                printTable(items, "Veri bulunamadı veya liste boş.");
+            } catch (error) {
+                reportFailure(errorMessage(error));
             }
-        } catch (error: any) {
-            console.error(pc.bold(pc.red("Hata oluştu: ")) + pc.red(error.message));
-        }
-    });
+        });
 
-program
-    .command("search")
-    .description("Search across all 260+ datasets on acikveri.bizizmir.com")
-    .argument("<query>", "Search keyword (e.g. 'otopark', 'tuvalet', 'itfaiye')")
-    .option("-l, --limit <number>", "Maximum results to display", "10")
-    .action(async (query, options) => {
-        const client = new IzmirClient();
-        const ckanEndpoint = ckan(client);
-        try {
-            console.log(
-                pc.blue(`Searching datasets for: `) + pc.bold(pc.cyan(query)) + pc.blue(` in İzmir Açık Veri...`),
-            );
-            const limit = parseInt(options.limit, 10) || 10;
-            const res = await ckanEndpoint.searchPackages(query, { rows: limit });
+    program
+        .command("search")
+        .description("Search the CKAN dataset catalog.")
+        .argument("<query>", "Search keyword (e.g. 'otopark', 'tuvalet', 'itfaiye')")
+        .option("-l, --limit <number>", "Maximum results to display", "10")
+        .option("--offset <number>", "Starting result index", "0")
+        .addOption(outputFormatOption())
+        .action(async (query: string, options: { limit: string; offset: string; format: OutputFormat }) => {
+            try {
+                const limit = parseInteger(options.limit, "--limit");
+                const offset = parseInteger(options.offset, "--offset", true);
+                const result = await ckan(clientFactory()).searchPackages(query, { rows: limit, start: offset });
 
-            if (!res.results || res.results.length === 0) {
-                console.log(pc.yellow(`"${query}" ile eşleşen veri seti bulunamadı.`));
-                return;
+                if (options.format === "json") {
+                    printJson(result);
+                    return;
+                }
+
+                if (!result.results || result.results.length === 0) {
+                    console.log(pc.yellow(`"${query}" ile eşleşen veri seti bulunamadı.`));
+                    return;
+                }
+
+                console.log(
+                    pc.green(`Toplam bulunan veri seti: ${result.count} (Gösterilen: ${result.results.length})\n`),
+                );
+                const table = new Table({
+                    head: [
+                        pc.bold(pc.magenta("ID / Slug")),
+                        pc.bold(pc.magenta("Başlık")),
+                        pc.bold(pc.magenta("Kaynak Sayısı")),
+                    ],
+                    style: { head: [], border: ["cyan"] },
+                });
+
+                for (const pkg of result.results) {
+                    table.push([formatValue(pkg.name), formatValue(pkg.title), formatValue(pkg.num_resources)]);
+                }
+
+                console.log(table.toString());
+            } catch (error) {
+                reportFailure(errorMessage(error));
             }
+        });
 
-            console.log(pc.green(`Toplam bulunan veri seti: ${res.count} (Gösterilen: ${res.results.length})\n`));
+    program
+        .command("datastore")
+        .description("Query records from any CKAN datastore resource ID.")
+        .argument("<resource_id>", "The UUID of the CKAN resource")
+        .option("-l, --limit <number>", "Number of records to fetch", "10")
+        .option("-q, --query <string>", "Full text query")
+        .option(
+            "--filter <field=value>",
+            "Filter by field; repeat to add filters",
+            (value: string, previous: string[]) => [...previous, value],
+            [],
+        )
+        .option("--fields <field,...>", "Comma-separated fields to return")
+        .option("--sort <field [direction]>", "Sort results, for example '_id asc'")
+        .option("--offset <number>", "Starting record index", "0")
+        .addOption(outputFormatOption())
+        .action(
+            async (
+                resourceId: string,
+                options: {
+                    limit: string;
+                    query?: string;
+                    filter: string[];
+                    fields?: string;
+                    sort?: string;
+                    offset: string;
+                    format: OutputFormat;
+                },
+            ) => {
+                if (!/^[a-zA-Z0-9_-]+$/.test(resourceId)) {
+                    reportFailure("Geçersiz veya güvensiz resource_id formatı.");
+                    return;
+                }
 
-            const table = new Table({
-                head: [
-                    pc.bold(pc.magenta("ID / Slug")),
-                    pc.bold(pc.magenta("Başlık")),
-                    pc.bold(pc.magenta("Kaynak Sayısı")),
-                ],
-                style: { head: [], border: ["cyan"] },
-            });
+                try {
+                    const limit = parseInteger(options.limit, "--limit");
+                    const offset = parseInteger(options.offset, "--offset", true);
+                    const result = await ckan(clientFactory()).searchDatastore(resourceId, {
+                        limit,
+                        q: options.query,
+                        filters: parseFilters(options.filter),
+                        fields: parseFields(options.fields),
+                        sort: options.sort,
+                        offset,
+                    });
 
-            for (const pkg of res.results) {
-                table.push([formatValue(pkg.name), formatValue(pkg.title), formatValue(pkg.num_resources)]);
-            }
+                    if (options.format === "json") {
+                        printJson(result);
+                        return;
+                    }
 
-            console.log(table.toString());
-        } catch (error: any) {
-            console.error(pc.bold(pc.red("Arama hatası: ")) + pc.red(error.message));
-        }
-    });
+                    if (!result.records || result.records.length === 0) {
+                        console.log(pc.yellow("Kayıt bulunamadı."));
+                        return;
+                    }
 
-program
-    .command("datastore")
-    .description("Query records from any CKAN datastore resource ID")
-    .argument("<resource_id>", "The UUID of the CKAN resource")
-    .option("-l, --limit <number>", "Number of records to fetch", "10")
-    .option("-q, --query <string>", "Full text query")
-    .action(async (resourceId, options) => {
-        if (!/^[a-zA-Z0-9_-]+$/.test(resourceId)) {
-            console.error(pc.bold(pc.red("Hata: ")) + pc.red("Geçersiz veya güvensiz resource_id formatı."));
-            return;
-        }
-        const client = new IzmirClient();
-        const ckanEndpoint = ckan(client);
-        try {
-            console.log(pc.blue(`Fetching records from resource: `) + pc.bold(pc.cyan(resourceId)) + pc.blue(`...`));
-            const limit = parseInt(options.limit, 10) || 10;
-            const res = await ckanEndpoint.searchDatastore(resourceId, {
-                limit,
-                q: options.query,
-            });
+                    console.log(pc.green(`Toplam kayıt: ${result.total} (Gösterilen: ${result.records.length})\n`));
+                    printTable(result.records, "Kayıt bulunamadı.");
+                } catch (error) {
+                    reportFailure(errorMessage(error));
+                }
+            },
+        );
 
-            if (!res.records || res.records.length === 0) {
-                console.log(pc.yellow("Kayıt bulunamadı."));
-                return;
-            }
+    return program;
+}
 
-            console.log(pc.green(`Toplam kayıt: ${res.total} (Gösterilen: ${res.records.length})\n`));
-
-            const firstItem = res.records[0];
-            const allKeys = Object.keys(firstItem);
-            const keysToShow = allKeys.slice(0, 6);
-
-            const table = new Table({
-                head: keysToShow.map((k) => pc.bold(pc.magenta(k))),
-                style: { head: [], border: ["cyan"] },
-            });
-
-            for (const record of res.records) {
-                const row = keysToShow.map((k) => formatValue(record[k]));
-                table.push(row);
-            }
-
-            console.log(table.toString());
-        } catch (error: any) {
-            console.error(pc.bold(pc.red("Datastore hatası: ")) + pc.red(error.message));
-        }
-    });
-
-program.parse();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    void createProgram().parseAsync();
+}

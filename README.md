@@ -118,7 +118,7 @@ console.log("BİSİM Durumu:", bisim);
 
 ### 2. Terminal CLI Aracı
 
-`izmir-cli` aracı ile belediye veri setlerini doğrudan terminalde ASCII tablosu formatında görüntüleyebilirsiniz.
+`izmir-cli` ile belediye veri setlerini terminalden sorgulayabilirsiniz. Varsayılan çıktı tablo biçimindedir; `--format json` tam sonucu betiklerin kullanabilmesi için stdout'a yazar.
 
 Homebrew ile kurulum (macOS / Linux):
 
@@ -142,9 +142,15 @@ izmir get cbs/bisimistasyon
 
 # Hastane konumlarını sorgulama
 izmir get cbs/hastaneler
+
+# Tam veri seti yanıtını jq ile işleme
+izmir get cbs/hastaneler --format json | jq '.onemliyer[0]'
+
+# Veri seti arayıp kimliklerini yazdırma
+izmir search otopark --format json | jq -r '.results[].name'
 ```
 
-Ayrıntılı komut seçenekleri ve parametreler için [CLI Dokümantasyonu](docs/CLI.md) sayfasına başvurabilirsiniz.
+Datastore filtreleri, alan seçimi, sıralama, sayfalama ve shell örnekleri için [CLI Dokümantasyonu](docs/CLI.md) sayfasına başvurabilirsiniz.
 
 ### 3. Model Context Protocol (MCP) Sunucusu
 
@@ -271,20 +277,20 @@ Uç noktaların tam parametre listesi için [Uç Nokta Referansı](docs/ENDPOINT
 
 ## Kod Örnekleri
 
-Depoda her servis için ayrıntılı örnek betikler yer almaktadır. Bu betikleri `tsx` ile doğrudan çalıştırabilirsiniz:
+Depo, belediye servislerine canlı istek gönderen TypeScript örnekleri içerir. Betikleri depo kök dizininden `tsx` ile çalıştırın:
 
 ```bash
 # ESHOT durak ve hat sorgu örnekleri
-npx tsx examples/eshot-example.ts
+npx --yes tsx examples/eshot-example.ts
 
 # BİSİM istasyon sorgu örnekleri
-npx tsx examples/bisim-example.ts
+npx --yes tsx examples/bisim-example.ts
 
 # İZSU baraj doluluk ve su üretim örnekleri
-npx tsx examples/izsu.ts
+npx --yes tsx examples/izsu.ts
 ```
 
-Tüm örnek dosyalarının açıklaması için [Örnekler Kılavuzu](examples/README.md) ve [docs/EXAMPLES.md](docs/EXAMPLES.md) dokümanlarına bakabilirsiniz.
+Proje doğrudan `tsx` bağımlılığı içermez; `npx --yes` gerektiğinde aracı indirir. Örnekler ağ erişimi gerektirir. Dosya listesi ve çalıştırma ayrıntıları için [Örnekler Kılavuzu](examples/README.md) ve [docs/EXAMPLES.md](docs/EXAMPLES.md) sayfalarına bakın.
 
 ---
 
