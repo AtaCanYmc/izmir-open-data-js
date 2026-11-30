@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [2.3.0](https://github.com/AtaCanYmc/izmir-open-data-js/compare/v2.2.0...v2.3.0) (2026-11-30)
+
+
+### Features
+
+* add system architecture diagrams in English and Turkish ([0072dde](https://github.com/AtaCanYmc/izmir-open-data-js/commit/0072dde6678577b9b6e5a8913a61ab2e866c1cc3))
+
+
+### Bug Fixes
+
+* **deps:** keep lint tools within supported versions ([4358c0d](https://github.com/AtaCanYmc/izmir-open-data-js/commit/4358c0dcfeaff74b990ea1cd0e4a20a451b22b19))
+* support Node 18 in test tooling ([912c7e6](https://github.com/AtaCanYmc/izmir-open-data-js/commit/912c7e66d0dafdb2c345ff9f5e806ae4ccc33a7a))
+
 ## [2.2.0](https://github.com/AtaCanYmc/izmir-open-data-js/compare/v2.1.0...v2.2.0) (2026-11-20)
 
 
