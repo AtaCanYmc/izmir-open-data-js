@@ -147,10 +147,14 @@ izmir get cbs/hastaneler
 izmir get cbs/hastaneler --format json | jq '.onemliyer[0]'
 
 # Search datasets and print their IDs
-izmir search otopark --format json | jq -r '.results[].name'
+npx izmir-cli search otopark --format json | jq -r '.results[].name'
+
+# Inspect a dataset's resources and queryable fields
+dataset=$(npx izmir-cli search otopark --format json | jq -r '.results[0].name')
+npx izmir-cli inspect "$dataset" --format json | jq '.resources[] | select(.datastore_active) | {id, format, fields}'
 ```
 
-For datastore filters, fields, sorting, pagination, output formats, and shell examples, see [docs/CLI.md](docs/CLI.md).
+Use `search` to find a dataset, `inspect` to identify a queryable resource and its fields, then `datastore` to query its records. See [docs/CLI.md](docs/CLI.md) for options and examples.
 
 ### 3. Model Context Protocol (MCP) Server
 

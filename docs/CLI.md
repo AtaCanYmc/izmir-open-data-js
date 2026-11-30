@@ -49,13 +49,14 @@ npx izmir-cli get <dataset_id>
 | --- | --- | --- |
 | `get` | `<dataset_id> [--format table\|json]` | Veri setini çeker ve tabloda veya JSON olarak gösterir. |
 | `search` | `<query> [-l limit] [--offset number] [--format table\|json]` | CKAN kataloğunda arama yapar. |
+| `inspect` | `<dataset> [--format table\|json]` | CKAN veri seti açıklamasını, kaynaklarını, biçimlerini, kaynak kimliklerini ve sorgulanabilir kaynakların alanlarını gösterir. `dataset`, slug veya paket UUID'si olabilir. |
 | `datastore` | `<resource_id> [-l limit] [--offset number] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--format table\|json]` | CKAN Datastore kaynağını filtreleyip sıralar ve sayfalar. `--filter` birden fazla kez kullanılabilir. |
 
 ## Seçenekler
 
 | Seçenek | Kapsam | Varsayılan | Açıklama |
 | --- | --- | --- | --- |
-| `-f, --format <format>` | `get`, `search`, `datastore` | `table` | `table` veya `json`. JSON yanıtı stdout'a, hata mesajları stderr'e yazılır. |
+| `-f, --format <format>` | `get`, `search`, `inspect`, `datastore` | `table` | `table` veya `json`. JSON yanıtı stdout'a, hata mesajları stderr'e yazılır. |
 | `-l, --limit <number>` | `search`, `datastore` | `10` | Döndürülecek en fazla sonuç veya kayıt sayısı. Pozitif tam sayı olmalıdır. |
 | `--offset <number>` | `search`, `datastore` | `0` | Sonuç kümesindeki başlangıç indeksi. Sıfır veya pozitif tam sayı olmalıdır. |
 | `-q, --query <string>` | `datastore` | - | CKAN Datastore tam metin araması. |
@@ -111,6 +112,25 @@ Belirli bir CKAN Resource UUID'sinden doğrudan kayıtları listelemek için:
 ```bash
 npx izmir-cli datastore d87de3c1-9bc0-4a8c-842a-90cd2a30d03a -l 5
 ```
+
+### Veri setinden sorguya
+
+Önce kataloğu arayın, sonra bir veri setini inceleyin:
+
+```bash
+set -euo pipefail
+dataset=$(npx izmir-cli search otopark --format json | jq -er '.results[0].name')
+inspection=$(npx izmir-cli inspect "$dataset" --format json)
+printf '%s\n' "$inspection" | jq '.resources[] | select(.datastore_active) | {id, format, fields}'
+resource_id=$(printf '%s\n' "$inspection" | jq -er '[.resources[] | select(.datastore_active)][0].id')
+npx izmir-cli datastore "$resource_id" --limit 20 --format json | jq '.records'
+```
+
+`inspect`, veri seti açıklamasını ve her kaynağın adını, biçimini, URL'sini ve resource ID'sini gösterir. `datastore_active` olan kaynaklar CKAN Datastore üzerinden sorgulanabilir. CLI, bu kaynakların alan kimliklerini, tiplerini ve varsa etiket/notlarını `limit=0` ile getirir; bu istek kayıt satırlarını çekmez. Sorgulanabilir olmayan kaynaklar için alan sorgusu yapılmaz.
+
+Örnek, arama sonucundaki ilk veri setini ve ilk sorgulanabilir kaynağı kullanır. Alan adları çıktıda gösterilir ve `datastore` komutu kayıtları alır. Datastore seçenekleri için aşağıdaki JSON ve filtre örneklerine bakın.
+
+`inspect --format json` paketi ve kaynak metaverisini JSON nesnesi olarak döndürür. Her kaynak `datastore_active` boolean alanını taşır. Sorgulanabilir kaynaklarda `fields` dizisi, şema sorgusu başarısız olursa `schema_error` alanı bulunur. Bu durumda hata stderr'e yazılır ve CLI sıfırdan farklı kodla çıkar.
 
 ## JSON ve Shell Pipeline Kullanımı
 

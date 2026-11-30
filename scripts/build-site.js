@@ -626,6 +626,11 @@ npx izmir-cli get cbs/bisimistasyon</div>
                   <td>CKAN kataloğunda arama yapar.</td>
                 </tr>
                 <tr>
+                  <td><code class="method-chip">inspect</code></td>
+                  <td><code>&lt;dataset&gt; [--format table|json]</code></td>
+                  <td>Veri seti açıklamasını, kaynaklarını, biçimlerini, kimliklerini ve sorgulanabilir kaynakların alanlarını gösterir.</td>
+                </tr>
+                <tr>
                   <td><code class="method-chip">datastore</code></td>
                   <td><code>&lt;resource_id&gt; [-l limit] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--offset number] [--format table|json]</code></td>
                   <td>CKAN Datastore kayıtlarını arar, filtreler, sıralar ve sayfalar. <code>--filter</code> tekrarlanabilir.</td>
@@ -652,7 +657,7 @@ npx izmir-cli get cbs/bisimistasyon</div>
               <tbody>
                 <tr>
                   <td><code>-f, --format &lt;format&gt;</code></td>
-                  <td>get, search, datastore</td>
+                  <td>get, search, inspect, datastore</td>
                   <td><code>table</code></td>
                   <td><code>table</code> veya <code>json</code>. JSON stdout'a yazılır.</td>
                 </tr>
@@ -784,10 +789,17 @@ izmir search tuvalet</div>
         <div class="doc-code-block" style="margin-top: 1rem;">
           <div class="doc-code-header"><span>Pipeline Örnekleri</span></div>
           <div class="doc-code-content"># Veri seti arayıp kimliklerini yazdırma
-izmir search otopark --format json | jq -r '.results[].name'
+npx izmir-cli search otopark --format json | jq -r '.results[].name'
+
+# Veri setini bulup ilk sorgulanabilir kaynaktan kayıt alma
+dataset=$(npx izmir-cli search otopark --format json | jq -er '.results[0].name')
+inspection=$(npx izmir-cli inspect "$dataset" --format json)
+printf '%s\\n' "$inspection" | jq '.resources[] | select(.datastore_active) | {id, format, fields}'
+resource_id=$(printf '%s\\n' "$inspection" | jq -er '[.resources[] | select(.datastore_active)][0].id')
+npx izmir-cli datastore "$resource_id" --limit 20 --format json | jq '.records'
 
 # Datastore kayıtlarını filtreleyip alanlarını seçme
-izmir datastore d87de3c1-9bc0-4a8c-842a-90cd2a30d03a \\
+npx izmir-cli datastore d87de3c1-9bc0-4a8c-842a-90cd2a30d03a \\
   --filter ILCE=KONAK \\
   --fields ILCE,ADI \\
   --sort "ADI asc" \\

@@ -147,10 +147,14 @@ izmir get cbs/hastaneler
 izmir get cbs/hastaneler --format json | jq '.onemliyer[0]'
 
 # Veri seti arayıp kimliklerini yazdırma
-izmir search otopark --format json | jq -r '.results[].name'
+npx izmir-cli search otopark --format json | jq -r '.results[].name'
+
+# Veri setinin sorgulanabilir kaynak ve alanlarını inceleme
+dataset=$(npx izmir-cli search otopark --format json | jq -r '.results[0].name')
+npx izmir-cli inspect "$dataset" --format json | jq '.resources[] | select(.datastore_active) | {id, format, fields}'
 ```
 
-Datastore filtreleri, alan seçimi, sıralama, sayfalama ve shell örnekleri için [CLI Dokümantasyonu](docs/CLI.md) sayfasına başvurabilirsiniz.
+Veri setini `search` ile bulup `inspect` ile sorgulanabilir kaynak ve alanlarını belirleyin, ardından kayıtları `datastore` ile sorgulayın. Seçenekler ve örnekler için [CLI Dokümantasyonu](docs/CLI.md) sayfasına bakın.
 
 ### 3. Model Context Protocol (MCP) Sunucusu
 

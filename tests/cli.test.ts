@@ -52,6 +52,163 @@ describe("CLI", () => {
         expect(process.exitCode).toBe(0);
     });
 
+    it("inspects CKAN package resources and fetches fields only for datastore resources", async () => {
+        const pkg = {
+            id: "dataset-1",
+            name: "ulasim-verileri",
+            title: "Ulaşım Verileri",
+            notes: "Toplu taşıma verileri.",
+            organization: { id: "org-1", name: "ulasim", title: "Ulaşım" },
+            resources: [
+                {
+                    id: "resource-1",
+                    package_id: "dataset-1",
+                    name: "Duraklar",
+                    description: "Durak konumları.",
+                    format: "CSV",
+                    url: "https://example.test/duraklar.csv",
+                    datastore_active: true,
+                },
+                {
+                    id: "resource-2",
+                    package_id: "dataset-1",
+                    name: "Harita",
+                    format: "PDF",
+                    url: "https://example.test/harita.pdf",
+                    datastore_active: false,
+                },
+            ],
+            tags: [],
+            num_resources: 2,
+            num_tags: 0,
+            metadata_created: "2025-01-01",
+            metadata_modified: "2025-01-01",
+        };
+        const fields = [{ id: "DURAK_ADI", type: "text", info: { label: "Durak adı", notes: "Resmi ad." } }];
+        mockApiResponse({ success: true, result: pkg });
+        mockApiResponse({
+            success: true,
+            result: { resource_id: "resource-1", fields, records: [], total: 0, limit: 0 },
+        });
+
+        await runCli(["inspect", "ulasim-verileri", "--format", "json"]);
+
+        expect(mockFetch).toHaveBeenCalledTimes(2);
+        const schemaUrl = new URL(mockFetch.mock.calls[1][0]);
+        expect(schemaUrl.searchParams.get("action")).toBeNull();
+        expect(schemaUrl.pathname).toContain("datastore_search");
+        expect(schemaUrl.searchParams.get("resource_id")).toBe("resource-1");
+        expect(schemaUrl.searchParams.get("limit")).toBe("0");
+        expect(log).toHaveBeenCalledWith(
+            JSON.stringify(
+                {
+                    id: pkg.id,
+                    name: pkg.name,
+                    title: pkg.title,
+                    notes: pkg.notes,
+                    organization: pkg.organization,
+                    resources: [
+                        {
+                            id: "resource-1",
+                            name: "Duraklar",
+                            description: "Durak konumları.",
+                            format: "CSV",
+                            url: "https://example.test/duraklar.csv",
+                            datastore_active: true,
+                            fields: [{ id: "DURAK_ADI", type: "text", label: "Durak adı", notes: "Resmi ad." }],
+                        },
+                        {
+                            id: "resource-2",
+                            name: "Harita",
+                            format: "PDF",
+                            url: "https://example.test/harita.pdf",
+                            datastore_active: false,
+                        },
+                    ],
+                },
+                null,
+                2,
+            ),
+        );
+        expect(process.exitCode).toBe(0);
+    });
+
+    it("reports datastore schema lookup errors from inspect", async () => {
+        mockApiResponse({
+            success: true,
+            result: {
+                id: "dataset-1",
+                name: "dataset",
+                title: "Dataset",
+                resources: [
+                    {
+                        id: "resource-1",
+                        package_id: "dataset-1",
+                        name: "Records",
+                        format: "CSV",
+                        url: "https://example.test/data.csv",
+                        datastore_active: true,
+                    },
+                ],
+                tags: [],
+                num_resources: 1,
+                num_tags: 0,
+                metadata_created: "2025-01-01",
+                metadata_modified: "2025-01-01",
+            },
+        });
+        mockApiResponse({ success: false, error: { message: "Datastore unavailable" } });
+
+        await runCli(["inspect", "dataset", "--format", "json"]);
+
+        expect(log).toHaveBeenCalledWith(
+            expect.stringContaining('"schema_error": "CKAN Hatası: Datastore unavailable"'),
+        );
+        expect(error).toHaveBeenCalledWith(expect.stringContaining("alan bilgileri alınamadı"));
+        expect(process.exitCode).toBe(1);
+    });
+
+    it("prints dataset resources and queryable fields as a table by default", async () => {
+        mockApiResponse({
+            success: true,
+            result: {
+                id: "dataset-1",
+                name: "dataset",
+                title: "Dataset",
+                notes: "Dataset description",
+                resources: [
+                    {
+                        id: "resource-1",
+                        package_id: "dataset-1",
+                        name: "Records",
+                        format: "CSV",
+                        url: "https://example.test/data.csv",
+                        datastore_active: true,
+                    },
+                ],
+            },
+        });
+        mockApiResponse({
+            success: true,
+            result: {
+                resource_id: "resource-1",
+                fields: [{ id: "FIELD_NAME", type: "text" }],
+                records: [],
+                total: 0,
+                limit: 0,
+            },
+        });
+
+        await runCli(["inspect", "dataset"]);
+
+        const output = log.mock.calls.map(([line]) => String(line)).join("\n");
+        expect(output).toContain("Dataset description");
+        expect(output).toContain("resource-1");
+        expect(output).toContain("queryable");
+        expect(output).toContain("FIELD_NAME");
+        expect(process.exitCode).toBe(0);
+    });
+
     it("passes datastore filters, fields, sorting, and pagination to CKAN", async () => {
         const result = { records: [], total: 0, fields: [{ id: "ILCE", type: "text" }] };
         mockApiResponse({ success: true, result });

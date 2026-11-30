@@ -4,7 +4,7 @@ import Table from "cli-table3";
 import pc from "picocolors";
 import { pathToFileURL } from "node:url";
 import { IzmirClient } from "../client.js";
-import { ckan } from "../endpoints/ckan.js";
+import { CKANPackage, CKANResource, ckan } from "../endpoints/ckan.js";
 
 type OutputFormat = "table" | "json";
 
@@ -103,6 +103,55 @@ function printTable(items: any[], emptyMessage: string): void {
     }
 }
 
+interface InspectedResource extends Pick<CKANResource, "id" | "name" | "description" | "format" | "url"> {
+    datastore_active: boolean;
+    fields?: { id: string; type: string; label?: string; notes?: string }[];
+    schema_error?: string;
+}
+
+function printInspectionTable(
+    pkg: Pick<CKANPackage, "name" | "title" | "notes" | "organization">,
+    resources: InspectedResource[],
+): void {
+    console.log(`${pc.bold("Dataset:")} ${pkg.title} (${pkg.name})`);
+    if (pkg.organization?.title) {
+        console.log(`${pc.bold("Organization:")} ${pkg.organization.title}`);
+    }
+    if (pkg.notes) {
+        console.log(`\n${pc.bold("Description:")}\n${pkg.notes}`);
+    }
+
+    console.log(`\n${pc.bold("Resources")}`);
+    printTable(
+        resources.map((resource) => ({
+            id: resource.id,
+            name: resource.name,
+            format: resource.format,
+            datastore: resource.datastore_active ? "queryable" : "not queryable",
+        })),
+        "Bu veri setinde kaynak bulunamadı.",
+    );
+
+    for (const resource of resources) {
+        if (resource.datastore_active) {
+            console.log(`\n${pc.bold(`Fields: ${resource.name} (${resource.id})`)}`);
+            if (resource.schema_error) {
+                console.log(pc.red(`Alan bilgileri alınamadı: ${resource.schema_error}`));
+            } else {
+                printTable(
+                    (resource.fields ?? []).map((field) => ({
+                        id: field.id,
+                        type: field.type,
+                        label: field.label ?? "",
+                        notes: field.notes ?? "",
+                    })),
+                    "Alan bilgisi bulunamadı.",
+                );
+            }
+        }
+    }
+}
+
 export function createProgram(clientFactory: () => IzmirClient = () => new IzmirClient()): Command {
     const program = new Command();
     program.name("izmir-cli").description("Izmir Open Data CLI").version("2.0.0");
@@ -189,6 +238,71 @@ export function createProgram(clientFactory: () => IzmirClient = () => new Izmir
                 }
 
                 console.log(table.toString());
+            } catch (error) {
+                reportFailure(errorMessage(error));
+            }
+        });
+
+    program
+        .command("inspect")
+        .description("Inspect a CKAN dataset, its resources, and queryable fields.")
+        .argument("<dataset>", "The CKAN dataset ID or name")
+        .addOption(outputFormatOption())
+        .action(async (dataset: string, options: { format: OutputFormat }) => {
+            try {
+                const endpoint = ckan(clientFactory());
+                const pkg = await endpoint.getPackage(dataset);
+                const resources = await Promise.all(
+                    (pkg.resources ?? []).map(async (resource): Promise<InspectedResource> => {
+                        const inspected: InspectedResource = {
+                            id: resource.id,
+                            name: resource.name,
+                            description: resource.description,
+                            format: resource.format,
+                            url: resource.url,
+                            datastore_active: resource.datastore_active === true,
+                        };
+
+                        if (inspected.datastore_active) {
+                            try {
+                                const schema = await endpoint.searchDatastore(resource.id, { limit: 0 });
+                                inspected.fields = schema.fields.map((field) => ({
+                                    id: field.id,
+                                    type: field.type,
+                                    label: field.info?.label,
+                                    notes: field.info?.notes,
+                                }));
+                            } catch (error) {
+                                inspected.schema_error = errorMessage(error);
+                            }
+                        }
+
+                        return inspected;
+                    }),
+                );
+
+                if (options.format === "json") {
+                    printJson({
+                        id: pkg.id,
+                        name: pkg.name,
+                        title: pkg.title,
+                        notes: pkg.notes,
+                        organization: pkg.organization,
+                        resources,
+                    });
+                } else {
+                    printInspectionTable(pkg, resources);
+                }
+
+                if (resources.some((resource) => resource.schema_error)) {
+                    for (const resource of resources) {
+                        if (resource.schema_error) {
+                            reportFailure(
+                                `'${resource.name}' (${resource.id}) alan bilgileri alınamadı: ${resource.schema_error}`,
+                            );
+                        }
+                    }
+                }
             } catch (error) {
                 reportFailure(errorMessage(error));
             }
