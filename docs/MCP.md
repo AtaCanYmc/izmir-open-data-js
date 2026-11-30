@@ -18,6 +18,8 @@ izmir-mcp
 npx -y izmir-open-data-js
 ```
 
+MCP el sıkışma yanıtındaki sunucu sürümü, `package.json` içindeki paket sürümünden alınır.
+
 ---
 
 ## İstemci Entegrasyonları
@@ -103,6 +105,43 @@ Her kaynak `id`, `format`, `url` ve `datastore_active` değerini taşır. Datast
 ```
 
 Başarılı yanıtlar MCP `structuredContent` alanında ve JSON metni olarak döner. JSON metni ve yapılandırılmış içeriğin toplam serileştirilmiş boyutu 64 KiB ile sınırlıdır. Yanıt sınırı aşılırsa veri kesilmez; `RESPONSE_TOO_LARGE` hatası döner. Limitleri azaltın veya daha az alan seçin. Geçersiz argümanlar `INVALID_ARGUMENTS`, CKAN çağrı hataları ise `UPSTREAM_ERROR` koduyla `isError: true` yanıtı üretir.
+
+### Katalogdan kayda araç çağrısı
+
+`search_datasets` yanıtındaki her sonuç `name` slug'ını ve `id` paket UUID'sini içerir. `inspect_dataset` bu değerlerden biriyle çağrılabilir. Dönen `resources[]` içindeki `id`, `query_datastore` aracının `resource_id` girdisidir. Paket kimliği ile kaynak kimliğini birbirinin yerine kullanmayın.
+
+```text
+search_datasets({ query: "otopark", limit: 5 })
+  -> results[].name ve results[].id
+
+inspect_dataset({ dataset: results[0].name })
+  -> resources[].id, resources[].datastore_active, resources[].fields[]
+
+query_datastore({
+  resource_id: resources[0].id,
+  fields: ["ILCE", "ADI"],
+  filters: { ILCE: "KONAK" },
+  sort: "ADI asc",
+  limit: 20,
+  offset: 0
+})
+  -> records[], total, limit, offset ve fields[]
+```
+
+Yalnızca `datastore_active: true` olan kaynakları `query_datastore` için seçin. `fields` girdisine `inspect_dataset` yanıtındaki alan kimliklerini verin. Sorgu alanı seçmezse CKAN kaydın tüm alanlarını döndürebilir; gerek duymadığınız alanları istememek yanıt boyutunu kontrol etmeye yardımcı olur.
+
+### Sınırlar ve hata yanıtları
+
+| Durum | Davranış |
+| --- | --- |
+| Arama eşleşmesi yok | Başarılı yanıt ve boş `results` dizisi. |
+| Veri setinde sorgulanabilir kaynak yok | `resources` içinde sorgulanabilir olmayan kaynaklar döner; kayıt sorgusu yapmayın. |
+| Şema alınamıyor | Kaynak özeti korunur, `schema_error` ve `schema_errors` bilgileri eklenir, yanıt `isError: true` olur. |
+| Geçersiz girdi | `INVALID_ARGUMENTS` hata kodu ve `isError: true`. |
+| CKAN isteği başarısız | `UPSTREAM_ERROR` hata kodu ve `isError: true`. |
+| Sonuç 64 KiB sınırını aşıyor | Yanıt kesilmez; `RESPONSE_TOO_LARGE` döner. `limit` değerini veya alan sayısını azaltın. |
+
+`search_datasets` en fazla 50 sonuç; `inspect_dataset` en fazla 20 kaynak ve kaynak başına 100 alan; `query_datastore` en fazla 100 kayıt döndürür. Datastore sorgusunda en fazla 50 filtre ve 50 seçili alan kullanılabilir. Sayısal girdiler tam sayı olmalı ve araç şemasındaki aralıkta kalmalıdır. `offset` sıfır veya pozitif; `limit` ve `resource_limit` en az 1 olmalıdır.
 
 ## Gelişmiş Uç Nokta Çağrısı
 

@@ -2,7 +2,7 @@
 
 # Örnek Kullanım Kılavuzu
 
-`examples/` dizinindeki TypeScript betikleri İzmir belediye servislerine ve CKAN kataloğuna canlı istek gönderir. Bunlar çevrimdışı birim testleri değildir. İstek yapılan servis erişilemezse toplu betik hata vererek durabilir.
+`examples/` dizinindeki TypeScript betikleri İzmir belediye servislerine ve CKAN kataloğuna canlı istek gönderir. README'de belgelenen SDK örnekleri ile temsilî CLI ve MCP akışları çevrimdışı testlerle doğrulanır. Canlı örnekler upstream servis erişilemezse hata verebilir.
 
 ## Gereksinimler
 
@@ -36,7 +36,7 @@ bash examples/run-cli.sh
 
 `run-cli.sh`, depo kökünü kendi konumundan bulur ve farklı bir çalışma dizininden de çağrılabilir.
 
-MCP istemci örneği yerel MCP sunucusunu `npx tsx` ile başlatır ve canlı BİSİM verisi ister:
+MCP istemci örneği yerel MCP sunucusunu `npx tsx` ile başlatır, CKAN kataloğunda arama yapar, ilk veri setini inceler ve sınırlı sayıda kayıt ister. CKAN ağı erişilebilir olmalıdır:
 
 ```bash
 npx --yes tsx examples/mcp-client.ts
@@ -63,3 +63,19 @@ npx --yes tsx examples/mcp-client.ts
 | `examples/ulasim.ts` | ESHOT, metro, tramvay, İZBAN, vapur, otopark, havaalanı, tren ve otobüs terminali verileri. |
 
 Dosyaların ayrıntılı listesi için [examples/README.md](../examples/README.md) sayfasına bakın.
+
+## Çevrimdışı doğrulama
+
+README'deki SDK çağrıları ve CLI/MCP iş akışları mock yanıtlarla test edilir. Depo kökünden tüm çevrimdışı testleri çalıştırın:
+
+```bash
+npm test
+```
+
+İlgili örnek testlerini tek başına çalıştırmak için:
+
+```bash
+npx vitest run tests/examples.test.ts tests/cli.test.ts tests/mcp.test.ts
+```
+
+Bu testler gerçek belediye servislerini çağırmaz. Gerçek upstream bağlantılarını ayrıca kontrol etmek için `LIVE_API_TESTS=1 npm run test:live` komutunu kullanın. Canlı testler isteğe bağlıdır ve upstream servis kullanılabilirliğine bağlıdır.

@@ -3,6 +3,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { IzmirAPI } from "../src/index.js";
 import { createMcpServer } from "../src/mcp/index.js";
+import { PACKAGE_VERSION } from "../src/version.js";
 
 const mockFetch = vi.fn();
 vi.stubGlobal("fetch", mockFetch);
@@ -36,6 +37,7 @@ describe("MCP task-focused CKAN tools", () => {
         const { client, server } = await createMcpClient();
         const { tools } = await client.listTools();
 
+        expect(client.getServerVersion()?.version).toBe(PACKAGE_VERSION);
         expect(tools.map((tool) => tool.name)).toEqual(
             expect.arrayContaining([
                 "search_datasets",

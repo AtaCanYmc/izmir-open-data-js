@@ -5,6 +5,7 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprot
 import { pathToFileURL } from "node:url";
 import { CKANPackage, CKANResource, CKANDatastoreField } from "../endpoints/ckan.js";
 import { IzmirAPI } from "../index.js";
+import { PACKAGE_VERSION } from "../version.js";
 
 const DISALLOWED_PROPERTIES = new Set(["__proto__", "constructor", "prototype", "client", "cache", "clearCache"]);
 const MAX_RESPONSE_BYTES = 64 * 1024;
@@ -255,7 +256,7 @@ export function createMcpServer(api: IzmirAPI = new IzmirAPI()): Server {
     const server = new Server(
         {
             name: "izmir-open-data-mcp",
-            version: "1.0.0",
+            version: PACKAGE_VERSION,
         },
         {
             capabilities: {

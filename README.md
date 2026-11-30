@@ -363,6 +363,8 @@ npm run test:coverage
 LIVE_API_TESTS=1 npm run test:live
 ```
 
+`npm test` çevrimdışı paket testlerini çalıştırır. Canlı entegrasyon kontrolleri belediye servislerine bağlıdır ve ayrı yürütülür; bu kontrollerdeki hatalar paket regresyonu anlamına gelmez.
+
 ---
 
 ## Teknik Sıkça Sorulan Sorular (FAQ)

@@ -788,7 +788,9 @@ izmir search tuvalet</div>
 
         <div class="doc-code-block" style="margin-top: 1rem;">
           <div class="doc-code-header"><span>Pipeline Örnekleri</span></div>
-          <div class="doc-code-content"># Veri seti arayıp kimliklerini yazdırma
+          <div class="doc-code-content">set -euo pipefail
+
+# Veri seti arayıp kimliklerini yazdırma
 npx izmir-cli search otopark --format json | jq -r '.results[].name'
 
 # Veri setini bulup ilk sorgulanabilir kaynaktan kayıt alma
@@ -807,6 +809,9 @@ npx izmir-cli datastore d87de3c1-9bc0-4a8c-842a-90cd2a30d03a \\
   --offset 0 \\
   --format json | jq '.records'</div>
         </div>
+        <p class="text-secondary" style="margin-top: 0.75rem;">
+          Arama sonucundaki <code>name</code> veri seti slug'ıdır ve <code>inspect</code> tarafından kabul edilir. <code>datastore</code> ise kaynak UUID'si bekler. Yalnızca <code>datastore_active: true</code> olan kaynaklar sorgulanabilir; alan şeması kayıt satırlarını indirmeden alınır.
+        </p>
       </div>
     </div>
   </main>
@@ -962,6 +967,9 @@ query_datastore({
         </div>
         <p class="text-secondary" style="margin-top: 0.75rem;">
           JSON metni ve yapılandırılmış içeriğin toplam serileştirilmiş boyutu 64 KiB ile sınırlıdır. Sınır aşılırsa veri kesilmez ve araç <code>RESPONSE_TOO_LARGE</code> hatası döndürür. Şema veya CKAN hataları <code>isError: true</code> ile işaretlenir.
+        </p>
+        <p class="text-secondary">
+          Arama eşleşmesi yoksa araç başarılı bir yanıt ve boş <code>results</code> dizisi döndürür. Girdiyi doğrulama hataları <code>INVALID_ARGUMENTS</code>, CKAN istek hataları <code>UPSTREAM_ERROR</code> kodunu taşır. İstemciler hatayı MCP yanıtındaki <code>isError</code> alanından ayırt etmelidir.
         </p>
 
         <div class="doc-card" style="margin-top: 1rem; padding: 1rem;">

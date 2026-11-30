@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createProgram } from "../src/cli/index.js";
+import { PACKAGE_VERSION } from "../src/version.js";
 
 const mockFetch = vi.fn();
 
@@ -27,6 +28,17 @@ describe("CLI", () => {
     afterEach(() => {
         vi.clearAllMocks();
         process.exitCode = 0;
+    });
+
+    it("prints the package version from the CLI entry point", async () => {
+        const writeOut = vi.fn();
+        const program = createProgram().configureOutput({ writeOut }).exitOverride();
+
+        expect(program.version()).toBe(PACKAGE_VERSION);
+        await expect(program.parseAsync(["--version"], { from: "user" })).rejects.toMatchObject({
+            code: "commander.version",
+        });
+        expect(writeOut).toHaveBeenCalledWith(`${PACKAGE_VERSION}\n`);
     });
 
     it("prints complete get results as JSON", async () => {

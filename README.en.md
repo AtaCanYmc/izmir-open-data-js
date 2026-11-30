@@ -363,6 +363,8 @@ npm run test:coverage
 LIVE_API_TESTS=1 npm run test:live
 ```
 
+`npm test` runs the offline package suite. Live integration checks depend on municipal upstream services and run separately; their failures are not package regression results.
+
 ---
 
 ## Technical FAQ

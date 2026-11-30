@@ -5,6 +5,7 @@ import pc from "picocolors";
 import { pathToFileURL } from "node:url";
 import { IzmirClient } from "../client.js";
 import { CKANPackage, CKANResource, ckan } from "../endpoints/ckan.js";
+import { PACKAGE_VERSION } from "../version.js";
 
 type OutputFormat = "table" | "json";
 
@@ -154,7 +155,7 @@ function printInspectionTable(
 
 export function createProgram(clientFactory: () => IzmirClient = () => new IzmirClient()): Command {
     const program = new Command();
-    program.name("izmir-cli").description("Izmir Open Data CLI").version("2.0.0");
+    program.name("izmir-cli").description("Izmir Open Data CLI").version(PACKAGE_VERSION);
 
     program
         .command("get")

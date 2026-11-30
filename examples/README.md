@@ -2,7 +2,7 @@
 
 # Code Examples
 
-These scripts make live requests to İzmir municipal APIs. Run them from the repository root unless noted otherwise. They are demonstrations, not offline tests.
+These scripts make live requests to İzmir municipal APIs. Run them from the repository root unless noted otherwise. README SDK snippets and representative CLI and MCP workflows are verified separately by offline tests.
 
 ## Requirements
 
@@ -32,7 +32,7 @@ npm run build
 bash examples/run-cli.sh
 ```
 
-The MCP client example starts the local MCP server through `npx tsx`, then makes a live BİSİM request:
+The MCP client example starts the local MCP server through `npx tsx`, searches CKAN, inspects the first matching dataset, and requests a small page of records. It requires access to the CKAN portal:
 
 ```bash
 npx --yes tsx examples/mcp-client.ts
@@ -53,7 +53,7 @@ npx --yes tsx examples/mcp-client.ts
 | `izsu.ts` | Dam levels, water production, water analysis, outages, offices, and payment locations. |
 | `kamu.ts` | Banks, municipal offices, post offices, notaries, tax offices, fire stations, and consulates. |
 | `kultur.ts` | Events, libraries, museums, theaters, and cinemas. |
-| `mcp-client.ts` | MCP tool discovery, endpoint listing, and a BİSİM endpoint call. |
+| `mcp-client.ts` | MCP dataset search, resource inspection, and a bounded datastore query. |
 | `run-cli.sh` | Builds the package and runs two live CLI dataset queries. |
 | `saglik.ts` | Hospitals, emergency stations, family health centers, blood centers, and veterinary services. |
 | `ulasim.ts` | ESHOT, metro, tram, İZBAN, ferry, parking, airport, rail, and bus terminal data. |
