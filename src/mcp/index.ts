@@ -2,25 +2,101 @@
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
+import { pathToFileURL } from "node:url";
+import { CKANPackage, CKANResource, CKANDatastoreField } from "../endpoints/ckan.js";
 import { IzmirAPI } from "../index.js";
 
-const api = new IzmirAPI();
-
 const DISALLOWED_PROPERTIES = new Set(["__proto__", "constructor", "prototype", "client", "cache", "clearCache"]);
+const MAX_RESPONSE_BYTES = 64 * 1024;
+const MAX_SEARCH_LIMIT = 50;
+const MAX_DATASTORE_LIMIT = 100;
+const MAX_RESOURCE_LIMIT = 20;
+const MAX_FIELD_LIMIT = 100;
+const MAX_FILTER_COUNT = 50;
+const MAX_FIELDS_PER_QUERY = 50;
 
-const server = new Server(
-    {
-        name: "izmir-open-data-mcp",
-        version: "1.0.0",
-    },
-    {
-        capabilities: {
-            tools: {},
-        },
-    },
-);
+type ToolArguments = Record<string, unknown>;
 
-function getEndpoints() {
+class ToolError extends Error {
+    constructor(
+        readonly code: string,
+        message: string,
+    ) {
+        super(message);
+    }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function getArguments(value: unknown): ToolArguments {
+    if (value === undefined) {
+        return {};
+    }
+    if (!isRecord(value)) {
+        throw new ToolError("INVALID_ARGUMENTS", "Araç argümanları bir JSON nesnesi olmalıdır.");
+    }
+    return value;
+}
+
+function requiredString(args: ToolArguments, name: string): string {
+    const value = args[name];
+    if (typeof value !== "string" || value.trim() === "" || value.length > 1000) {
+        throw new ToolError(
+            "INVALID_ARGUMENTS",
+            `'${name}' boş olmayan ve 1000 karakteri aşmayan bir metin olmalıdır.`,
+        );
+    }
+    return value.trim();
+}
+
+function optionalInteger(
+    args: ToolArguments,
+    name: string,
+    defaultValue: number,
+    minimum: number,
+    maximum: number,
+): number {
+    const value = args[name] === undefined ? defaultValue : args[name];
+    if (typeof value !== "number" || !Number.isSafeInteger(value) || value < minimum || value > maximum) {
+        throw new ToolError(
+            "INVALID_ARGUMENTS",
+            `'${name}' ${minimum} ile ${maximum} arasında bir tam sayı olmalıdır.`,
+        );
+    }
+    return value;
+}
+
+function jsonResponse(value: unknown, isError = false) {
+    const text = JSON.stringify(value, null, 2);
+    if (text === undefined) {
+        throw new ToolError("INVALID_RESULT", "İstenen sonuç JSON biçimine dönüştürülemedi.");
+    }
+    const response = {
+        content: [{ type: "text" as const, text }],
+        ...(isRecord(value) ? { structuredContent: value } : {}),
+        ...(isError ? { isError: true } : {}),
+    };
+    if (Buffer.byteLength(JSON.stringify(response), "utf8") > MAX_RESPONSE_BYTES) {
+        throw new ToolError(
+            "RESPONSE_TOO_LARGE",
+            `Araç sonucu ${MAX_RESPONSE_BYTES} baytlık yanıt sınırını aşıyor. Limiti düşürün veya daha az alan seçin.`,
+        );
+    }
+
+    return response;
+}
+
+function errorResponse(error: unknown) {
+    const code = error instanceof ToolError ? error.code : "UPSTREAM_ERROR";
+    const message = (error instanceof Error ? error.message : "Bilinmeyen bir hata oluştu.").slice(0, 1000);
+    const result = { error: { code, message } };
+
+    return jsonResponse(result, true);
+}
+
+function getEndpoints(api: IzmirAPI): string[] {
     const endpoints: string[] = [];
     for (const [namespace, service] of Object.entries(api)) {
         if (
@@ -39,12 +115,238 @@ function getEndpoints() {
     return endpoints;
 }
 
-server.setRequestHandler(ListToolsRequestSchema, async () => {
+function datasetSummary(pkg: CKANPackage) {
     return {
+        id: pkg.id,
+        name: pkg.name,
+        title: pkg.title,
+        notes: pkg.notes?.slice(0, 500),
+        notes_truncated: (pkg.notes?.length ?? 0) > 500,
+        organization: pkg.organization ? { name: pkg.organization.name, title: pkg.organization.title } : undefined,
+        num_resources: pkg.num_resources,
+        tags: (pkg.tags ?? []).slice(0, 10).map((tag) => tag.name),
+    };
+}
+
+function resourceSummary(resource: CKANResource) {
+    return {
+        id: resource.id,
+        name: resource.name,
+        description: resource.description?.slice(0, 500),
+        description_truncated: (resource.description?.length ?? 0) > 500,
+        format: resource.format,
+        url: resource.url,
+        datastore_active: resource.datastore_active === true,
+    };
+}
+
+function fieldSummary(field: CKANDatastoreField) {
+    return {
+        id: field.id,
+        type: field.type,
+        label: field.info?.label,
+        notes: field.info?.notes?.slice(0, 200),
+        notes_truncated: (field.info?.notes?.length ?? 0) > 200,
+    };
+}
+
+function validateFilters(value: unknown): Record<string, string | number | boolean> | undefined {
+    if (value === undefined) {
+        return undefined;
+    }
+    if (!isRecord(value) || Object.keys(value).length > MAX_FILTER_COUNT) {
+        throw new ToolError(
+            "INVALID_ARGUMENTS",
+            `'filters' en fazla ${MAX_FILTER_COUNT} kayıt içeren bir nesne olmalıdır.`,
+        );
+    }
+
+    const filters: Record<string, string | number | boolean> = {};
+    for (const [field, filterValue] of Object.entries(value)) {
+        if (
+            field.trim() === "" ||
+            field.length > 200 ||
+            ["__proto__", "constructor", "prototype"].includes(field) ||
+            !["string", "number", "boolean"].includes(typeof filterValue) ||
+            (typeof filterValue === "number" && !Number.isFinite(filterValue)) ||
+            (typeof filterValue === "string" && filterValue.length > 1000)
+        ) {
+            throw new ToolError(
+                "INVALID_ARGUMENTS",
+                "Filtre alan adı güvenli olmalı; değeri metin, sayı veya boolean olmalı ve desteklenen sınırları aşmamalıdır.",
+            );
+        }
+        filters[field] = filterValue as string | number | boolean;
+    }
+    return filters;
+}
+
+function validateFields(value: unknown): string[] | undefined {
+    if (value === undefined) {
+        return undefined;
+    }
+    if (!Array.isArray(value) || value.length > MAX_FIELDS_PER_QUERY) {
+        throw new ToolError(
+            "INVALID_ARGUMENTS",
+            `'fields', ${MAX_FIELDS_PER_QUERY} adede kadar alan adı içeren bir dizi olmalıdır.`,
+        );
+    }
+    if (value.some((field) => typeof field !== "string" || field.trim() === "" || field.length > 200)) {
+        throw new ToolError(
+            "INVALID_ARGUMENTS",
+            "Her alan adı boş olmayan ve 200 karakteri aşmayan bir metin olmalıdır.",
+        );
+    }
+    return value.map((field: string) => field.trim());
+}
+
+function optionalString(args: ToolArguments, name: string, maximumLength = 1000): string | undefined {
+    const value = args[name];
+    if (value === undefined) {
+        return undefined;
+    }
+    if (typeof value !== "string" || value.length > maximumLength) {
+        throw new ToolError("INVALID_ARGUMENTS", `'${name}' ${maximumLength} karakteri aşmayan bir metin olmalıdır.`);
+    }
+    return value;
+}
+
+async function inspectDataset(api: IzmirAPI, args: ToolArguments) {
+    const dataset = requiredString(args, "dataset");
+    const resourceLimit = optionalInteger(args, "resource_limit", 20, 1, MAX_RESOURCE_LIMIT);
+    const pkg = await api.ckan.getPackage(dataset);
+    const allResources = pkg.resources ?? [];
+    const resources = [];
+    let schemaError = false;
+
+    for (const resource of allResources.slice(0, resourceLimit)) {
+        const inspected = resourceSummary(resource);
+        if (inspected.datastore_active) {
+            try {
+                const schema = await api.ckan.searchDatastore(resource.id, { limit: 0 });
+                const fields = schema.fields ?? [];
+                Object.assign(inspected, {
+                    fields: fields.slice(0, MAX_FIELD_LIMIT).map(fieldSummary),
+                    fields_total: fields.length,
+                    fields_truncated: fields.length > MAX_FIELD_LIMIT,
+                });
+            } catch (error) {
+                schemaError = true;
+                Object.assign(inspected, {
+                    schema_error: error instanceof Error ? error.message : "Bilinmeyen bir şema sorgusu hatası oluştu.",
+                });
+            }
+        }
+        resources.push(inspected);
+    }
+
+    return {
+        dataset: datasetSummary(pkg),
+        resources,
+        resources_returned: resources.length,
+        resources_total: allResources.length,
+        resources_truncated: allResources.length > resources.length,
+        ...(schemaError ? { warning: "One or more datastore schemas could not be loaded." } : {}),
+        schema_errors: schemaError,
+    };
+}
+
+export function createMcpServer(api: IzmirAPI = new IzmirAPI()): Server {
+    const server = new Server(
+        {
+            name: "izmir-open-data-mcp",
+            version: "1.0.0",
+        },
+        {
+            capabilities: {
+                tools: {},
+            },
+        },
+    );
+
+    server.setRequestHandler(ListToolsRequestSchema, async () => ({
         tools: [
             {
+                name: "search_datasets",
+                description: "CKAN veri seti kataloğunda metinle arama yapar ve kısa veri seti özetleri döndürür.",
+                inputSchema: {
+                    type: "object",
+                    properties: {
+                        query: {
+                            type: "string",
+                            minLength: 1,
+                            maxLength: 500,
+                            description: "Veri seti kataloğunda aranacak metin.",
+                        },
+                        limit: { type: "integer", minimum: 1, maximum: MAX_SEARCH_LIMIT, default: 10 },
+                        offset: { type: "integer", minimum: 0, description: "Başlangıç sonuç indeksi." },
+                    },
+                    required: ["query"],
+                },
+            },
+            {
+                name: "inspect_dataset",
+                description:
+                    "CKAN veri setini ve kaynaklarını inceler. Şeması alınabilen Datastore kaynaklarının alanlarını da döndürür.",
+                inputSchema: {
+                    type: "object",
+                    properties: {
+                        dataset: {
+                            type: "string",
+                            minLength: 1,
+                            maxLength: 1000,
+                            description: "Veri seti adı veya search_datasets aracından alınan UUID.",
+                        },
+                        resource_limit: {
+                            type: "integer",
+                            minimum: 1,
+                            maximum: MAX_RESOURCE_LIMIT,
+                            default: 20,
+                        },
+                    },
+                    required: ["dataset"],
+                },
+            },
+            {
+                name: "query_datastore",
+                description:
+                    "CKAN Datastore kaynağını filtre, alan seçimi, tam metin arama, sıralama ve sayfalama seçenekleriyle sorgular.",
+                inputSchema: {
+                    type: "object",
+                    properties: {
+                        resource_id: {
+                            type: "string",
+                            minLength: 1,
+                            maxLength: 1000,
+                            description: "inspect_dataset aracından alınan Datastore kaynak UUID'si.",
+                        },
+                        query: { type: "string", maxLength: 1000, description: "İsteğe bağlı tam metin araması." },
+                        filters: {
+                            type: "object",
+                            description: 'Alan ve değer filtreleri. Örnek: {"ILCE":"KONAK"}.',
+                            maxProperties: MAX_FILTER_COUNT,
+                            propertyNames: { minLength: 1, maxLength: 200 },
+                            additionalProperties: { type: ["string", "number", "boolean"] },
+                        },
+                        fields: {
+                            type: "array",
+                            items: { type: "string", minLength: 1, maxLength: 200 },
+                            maxItems: MAX_FIELDS_PER_QUERY,
+                        },
+                        sort: {
+                            type: "string",
+                            maxLength: 200,
+                            description: 'CKAN sıralama ifadesi. Örnek: "ADI asc".',
+                        },
+                        limit: { type: "integer", minimum: 1, maximum: MAX_DATASTORE_LIMIT, default: 20 },
+                        offset: { type: "integer", minimum: 0, description: "Başlangıç kayıt indeksi." },
+                    },
+                    required: ["resource_id"],
+                },
+            },
+            {
                 name: "list_endpoints",
-                description: "İzmir Open Data API içerisindeki tüm erişilebilir servisleri ve metodları listeler.",
+                description: "Gelişmiş kullanım için çağrılabilir servis metotlarını listeler.",
                 inputSchema: {
                     type: "object",
                     properties: {},
@@ -52,21 +354,21 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
             },
             {
                 name: "call_endpoint",
-                description: "İzmir Open Data API'sinden belirli bir servisi çağırır.",
+                description: "Gelişmiş kullanım için belirli bir servis metodunu pozisyonel argümanlarla çağırır.",
                 inputSchema: {
                     type: "object",
                     properties: {
                         namespace: {
                             type: "string",
-                            description: "Servis adı (Örn: 'bisim', 'eshot', 'otopark')",
+                            description: "Servis ad alanı. Örnek: 'bisim', 'eshot' veya 'otopark'.",
                         },
                         endpoint_name: {
                             type: "string",
-                            description: "Çalıştırılacak metodun adı (Örn: 'getIstasyonList')",
+                            description: "Servis ad alanındaki metot adı.",
                         },
                         args: {
                             type: "array",
-                            description: "Metoda geçirilecek argümanlar dizisi (opsiyonel)",
+                            description: "Metoda aktarılacak pozisyonel argümanlar.",
                             items: {},
                         },
                     },
@@ -74,79 +376,103 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
                 },
             },
         ],
-    };
-});
+    }));
 
-server.setRequestHandler(CallToolRequestSchema, async (request) => {
-    if (request.params.name === "list_endpoints") {
-        return {
-            content: [
-                {
-                    type: "text",
-                    text: JSON.stringify(getEndpoints(), null, 2),
-                },
-            ],
-        };
-    }
-
-    if (request.params.name === "call_endpoint") {
-        const { namespace, endpoint_name, args = [] } = request.params.arguments as any;
-
-        if (!namespace || !endpoint_name) {
-            throw new Error("namespace ve endpoint_name gereklidir.");
-        }
-
-        if (DISALLOWED_PROPERTIES.has(namespace) || !Object.prototype.hasOwnProperty.call(api, namespace)) {
-            throw new Error(`Yetkisiz veya geçersiz namespace: '${namespace}'.`);
-        }
-
-        const service = (api as any)[namespace];
-        if (!service || typeof service !== "object") {
-            throw new Error(`Namespace '${namespace}' bulunamadı.`);
-        }
-
-        if (DISALLOWED_PROPERTIES.has(endpoint_name) || !Object.prototype.hasOwnProperty.call(service, endpoint_name)) {
-            throw new Error(`Metod '${endpoint_name}', '${namespace}' içerisinde bulunamadı.`);
-        }
-
-        const method = service[endpoint_name];
-        if (typeof method !== "function") {
-            throw new Error(`Metod '${endpoint_name}', '${namespace}' içerisinde geçerli bir fonksiyon değil.`);
-        }
-
+    server.setRequestHandler(CallToolRequestSchema, async (request) => {
         try {
-            const result = await method.apply(service, args);
-            return {
-                content: [
-                    {
-                        type: "text",
-                        text: JSON.stringify(result, null, 2),
-                    },
-                ],
-            };
-        } catch (error: any) {
-            return {
-                content: [
-                    {
-                        type: "text",
-                        text: `Endpoint çağrılırken hata oluştu: ${error.message}`,
-                    },
-                ],
-                isError: true,
-            };
+            const args = getArguments(request.params.arguments);
+            switch (request.params.name) {
+                case "search_datasets": {
+                    const query = optionalString(args, "query", 500);
+                    if (query === undefined || query.trim() === "") {
+                        throw new ToolError("INVALID_ARGUMENTS", "'query' boş olmayan bir metin olmalıdır.");
+                    }
+                    const limit = optionalInteger(args, "limit", 10, 1, MAX_SEARCH_LIMIT);
+                    const offset = optionalInteger(args, "offset", 0, 0, Number.MAX_SAFE_INTEGER);
+                    const result = await api.ckan.searchPackages(query, { rows: limit, start: offset });
+                    return jsonResponse({
+                        count: result.count,
+                        limit,
+                        offset,
+                        results: result.results.map(datasetSummary),
+                    });
+                }
+                case "inspect_dataset": {
+                    const result = await inspectDataset(api, args);
+                    return jsonResponse(result, result.schema_errors);
+                }
+                case "query_datastore": {
+                    const resourceId = requiredString(args, "resource_id");
+                    const limit = optionalInteger(args, "limit", 20, 1, MAX_DATASTORE_LIMIT);
+                    const offset = optionalInteger(args, "offset", 0, 0, Number.MAX_SAFE_INTEGER);
+                    const query = optionalString(args, "query");
+                    const sort = optionalString(args, "sort", 200);
+                    const filters = validateFilters(args.filters);
+                    const fields = validateFields(args.fields);
+                    const result = await api.ckan.searchDatastore(resourceId, {
+                        ...(query !== undefined ? { q: query } : {}),
+                        ...(filters !== undefined ? { filters } : {}),
+                        ...(fields !== undefined ? { fields } : {}),
+                        ...(sort !== undefined ? { sort } : {}),
+                        limit,
+                        offset,
+                    });
+                    return jsonResponse(result);
+                }
+                case "list_endpoints":
+                    return jsonResponse(getEndpoints(api));
+                case "call_endpoint": {
+                    const namespace = requiredString(args, "namespace");
+                    const endpointName = requiredString(args, "endpoint_name");
+                    const endpointArgs = args.args ?? [];
+                    if (!Array.isArray(endpointArgs)) {
+                        throw new ToolError("INVALID_ARGUMENTS", "'args' bir dizi olmalıdır.");
+                    }
+                    if (DISALLOWED_PROPERTIES.has(namespace) || !Object.prototype.hasOwnProperty.call(api, namespace)) {
+                        throw new ToolError("INVALID_ENDPOINT", `'${namespace}' ad alanı geçersiz veya yetkisiz.`);
+                    }
+                    const service = (api as any)[namespace];
+                    if (!service || typeof service !== "object") {
+                        throw new ToolError("INVALID_ENDPOINT", `'${namespace}' ad alanı bulunamadı.`);
+                    }
+                    if (
+                        DISALLOWED_PROPERTIES.has(endpointName) ||
+                        !Object.prototype.hasOwnProperty.call(service, endpointName)
+                    ) {
+                        throw new ToolError(
+                            "INVALID_ENDPOINT",
+                            `'${endpointName}' metodu '${namespace}' ad alanında bulunamadı.`,
+                        );
+                    }
+                    const method = service[endpointName];
+                    if (typeof method !== "function") {
+                        throw new ToolError(
+                            "INVALID_ENDPOINT",
+                            `'${endpointName}' metodu '${namespace}' ad alanında çağrılabilir değil.`,
+                        );
+                    }
+                    return jsonResponse(await method.apply(service, endpointArgs));
+                }
+                default:
+                    throw new ToolError("UNKNOWN_TOOL", `'${request.params.name}' aracı bulunamadı.`);
+            }
+        } catch (error) {
+            return errorResponse(error);
         }
-    }
+    });
 
-    throw new Error(`Araç (Tool) bulunamadı: ${request.params.name}`);
-});
+    return server;
+}
 
 async function main() {
     const transport = new StdioServerTransport();
-    await server.connect(transport);
-    console.error("Izmir Open Data MCP Server başlatıldı (stdio üzerinden iletisim kuruyor)");
+    await createMcpServer().connect(transport);
+    console.error("İzmir Açık Veri MCP Sunucusu stdio üzerinden başlatıldı.");
 }
 
-main().catch((error) => {
-    console.error("MCP Sunucusu başlatılırken hata oluştu:", error);
-    process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    main().catch((error) => {
+        console.error("MCP Sunucusu başlatılırken hata oluştu:", error);
+        process.exit(1);
+    });
+}

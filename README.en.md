@@ -158,7 +158,7 @@ Use `search` to find a dataset, `inspect` to identify a queryable resource and i
 
 ### 3. Model Context Protocol (MCP) Server
 
-`izmir-open-data-js` includes a standard Model Context Protocol server (`izmir-mcp`) allowing AI assistants (Claude Desktop, Cursor, Antigravity) to query municipal datasets natively.
+`izmir-open-data-js` includes a Model Context Protocol server (`izmir-mcp`) for municipal data. Use `search_datasets`, `inspect_dataset`, and `query_datastore` to move from the CKAN catalog to records. `list_endpoints` and `call_endpoint` remain available for advanced use.
 
 Add to `claude_desktop_config.json`:
 

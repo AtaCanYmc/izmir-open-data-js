@@ -224,102 +224,67 @@ izmir-mcp</div>
 
       <div class="doc-section">
         <h2>Sağlanan Araçlar (Tools Reference)</h2>
-        <div class="doc-card" style="margin-top: 1rem;">
-          <div class="doc-card-header">
-            <span class="doc-card-title">1. list_endpoints</span>
-            <span class="doc-card-badge">Discovery Tool</span>
-          </div>
-          <div style="padding: 1.25rem;">
-            <p class="text-secondary" style="font-size: 0.9375rem; margin-bottom: 0.75rem;">
-              İstemcideki tüm servis ad alanlarını ve bunlara bağlı çağrılabilir metotları dinamik olarak listeler. Yapay zeka modeli önce bu aracı çağırarak hangi belediye servislerinin mevcut olduğunu keşfeder.
-            </p>
-            <div class="doc-code-block" style="margin: 0;">
-              <div class="doc-code-header"><span>Örnek Dizi Yanıtı</span></div>
-              <div class="doc-code-content">[
-  "bisim.getIstasyonList",
-  "eczaneler.getNobetciList",
-  "eshot.getHatlar",
-  "eshot.getYakinDurakList",
-  "izsu.getBarajDolulukOranlari",
-  "otopark.getList",
-  "ckan.searchPackages"
-]</div>
-            </div>
-          </div>
+        <p class="text-secondary">
+          CKAN araçları, katalogdan kayıtlara giden iş akışını alan bazlı girdilerle sağlar. Her araç sonucu JSON metni ve MCP <code>structuredContent</code> olarak döner.
+        </p>
+        <div class="doc-table-wrapper" style="margin-top: 1rem;">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Araç</th><th>Girdiler</th><th>Sonuç</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>search_datasets</code></td>
+                <td><code>query</code>, <code>limit</code> (1-50, varsayılan 10), <code>offset</code></td>
+                <td>Kısa veri seti özetleri ve sayım.</td>
+              </tr>
+              <tr>
+                <td><code>inspect_dataset</code></td>
+                <td><code>dataset</code>, <code>resource_limit</code> (1-20, varsayılan 20)</td>
+                <td>Veri seti açıklaması, kaynak kimlikleri, formatlar ve aktif datastore kaynaklarının alanları.</td>
+              </tr>
+              <tr>
+                <td><code>query_datastore</code></td>
+                <td><code>resource_id</code>, <code>filters</code>, <code>fields</code>, <code>query</code>, <code>sort</code>, <code>limit</code>, <code>offset</code></td>
+                <td>Datastore kayıtları ve CKAN sayfalama metaverisi. Limit varsayılan 20, en fazla 100.</td>
+              </tr>
+              <tr>
+                <td><code>list_endpoints</code> / <code>call_endpoint</code></td>
+                <td>Servis adı, metot adı ve isteğe bağlı pozisyonel argümanlar.</td>
+                <td>Gelişmiş kullanım için genel metot keşfi ve çağrısı.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+        <div class="doc-code-block" style="margin-top: 1rem;">
+          <div class="doc-code-header"><span>Veri seti bulup kayıt sorgulama</span></div>
+          <div class="doc-code-content">search_datasets({ "query": "otopark", "limit": 5 })
+inspect_dataset({ "dataset": "otopark-verileri" })
+query_datastore({
+  "resource_id": "resource-uuid",
+  "filters": { "ILCE": "KONAK" },
+  "fields": ["ILCE", "ADI"],
+  "sort": "ADI asc",
+  "limit": 20,
+  "offset": 0
+})</div>
+        </div>
+        <p class="text-secondary" style="margin-top: 0.75rem;">
+          JSON metni ve yapılandırılmış içeriğin toplam serileştirilmiş boyutu 64 KiB ile sınırlıdır. Sınır aşılırsa veri kesilmez ve araç <code>RESPONSE_TOO_LARGE</code> hatası döndürür. Şema veya CKAN hataları <code>isError: true</code> ile işaretlenir.
+        </p>
 
-        <div class="doc-card">
-          <div class="doc-card-header">
-            <span class="doc-card-title">2. call_endpoint</span>
-            <span class="doc-card-badge">Execution Tool</span>
-          </div>
-          <div style="padding: 1.25rem;">
-            <p class="text-secondary" style="font-size: 0.9375rem; margin-bottom: 0.75rem;">
-              Keşfedilen belirli bir belediye API metodunu parametreleriyle birlikte yürütür ve JSON yanıtını model bağlamına döndürür.
-            </p>
-
-            <div class="doc-table-wrapper" style="margin-bottom: 1rem;">
-              <table class="doc-table">
-                <thead>
-                  <tr>
-                    <th>Alan Adı</th>
-                    <th>Tip</th>
-                    <th>Zorunlu</th>
-                    <th>Açıklama</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>namespace</code></td>
-                    <td><code>string</code></td>
-                    <td>Evet</td>
-                    <td>Servis grubu adı (ör: <code>eshot</code>, <code>eczaneler</code>, <code>izsu</code>, <code>bisim</code>).</td>
-                  </tr>
-                  <tr>
-                    <td><code>endpoint_name</code></td>
-                    <td><code>string</code></td>
-                    <td>Evet</td>
-                    <td>Çağrılacak metodun adı (ör: <code>getNobetciList</code>, <code>getYakinDurakList</code>).</td>
-                  </tr>
-                  <tr>
-                    <td><code>args</code></td>
-                    <td><code>array</code></td>
-                    <td>Hayır</td>
-                    <td>Metoda aktarılacak sıralı parametre listesi (ör: koordinatlar, hat no, tarih).</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="doc-code-block" style="margin: 0;">
-              <div class="doc-code-header"><span>Örnek Parametre Çağrısı</span></div>
-              <div class="doc-code-content">{
+        <div class="doc-card" style="margin-top: 1rem; padding: 1rem;">
+          <p class="text-secondary"><code>call_endpoint</code> gelişmiş örneği:</p>
+          <div class="doc-code-block" style="margin-top: 0.75rem;">
+            <div class="doc-code-content">{
   "namespace": "eshot",
   "endpoint_name": "getYakinDurakList",
   "args": [38.4192, 27.1287]
 }</div>
-            </div>
           </div>
         </div>
       </div>
 
-      <div class="doc-section">
-        <h2>Örnek Yapay Zeka Ajanı Diyalogları</h2>
-        
-        <div class="doc-card" style="padding: 1.5rem; margin-bottom: 1.25rem;">
-          <h3 style="font-size: 1rem; color: var(--brand-aegean); margin-bottom: 0.5rem;">Soru: "Şu an Konak'ta açık olan nöbetçi eczaneler nerede?"</h3>
-          <p class="text-secondary" style="font-size: 0.875rem;">
-            Ajan otomatik olarak <code>call_endpoint({ namespace: "eczaneler", endpoint_name: "getNobetciList" })</code> metodunu tetikler. Gelen listeden Konak bölgesindeki eczanelerin telefon, harita koordinatları ve tarif bilgilerini özetleyerek kullanıcıya sunar.
-          </p>
-        </div>
-
-        <div class="doc-card" style="padding: 1.5rem; margin-bottom: 1.25rem;">
-          <h3 style="font-size: 1rem; color: var(--brand-aegean); margin-bottom: 0.5rem;">Soru: "İzmir barajlarının güncel doluluk durumu nedir?"</h3>
-          <p class="text-secondary" style="font-size: 0.875rem;">
-            Ajan <code>call_endpoint({ namespace: "izsu", endpoint_name: "getBarajDolulukOranlari" })</code> aracını çağırır. Tahtalı, Balçova, Gördes ve Ürkmez barajlarının su hacimlerini ve yıllık doluluk oranlarını karşılaştırmalı olarak analiz eder.
-          </p>
-        </div>
-      </div>
     </div>
   </main>
   

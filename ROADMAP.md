@@ -6,44 +6,31 @@ This roadmap focuses on making İzmir open data easier to discover, query, and u
 
 - TypeScript SDK for İzmir municipal and CKAN endpoints.
 - CLI commands for fetching datasets, searching the CKAN catalog, and querying datastore resources.
-- MCP server for listing SDK endpoints and calling them from compatible assistants.
+- MCP server for calling SDK endpoints from compatible assistants.
 - Optional in-memory caching and request retries.
 - CKAN query builder and GeoJSON conversion helpers.
 - Build, unit-test, coverage, lint, type-check, and documentation-link checks in CI.
 
-## Next: make common data tasks easier
+## Implemented after v2.2.0
 
 ### Pipeline-friendly CLI output
 
-Keep tables as the interactive default and add machine-readable output for scripts.
-
-- Add JSON output for `get`, `search`, and `datastore` without truncating or reshaping returned values.
-- Expose the datastore filters, fields, sorting, and pagination already supported by the CKAN client.
-- Validate numeric options and return non-zero exit codes for invalid input and failed requests.
-- Document and test shell-pipeline examples.
-
-**Done when:** scripts can consume complete results, pass filters and pagination, and distinguish a successful empty result from a failed request.
+- Tables remain the interactive default; `get`, `search`, and `datastore` support complete JSON output.
+- Datastore filtering, field selection, sorting, and pagination are available in the CLI.
+- Numeric options are validated, and failed requests return non-zero exit codes.
+- Shell-pipeline examples are documented and covered by offline CLI tests.
 
 ### Dataset discovery from search to records
 
-The CKAN client already searches datasets and retrieves package metadata. Connect those capabilities in the CLI so users can move from a search result to a usable resource.
-
-- Add a dataset inspection command for package description, resources, formats, and resource IDs.
-- Make it clear which resources support datastore queries.
-- Show available fields before users build a datastore query.
-
-**Done when:** a user can find a dataset, identify a queryable resource, inspect its fields, and retrieve matching records without manually copying details from the portal.
+- The `inspect` CLI command shows package descriptions, resources, formats, resource IDs, and datastore availability.
+- Datastore-enabled resources include field definitions so users can proceed to a record query.
 
 ### Task-focused MCP tools
 
-Keep the generic endpoint caller for advanced use, and add tools that describe common data workflows directly.
-
-- Search the dataset catalog.
-- Inspect a dataset and its resources.
-- Query a datastore resource with filters, fields, and pagination.
-- Return structured results with bounded response sizes and clear errors.
-
-**Done when:** an MCP client can discover a dataset and retrieve a focused result without guessing endpoint names or positional arguments.
+- `search_datasets`, `inspect_dataset`, and `query_datastore` cover common CKAN tasks with named arguments.
+- Results include MCP structured content and are bounded by a serialized response-size limit.
+- Validation, schema, and upstream failures return clear tool errors.
+- `list_endpoints` and `call_endpoint` remain available for advanced use.
 
 ## Next: strengthen trust and maintenance
 

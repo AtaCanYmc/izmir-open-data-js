@@ -57,7 +57,7 @@ npx --yes tsx examples/mcp-client.ts
 | `examples/izsu.ts` | Baraj, su üretimi ve analizi, kesintiler, şubeler ve vezneler. |
 | `examples/kamu.ts` | Banka, belediye, PTT, noter, vergi dairesi, itfaiye ve konsolosluk verileri. |
 | `examples/kultur.ts` | Etkinlik, kütüphane, müze, tiyatro ve sinema sorguları. |
-| `examples/mcp-client.ts` | MCP araçlarını ve uç noktaları listeleme, BİSİM uç noktasını çağırma. |
+| `examples/mcp-client.ts` | MCP araçlarıyla CKAN kataloğunda arama, veri seti inceleme ve sınırlı kayıt sorgusu. |
 | `examples/run-cli.sh` | Paketi derleyip iki canlı CLI veri seti sorgusu çalıştırma. |
 | `examples/saglik.ts` | Hastane, acil yardım, aile sağlığı, kan merkezi ve veterinerlik verileri. |
 | `examples/ulasim.ts` | ESHOT, metro, tramvay, İZBAN, vapur, otopark, havaalanı, tren ve otobüs terminali verileri. |

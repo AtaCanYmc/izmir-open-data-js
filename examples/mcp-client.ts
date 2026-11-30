@@ -1,86 +1,97 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { resolve, dirname } from "path";
-import { fileURLToPath } from "url";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const directory = dirname(fileURLToPath(import.meta.url));
 
-async function main() {
-  console.log("MCP Client başlatılıyor...");
-  
-  // MCP Sunucusunun yolunu belirliyoruz
-  const serverPath = resolve(__dirname, "../src/mcp/index.ts");
-
-  const transport = new StdioClientTransport({
-    command: "npx",
-    args: ["--yes", "tsx", serverPath],
-  });
-
-  const client = new Client(
-    {
-      name: "izmir-mcp-test-client",
-      version: "1.0.0",
-    },
-    {
-      capabilities: {}
+function readToolResult<T>(result: {
+    content: { type: string; text?: string }[];
+    structuredContent?: Record<string, unknown>;
+    isError?: boolean;
+}): T {
+    if (result.isError) {
+        throw new Error(result.content.find((item) => item.type === "text")?.text ?? "MCP tool failed.");
     }
-  );
-
-  console.log("MCP Sunucusuna bağlanılıyor...");
-  await client.connect(transport);
-  console.log("Bağlantı başarılı!\n");
-
-  try {
-    // 1. Sunucudaki araçları listele
-    console.log("=== Sunucudaki Araçlar (Tools) Sorgulanıyor ===");
-    const tools = await client.listTools();
-    console.log(`Sunucu toplam ${tools.tools.length} adet araç destekliyor.`);
-    tools.tools.forEach(tool => {
-        console.log(`- ${tool.name}: ${tool.description}`);
-    });
-    console.log("\n");
-
-    // 2. list_endpoints aracını çağır
-    console.log("=== list_endpoints Aracı Çağrılıyor ===");
-    const endpointsResult = await client.callTool({
-        name: "list_endpoints",
-        arguments: {}
-    });
-    
-    // endpointsResult.content[0].text json string'dir
-    const endpoints = JSON.parse((endpointsResult.content as any)[0].text);
-    console.log(`Toplam ${endpoints.length} adet endpoint bulundu.`);
-    console.log("İlk 5 endpoint:");
-    console.log(endpoints.slice(0, 5));
-    console.log("\n");
-
-    // 3. call_endpoint aracını çağırarak veri çek (Örnek: bisim.getIstasyonList)
-    console.log("=== call_endpoint Aracı Çağrılıyor (bisim.getIstasyonList) ===");
-    const bisimResult = await client.callTool({
-        name: "call_endpoint",
-        arguments: {
-            namespace: "bisim",
-            endpoint_name: "getIstasyonList"
-        }
-    });
-
-    if (bisimResult.isError) {
-        console.error("Hata oluştu:", (bisimResult.content as any)[0].text);
-    } else {
-        const istasyonlar = JSON.parse((bisimResult.content as any)[0].text);
-        console.log(`Başarıyla ${istasyonlar.length} adet BİSİM istasyonu çekildi.`);
-        console.log("İlk istasyon örneği:");
-        console.log(istasyonlar[0]);
+    if (result.structuredContent) {
+        return result.structuredContent as T;
     }
-
-  } catch (error) {
-    console.error("Beklenmeyen hata:", error);
-  } finally {
-    // Bağlantıyı kapat
-    console.log("\nBağlantı kapatılıyor...");
-    await client.close();
-  }
+    const text = result.content.find((item) => item.type === "text")?.text;
+    if (!text) {
+        throw new Error("MCP tool returned no result.");
+    }
+    return JSON.parse(text) as T;
 }
 
-main().catch(console.error);
+async function main() {
+    const serverPath = resolve(directory, "../src/mcp/index.ts");
+    const transport = new StdioClientTransport({
+        command: "npx",
+        args: ["--yes", "tsx", serverPath],
+    });
+    const client = new Client(
+        {
+            name: "izmir-mcp-example-client",
+            version: "1.0.0",
+        },
+        { capabilities: {} },
+    );
+
+    await client.connect(transport);
+    try {
+        const search = readToolResult<{
+            results: { name: string; title: string }[];
+        }>(
+            await client.callTool({
+                name: "search_datasets",
+                arguments: { query: "otopark", limit: 5 },
+            }),
+        );
+        const dataset = search.results[0];
+        if (!dataset) {
+            console.log("Arama eşleşmesi bulunamadı.");
+            return;
+        }
+
+        const inspection = readToolResult<{
+            resources: { id: string; name: string; datastore_active: boolean; fields?: { id: string }[] }[];
+        }>(
+            await client.callTool({
+                name: "inspect_dataset",
+                arguments: { dataset: dataset.name },
+            }),
+        );
+        const resource = inspection.resources.find((item) => item.datastore_active);
+        if (!resource) {
+            console.log(`${dataset.title} veri setinde sorgulanabilir kaynak yok.`);
+            return;
+        }
+
+        const result = readToolResult<{
+            records: Record<string, unknown>[];
+            total: number;
+        }>(
+            await client.callTool({
+                name: "query_datastore",
+                arguments: {
+                    resource_id: resource.id,
+                    fields: resource.fields?.slice(0, 5).map((field) => field.id),
+                    limit: 5,
+                    offset: 0,
+                },
+            }),
+        );
+
+        console.log(`Veri seti: ${dataset.title}`);
+        console.log(`Kaynak: ${resource.name} (${resource.id})`);
+        console.log(`Toplam kayıt: ${result.total}`);
+        console.log(JSON.stringify(result.records, null, 2));
+    } finally {
+        await client.close();
+    }
+}
+
+main().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+});

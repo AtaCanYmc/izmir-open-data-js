@@ -158,7 +158,7 @@ Veri setini `search` ile bulup `inspect` ile sorgulanabilir kaynak ve alanların
 
 ### 3. Model Context Protocol (MCP) Sunucusu
 
-`izmir-open-data-js`, Claude Desktop veya Cursor gibi yapay zeka araçlarına belediye verilerini sunan standart bir MCP sunucusu (`izmir-mcp`) barındırır.
+`izmir-open-data-js`, Claude Desktop veya Cursor gibi MCP istemcilerine belediye verilerini sunar. Sunucu `search_datasets`, `inspect_dataset` ve `query_datastore` araçlarıyla CKAN kataloğundan kayıtlara giden akışı sağlar. `list_endpoints` ve `call_endpoint` gelişmiş kullanım için kullanılabilir.
 
 `claude_desktop_config.json` dosyasına ekleyin:
 
