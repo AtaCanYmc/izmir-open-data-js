@@ -10,6 +10,7 @@ This roadmap focuses on making İzmir open data easier to discover, query, and u
 - Optional in-memory caching and request retries.
 - CKAN query builder and GeoJSON conversion helpers.
 - Build, unit-test, coverage, lint, type-check, and documentation-link checks in CI.
+- Release Please configuration for Conventional Commit based release PRs and npm publishing.
 
 ## Implemented after v2.2.0
 
@@ -32,22 +33,29 @@ This roadmap focuses on making İzmir open data easier to discover, query, and u
 - Validation, schema, and upstream failures return clear tool errors.
 - `list_endpoints` and `call_endpoint` remain available for advanced use.
 
-## Next: strengthen trust and maintenance
-
 ### Keep package metadata consistent
 
-- Derive CLI and MCP server versions from the package version instead of maintaining separate constants.
-- Test the version shown by each installed entry point.
-
-**Done when:** package, CLI, and MCP report the same release version.
+- CLI `--version` and MCP server metadata use the version from `package.json`.
+- Offline tests verify the CLI output and MCP handshake version.
 
 ### Make examples verifiable
 
-- Add offline tests for the documented SDK, CLI, and MCP workflows.
-- Keep live municipal API checks optional, and report upstream failures separately from package regressions.
-- Check English and Turkish guides when commands or public behavior change.
+- Offline tests cover the documented SDK calls and representative CLI and MCP workflows.
+- Municipal API integration checks remain optional and report upstream failures separately.
+- Turkish and English guides describe the tested examples and current command behavior.
 
-**Done when:** examples match current command behavior and can be checked without relying on municipal services being available.
+### Align local checks with CI
+
+- `make check` runs build, lint, typecheck, and offline tests.
+- `make package-dry-run` builds, tests, and previews the npm package contents without publishing.
+
+## Next: improve catalog search
+
+- Expose CKAN search filters and sorting in the CLI and task-focused MCP search tool.
+- Keep current keyword search defaults and add tests for filter, sort, empty-result, and upstream-error behavior.
+- Document which search options are CKAN filters and how they differ from datastore record filters.
+
+**Done when:** users can narrow catalog searches by supported CKAN metadata without switching to direct API calls.
 
 ## Later: improve data handling where users need it
 

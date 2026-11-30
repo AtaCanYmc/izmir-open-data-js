@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help install build lint lint-fix format test test-coverage test-live clean check site-build site-serve docs-build docs-serve serve
+.PHONY: help install build lint lint-fix format typecheck test test-coverage test-live clean check package-dry-run site-build site-serve docs-build docs-serve serve
 
 help: ## Show this help message
 	@echo "Usage: make [target]"
@@ -23,6 +23,9 @@ lint-fix: ## Automatically fix ESLint formatting and style errors
 format: ## Format code with Prettier
 	npm run format
 
+typecheck: ## Run the TypeScript compiler without emitting files
+	npx tsc --noEmit
+
 test: ## Run unit tests (excludes live API network tests)
 	npm test
 
@@ -32,7 +35,10 @@ test-coverage: ## Run unit tests with code coverage report
 test-live: ## Run live API integration tests against municipal endpoints
 	npm run test:live
 
-check: build lint test ## Run full build, lint, and unit test pipeline
+check: build lint typecheck test ## Run build, lint, typecheck, and unit test pipeline
+
+package-dry-run: build test ## Build, test, and preview the npm package contents without publishing
+	npm pack --dry-run
 
 site-build: ## Build showcase and HTML documentation pages into site/
 	npm run site:build
