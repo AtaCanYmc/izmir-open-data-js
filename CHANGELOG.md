@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [2.4.0](https://github.com/AtaCanYmc/izmir-open-data-js/compare/v2.3.0...v2.4.0) (2026-12-02)
+
+
+### Features
+
+* add launch video links to README files and update .gitignore ([752fd23](https://github.com/AtaCanYmc/izmir-open-data-js/commit/752fd236e42568a4d0c7a843a5a6112f91abc0d5))
+
 ## [2.3.0](https://github.com/AtaCanYmc/izmir-open-data-js/compare/v2.2.0...v2.3.0) (2026-11-30)
 
 
