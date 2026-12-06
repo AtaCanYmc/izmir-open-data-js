@@ -94,6 +94,8 @@ console.log("BİSİM Durumu:", bisim);
 
 `izmir-cli` ile belediye veri setlerini terminalden sorgulayabilirsiniz. Varsayılan çıktı tablo biçimindedir; `--format json` tam sonucu betiklerin kullanabilmesi için stdout'a yazar.
 
+![izmir-cli terminal demosu: komut listesi, nöbetçi eczaneler, CKAN arama, veri seti inceleme, datastore sorgulama ve JSON çıktısı.](assets/demo.gif)
+
 Homebrew ile kurulum (macOS / Linux):
 
 ```bash

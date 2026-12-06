@@ -94,6 +94,8 @@ console.log("BİSİM status:", bisim);
 
 Query municipal datasets from your terminal with `izmir-cli`. Results use tables by default; `--format json` writes the complete result to stdout for scripts.
 
+![izmir-cli terminal demo showing command help, duty pharmacies, CKAN search, dataset inspection, datastore query, and JSON output.](assets/demo.gif)
+
 Install via Homebrew (macOS / Linux):
 
 ```bash
