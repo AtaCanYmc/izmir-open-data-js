@@ -1,8 +1,8 @@
 class IzmirCli < Formula
   desc "Izmir Buyuksehir Belediyesi Acik Veri Portali CLI Araci"
   homepage "https://github.com/AtaCanYmc/izmir-open-data-js"
-  url "https://registry.npmjs.org/izmir-open-data-js/-/izmir-open-data-js-2.0.0.tgz"
-  sha256 "80652959104a6941d2b736c44902c959ece23a952af6bfbbda9a39e29996df41"
+  url "https://registry.npmjs.org/izmir-open-data-js/-/izmir-open-data-js-2.3.0.tgz"
+  sha256 "ea216a154853a23167f568672d9ff20c1036eaa18aecf7bc854310d36912a9b7"
   license "Apache-2.0"
 
   depends_on "node"

@@ -23,7 +23,7 @@ brew install AtaCanYmc/tap/izmir-cli
 
 | Formula | Version | Description | Target Binaries | License |
 | :--- | :--- | :--- | :--- | :--- |
-| [`izmir-cli.rb`](izmir-cli.rb) | `2.0.0` | İzmir Büyükşehir Belediyesi Açık Veri Portalı CLI Aracı | `izmir-cli`, `izmir`, `izmir-mcp` | Apache-2.0 |
+| [`izmir-cli.rb`](izmir-cli.rb) | `2.3.0` | İzmir Büyükşehir Belediyesi Açık Veri Portalı CLI Aracı | `izmir-cli`, `izmir`, `izmir-mcp` | Apache-2.0 |
 
 ## Verification
 
