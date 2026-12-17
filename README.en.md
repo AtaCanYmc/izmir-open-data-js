@@ -151,6 +151,12 @@ Add to `claude_desktop_config.json`:
 
 For tool schemas and stdio configurations, see [docs/MCP.md](docs/MCP.md).
 
+Install the bundled multi-purpose Agent Skills ([skills/README.md](skills/README.md)) for coding agents:
+
+```bash
+npx skills add AtaCanYmc/izmir-open-data-js
+```
+
 ### 4. Advanced Features (Cache, Retry, CKAN Query Builder, GeoJSON)
 
 #### In-Memory TTL Cache
@@ -303,6 +309,8 @@ izmir-open-data-js/
 ├── docs/                      # CLI, MCP, and endpoint reference documents
 ├── examples/                  # Executable example scripts for each domain
 ├── Formula/                   # Homebrew tap formula specifications
+├── skills/                    # Multi-purpose Agent Skills (`skills/README.md`)
+├── specs/                     # Shared cross-SDK API contract (`api-contract.v1.json`)
 ├── src/
 │   ├── cli/                   # izmir-cli terminal application source
 │   ├── common/                # Shared utilities and core type definitions

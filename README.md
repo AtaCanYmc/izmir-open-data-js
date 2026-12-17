@@ -151,6 +151,12 @@ Veri setini `search` ile bulup `inspect` ile sorgulanabilir kaynak ve alanların
 
 Entegrasyon şemaları ve sunucu araçları için [MCP Dokümantasyonu](docs/MCP.md) sayfasına başvurabilirsiniz.
 
+Kodlama ajanları için hazır çok amaçlı skilleri ([skills/README.md](skills/README.md)) tek komutla kurabilirsiniz:
+
+```bash
+npx skills add AtaCanYmc/izmir-open-data-js
+```
+
 ### 4. Gelişmiş Özellikler (Önbellek, Retry, CKAN Sorgu Oluşturucu, GeoJSON)
 
 #### In-Memory TTL Önbellek (Cache)
@@ -303,6 +309,8 @@ izmir-open-data-js/
 ├── docs/                      # CLI, MCP ve uç nokta dokümantasyonları
 ├── examples/                  # Her servis için çalıştırılabilir örnek betikler
 ├── Formula/                   # Homebrew Tap formül tanımlamaları
+├── skills/                    # Yapay zeka kodlama ajanları için çok amaçlı skiller (skills/README.md)
+├── specs/                     # Diller arası ortak API sözleşmesi (`api-contract.v1.json`)
 ├── src/
 │   ├── cli/                   # izmir-cli terminal aracı kaynak kodları
 │   ├── common/                # Tipler ve ortak yardımcı fonksiyonlar
