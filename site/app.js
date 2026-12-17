@@ -535,9 +535,9 @@ Tapped 8 formulae (14 files, 112KB).
 
 $ brew install izmir-cli
 ==> Installing izmir-cli from atacanymc/tap
-==> Downloading registry.npmjs.org/izmir-open-data-js-2.3.0.tgz
+==> Downloading registry.npmjs.org/izmir-open-data-js-2.4.0.tgz
 ==> Symlinking izmir-cli and izmir to /opt/homebrew/bin
-🍺  /opt/homebrew/Cellar/izmir-cli/2.3.0: 96 files, 248.9KB, built in 2 seconds`
+🍺  /opt/homebrew/Cellar/izmir-cli/2.4.0: 96 files, 248.9KB, built in 2 seconds`
   // x-release-please-end
 };
 

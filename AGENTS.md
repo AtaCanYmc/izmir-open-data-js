@@ -2,7 +2,7 @@
 
 ## What this repo is
 
-- `izmir-open-data-js` v2.3.0<!-- x-release-please-version -->: single-package TypeScript ESM library + CLI + MCP server wrapping the Izmir Büyükşehir Belediyesi open-data APIs. No monorepo.
+- `izmir-open-data-js` v2.4.0<!-- x-release-please-version -->: single-package TypeScript ESM library + CLI + MCP server wrapping the Izmir Büyükşehir Belediyesi open-data APIs. No monorepo.
 - `package.json` `"type": "module"`, docs target Node >= 18 (see engine caveat below). Published package ships only `dist/`; `main`/`types` are `dist/index.js` / `dist/index.d.ts`. `dist/` is generated and gitignored. `prepublishOnly` runs `npm run build`.
 - Three shipped entrypoints:
   - Library `IzmirAPI` from `src/index.ts` (`dist/index.js`).
