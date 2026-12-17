@@ -51,4 +51,25 @@ describe("P1: Package Exports, Types, Source Maps & ESM Consumer Smoke Tests", (
         expect(typeof mod.normalizeCoordinate).toBe("function");
         expect(typeof mod.createObjectValidator).toBe("function");
     });
+
+    it("release-please extra-files listesi mevcut, marker içeriyor ve package.json sürümüyle uyumlu", () => {
+        const config = JSON.parse(fs.readFileSync(path.join(rootDir, "release-please-config.json"), "utf8"));
+        const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, ".release-please-manifest.json"), "utf8"));
+
+        expect(manifest["."]).toBe(pkg.version);
+        const extraFiles: string[] = config.packages["."]["extra-files"];
+        expect(Array.isArray(extraFiles)).toBe(true);
+        expect(extraFiles.length).toBeGreaterThan(0);
+
+        for (const relPath of extraFiles) {
+            const fullPath = path.join(rootDir, relPath);
+            expect(fs.existsSync(fullPath), `Missing extra-file: ${relPath}`).toBe(true);
+            const content = fs.readFileSync(fullPath, "utf8");
+            expect(
+                content.includes("x-release-please-version") || content.includes("x-release-please-start-version"),
+                `Missing release-please marker in ${relPath}`,
+            ).toBe(true);
+            expect(content, `Version ${pkg.version} not found in ${relPath}`).toContain(pkg.version);
+        }
+    });
 });

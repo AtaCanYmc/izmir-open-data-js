@@ -117,7 +117,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <a href="${relativeRoot}index.html" class="brand-link" aria-label="İzmir Open Data JS Ana Sayfa">
         <img src="${relativeRoot}assets/logo.svg" alt="Logo" class="brand-logo" width="32" height="32">
         <span>izmir-open-data-js</span>
-        <span class="version-pill">v${packageVersion}</span>
+        <span class="version-pill">v${packageVersion}</span><!-- x-release-please-version -->
       </a>
 
       <nav class="nav-menu" aria-label="Ana Gezinti">
