@@ -540,7 +540,7 @@ describe("P0: CLI & MCP Timeout and Cancellation Propagation", () => {
 
         process.exitCode = undefined;
         await program.parseAsync(["node", "izmir-cli", "--timeout", "abc", "get", "cbs/adayarimada"]);
-        expect(process.exitCode).toBe(1);
+        expect(process.exitCode).toBe(2);
         errSpy.mockRestore();
     });
 

@@ -330,6 +330,8 @@
 | `fetchJsonpSafe(url, options)` | `izmir-open-data-js` | Benzersiz callback üretimi, timeout/abort ve DOM temizliği sağlayan güvenli tarayıcı JSONP taşıma katmanı. |
 | `createObjectValidator(schema)` / `createArrayValidator(schema)` | `izmir-open-data-js` | Sıfır bağımlılıklı, isteğe bağlı çalışma zamanı API yanıt doğrulayıcıları. |
 | `normalizeDate(value)` / `normalizeCoordinate(value)` | `izmir-open-data-js` | Belediye tarih (ISO, `DD.MM.YYYY`, `DD/MM/YYYY`) ve koordinat (ondalık virgül dahil) değerlerini standartlaştırır. |
+| `paginatePackages` / `paginateDatastore` / `collectPages` | `izmir-open-data-js` | CKAN katalog ve Datastore sorguları için async generator sayfalama yardımcıları. |
+| `createMockClient(routes, options)` | `izmir-open-data-js` | Global `fetch`'i değiştirmeden deterministik birim testi yazmak için mock istemci üreticisi. |
 | `CKANQueryBuilder` | `izmir-open-data-js` | CKAN Datastore için zincirlenebilir akıcı arama ve sayfalama oluşturucusu. |
 | `toGeoJSON(data)` | `izmir-open-data-js` | CBS, İZBAN, ESHOT veya POI verilerini standart RFC 7946 GeoJSON FeatureCollection nesnesine dönüştürür. |
 | `toGeoJSONFeature(item)` | `izmir-open-data-js` | Tekil bir POI kaydını GeoJSON Feature nesnesine dönüştürür. |

@@ -177,8 +177,9 @@ const customApi = new IzmirAPI({
 const pharmacies1 = await api.eczaneler.getNobetciList();
 const pharmacies2 = await api.eczaneler.getNobetciList();
 
-// Clear cached entries when needed
+// Clear cached entries or bypass/refresh per request
 api.clearCache();
+const fresh = await api.ckan.listPackages(undefined, { cache: "reload" });
 ```
 
 #### Request Retry Middleware, Timeouts, and Typed Errors

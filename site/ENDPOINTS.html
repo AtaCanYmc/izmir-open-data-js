@@ -91,7 +91,7 @@
       <a href="index.html" class="brand-link" aria-label="İzmir Open Data JS Ana Sayfa">
         <img src="assets/logo.svg" alt="Logo" class="brand-logo" width="32" height="32">
         <span>izmir-open-data-js</span>
-        <span class="version-pill">v2.1.0</span>
+        <span class="version-pill">v2.3.0</span>
       </a>
 
       <nav class="nav-menu" aria-label="Ana Gezinti">
@@ -157,7 +157,7 @@
               >
             </div>
             <div class="doc-search-stats" id="endpoint-search-stats" aria-live="polite">
-              Toplam 36 servis grubu ve 183 metot listeleniyor.
+              Toplam 36 servis grubu ve 185 metot listeleniyor.
             </div>
           </div>
 
@@ -2090,7 +2090,7 @@
           </div>
           <div style="display: flex; align-items: center; gap: 0.75rem;">
             <span class="doc-card-badge" style="background: rgba(2, 132, 199, 0.05); color: var(--text-muted);">Genel Veri</span>
-            <span class="text-muted" style="font-size: 0.8125rem;">11 metot</span>
+            <span class="text-muted" style="font-size: 0.8125rem;">13 metot</span>
           </div>
         </div>
         <div class="doc-table-wrapper">
@@ -2138,6 +2138,16 @@
                   <td>Belediye tarih (ISO, `DD.MM.YYYY`, `DD/MM/YYYY`) ve koordinat (ondalık virgül dahil) değerlerini standartlaştırır. (Modül: <code>izmir-open-data-js</code>)</td>
                 </tr>
               
+                <tr class="endpoint-row" data-search="paginatepackages / paginatedatastore / collectpages ckan katalog ve datastore sorguları için async generator sayfalama yardımcıları. (modül: <code>izmir-open-data-js</code>)">
+                  <td><code class="method-chip">paginatePackages / paginateDatastore / collectPages</code></td>
+                  <td>CKAN katalog ve Datastore sorguları için async generator sayfalama yardımcıları. (Modül: <code>izmir-open-data-js</code>)</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="createmockclient(routes, options) global `fetch`'i değiştirmeden deterministik birim testi yazmak için mock istemci üreticisi. (modül: <code>izmir-open-data-js</code>)">
+                  <td><code class="method-chip">createMockClient(routes, options)</code></td>
+                  <td>Global `fetch`'i değiştirmeden deterministik birim testi yazmak için mock istemci üreticisi. (Modül: <code>izmir-open-data-js</code>)</td>
+                </tr>
+              
                 <tr class="endpoint-row" data-search="ckanquerybuilder ckan datastore için zincirlenebilir akıcı arama ve sayfalama oluşturucusu. (modül: <code>izmir-open-data-js</code>)">
                   <td><code class="method-chip">CKANQueryBuilder</code></td>
                   <td>CKAN Datastore için zincirlenebilir akıcı arama ve sayfalama oluşturucusu. (Modül: <code>izmir-open-data-js</code>)</td>
@@ -2174,7 +2184,7 @@
       const statsEl = document.getElementById("endpoint-search-stats");
       const cards = document.querySelectorAll(".endpoint-module-card");
       const filterBtns = document.querySelectorAll(".quick-filter-btn");
-      const totalCount = 183;
+      const totalCount = 185;
 
       let activeCategory = "all";
 

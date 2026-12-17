@@ -54,6 +54,17 @@ function requiredString(args: ToolArguments, name: string): string {
     return value.trim();
 }
 
+function requiredNumber(args: ToolArguments, name: string, minimum: number, maximum: number): number {
+    const value = args[name];
+    if (typeof value !== "number" || !Number.isFinite(value) || value < minimum || value > maximum) {
+        throw new ToolError(
+            "INVALID_ARGUMENTS",
+            `'${name}' ${minimum} ile ${maximum} arasında geçerli bir sayı olmalıdır.`,
+        );
+    }
+    return value;
+}
+
 function optionalInteger(
     args: ToolArguments,
     name: string,
@@ -297,6 +308,16 @@ export function createMcpServer(api: IzmirAPI = new IzmirAPI(), options: McpServ
                         },
                         limit: { type: "integer", minimum: 1, maximum: MAX_SEARCH_LIMIT, default: 10 },
                         offset: { type: "integer", minimum: 0, description: "Başlangıç sonuç indeksi." },
+                        fq: {
+                            type: "string",
+                            maxLength: 1000,
+                            description: 'CKAN katalog filtresi (Solr fq). Örnek: "organization:ulasim".',
+                        },
+                        sort: {
+                            type: "string",
+                            maxLength: 200,
+                            description: 'Katalog sıralama ifadesi. Örnek: "metadata_modified desc".',
+                        },
                     },
                     required: ["query"],
                 },
@@ -362,6 +383,57 @@ export function createMcpServer(api: IzmirAPI = new IzmirAPI(), options: McpServ
                 },
             },
             {
+                name: "find_nearby_stops",
+                description:
+                    "Verilen enlem ve boylama en yakın ESHOT otobüs duraklarını mesafeye göre sıralı döndürür.",
+                inputSchema: {
+                    type: "object",
+                    properties: {
+                        latitude: { type: "number", minimum: -90, maximum: 90, description: "Enlem (WGS84)." },
+                        longitude: { type: "number", minimum: -180, maximum: 180, description: "Boylam (WGS84)." },
+                        limit: { type: "integer", minimum: 1, maximum: 50, default: 10 },
+                    },
+                    required: ["latitude", "longitude"],
+                },
+            },
+            {
+                name: "summarize_datastore",
+                description:
+                    "CKAN Datastore kaynağının toplam kayıt sayısını, alan şemasını ve isteğe bağlı alan değer dağılımını özetler.",
+                inputSchema: {
+                    type: "object",
+                    properties: {
+                        resource_id: {
+                            type: "string",
+                            minLength: 1,
+                            maxLength: 1000,
+                            description: "CKAN Datastore kaynak UUID'si.",
+                        },
+                        group_by: {
+                            type: "string",
+                            minLength: 1,
+                            maxLength: 200,
+                            description: 'Değer dağılımı hesaplanacak alan adı. Örnek: "ILCE".',
+                        },
+                        sample_limit: {
+                            type: "integer",
+                            minimum: 1,
+                            maximum: 1000,
+                            default: 500,
+                            description: "Dağılım için incelenecek en fazla kayıt adedi.",
+                        },
+                        top_n: {
+                            type: "integer",
+                            minimum: 1,
+                            maximum: 100,
+                            default: 20,
+                            description: "Döndürülecek en yüksek frekanslı grup sayısı.",
+                        },
+                    },
+                    required: ["resource_id"],
+                },
+            },
+            {
                 name: "list_endpoints",
                 description: "Gelişmiş kullanım için çağrılabilir servis metotlarını listeler.",
                 inputSchema: {
@@ -413,7 +485,18 @@ export function createMcpServer(api: IzmirAPI = new IzmirAPI(), options: McpServ
                     }
                     const limit = optionalInteger(args, "limit", 10, 1, MAX_SEARCH_LIMIT);
                     const offset = optionalInteger(args, "offset", 0, 0, Number.MAX_SAFE_INTEGER);
-                    const result = await api.ckan.searchPackages(query, { rows: limit, start: offset }, requestOptions);
+                    const fq = optionalString(args, "fq", 1000)?.trim() || undefined;
+                    const sort = optionalString(args, "sort", 200)?.trim() || undefined;
+                    const result = await api.ckan.searchPackages(
+                        query,
+                        {
+                            rows: limit,
+                            start: offset,
+                            ...(fq !== undefined ? { fq } : {}),
+                            ...(sort !== undefined ? { sort } : {}),
+                        },
+                        requestOptions,
+                    );
                     return jsonResponse({
                         count: result.count,
                         limit,
@@ -446,6 +529,68 @@ export function createMcpServer(api: IzmirAPI = new IzmirAPI(), options: McpServ
                         requestOptions,
                     );
                     return jsonResponse(result);
+                }
+                case "find_nearby_stops": {
+                    const latitude = requiredNumber(args, "latitude", -90, 90);
+                    const longitude = requiredNumber(args, "longitude", -180, 180);
+                    const limit = optionalInteger(args, "limit", 10, 1, 50);
+                    const rawStops = await api.eshot.getYakinDurakList(latitude, longitude);
+                    const stops = [...(rawStops ?? [])]
+                        .sort((a, b) => (a.mesafe ?? Infinity) - (b.mesafe ?? Infinity))
+                        .slice(0, limit);
+                    return jsonResponse({
+                        latitude,
+                        longitude,
+                        total_returned: stops.length,
+                        stops,
+                    });
+                }
+                case "summarize_datastore": {
+                    const resourceId = requiredString(args, "resource_id");
+                    const groupBy = optionalString(args, "group_by", 200)?.trim() || undefined;
+                    const sampleLimit = optionalInteger(args, "sample_limit", 500, 1, 1000);
+                    const topN = optionalInteger(args, "top_n", 20, 1, 100);
+                    const result = await api.ckan.searchDatastore<Record<string, unknown>>(
+                        resourceId,
+                        { limit: groupBy ? sampleLimit : 0 },
+                        requestOptions,
+                    );
+                    const fields = (result.fields ?? []).slice(0, MAX_FIELD_LIMIT).map(fieldSummary);
+                    const records = result.records ?? [];
+                    let breakdown: { value: string; count: number }[] | undefined;
+                    let breakdownTruncated = false;
+
+                    if (groupBy) {
+                        const counts = new Map<string, number>();
+                        for (const record of records) {
+                            const raw = record[groupBy];
+                            const key =
+                                raw === null || raw === undefined || String(raw).trim() === ""
+                                    ? "(boş)"
+                                    : String(raw).trim();
+                            counts.set(key, (counts.get(key) ?? 0) + 1);
+                        }
+                        const sorted = Array.from(counts.entries())
+                            .map(([value, count]) => ({ value, count }))
+                            .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+                        breakdownTruncated = sorted.length > topN;
+                        breakdown = sorted.slice(0, topN);
+                    }
+
+                    return jsonResponse({
+                        resource_id: resourceId,
+                        total: result.total,
+                        sampled: records.length,
+                        field_count: (result.fields ?? []).length,
+                        fields,
+                        ...(groupBy
+                            ? {
+                                  group_by: groupBy,
+                                  breakdown,
+                                  breakdown_truncated: breakdownTruncated,
+                              }
+                            : {}),
+                    });
                 }
                 case "list_endpoints":
                     return jsonResponse(getEndpoints(api));

@@ -7,7 +7,20 @@ import { IzmirClient, RequestOptions } from "../client.js";
 import { CKANPackage, CKANResource, ckan } from "../endpoints/ckan.js";
 import { PACKAGE_VERSION } from "../version.js";
 
-type OutputFormat = "table" | "json";
+export type OutputFormat = "table" | "json" | "csv";
+
+export const CLI_EXIT_CODES = {
+    SUCCESS: 0,
+    UPSTREAM_ERROR: 1,
+    INVALID_ARGUMENTS: 2,
+} as const;
+
+class CliUsageError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = "CliUsageError";
+    }
+}
 
 const formatValue = (val: any) => {
     if (typeof val === "object" && val !== null) {
@@ -21,14 +34,48 @@ const formatValue = (val: any) => {
     return str;
 };
 
+function escapeCsvCell(value: unknown): string {
+    if (value === null || value === undefined) {
+        return "";
+    }
+    const raw = typeof value === "object" ? JSON.stringify(value) : String(value);
+    if (/[",\r\n]/.test(raw)) {
+        return `"${raw.replace(/"/g, '""')}"`;
+    }
+    return raw;
+}
+
+/**
+ * Kayıt dizisini RFC 4180 uyumlu CSV metnine dönüştürür.
+ */
+export function formatCsv(items: Record<string, unknown>[]): string {
+    if (items.length === 0) {
+        return "";
+    }
+    const keySet = new Set<string>();
+    for (const item of items) {
+        if (item && typeof item === "object") {
+            for (const key of Object.keys(item)) {
+                keySet.add(key);
+            }
+        }
+    }
+    const headers = Array.from(keySet);
+    const lines: string[] = [headers.map(escapeCsvCell).join(",")];
+    for (const item of items) {
+        lines.push(headers.map((header) => escapeCsvCell(item?.[header])).join(","));
+    }
+    return lines.join("\n");
+}
+
 function parseInteger(value: string, option: string, allowZero = false): number {
     if (!/^\d+$/.test(value)) {
-        throw new Error(`${option} pozitif bir tam sayı olmalıdır.`);
+        throw new CliUsageError(`${option} pozitif bir tam sayı olmalıdır.`);
     }
 
     const parsed = Number(value);
     if (!Number.isSafeInteger(parsed) || (allowZero ? parsed < 0 : parsed < 1)) {
-        throw new Error(`${option} ${allowZero ? "sıfır veya pozitif" : "pozitif"} bir tam sayı olmalıdır.`);
+        throw new CliUsageError(`${option} ${allowZero ? "sıfır veya pozitif" : "pozitif"} bir tam sayı olmalıdır.`);
     }
 
     return parsed;
@@ -40,7 +87,9 @@ function parseFilters(filters: string[] = []): Record<string, string> {
         const separator = filter.indexOf("=");
         const field = filter.slice(0, separator).trim();
         if (separator < 1 || !field || Object.prototype.hasOwnProperty.call(parsedFilters, field)) {
-            throw new Error(`Geçersiz veya yinelenen filtre: '${filter}'. --filter alan=değer biçiminde olmalıdır.`);
+            throw new CliUsageError(
+                `Geçersiz veya yinelenen filtre: '${filter}'. --filter alan=değer biçiminde olmalıdır.`,
+            );
         }
         parsedFilters[field] = filter.slice(separator + 1);
     }
@@ -53,14 +102,45 @@ function parseFields(fields?: string): string[] | undefined {
     }
     const parsedFields = fields.split(",").map((field) => field.trim());
     if (parsedFields.some((field) => !field)) {
-        throw new Error("--fields boş olmayan, virgülle ayrılmış alan adları almalıdır.");
+        throw new CliUsageError("--fields boş olmayan, virgülle ayrılmış alan adları almalıdır.");
     }
     return parsedFields;
 }
 
-function reportFailure(message: string): void {
+function buildCatalogFq(fqList: string[] = [], organization?: string, tag?: string): string | undefined {
+    const clauses: string[] = [];
+    for (const expr of fqList) {
+        const trimmed = expr.trim();
+        if (!trimmed) {
+            throw new CliUsageError("--fq boş olmayan bir CKAN filtre ifadesi olmalıdır.");
+        }
+        clauses.push(trimmed);
+    }
+    if (organization !== undefined) {
+        const org = organization.trim();
+        if (!org) {
+            throw new CliUsageError("--organization boş olamaz.");
+        }
+        clauses.push(`organization:${org}`);
+    }
+    if (tag !== undefined) {
+        const cleanTag = tag.trim();
+        if (!cleanTag) {
+            throw new CliUsageError("--tag boş olamaz.");
+        }
+        clauses.push(`tags:${cleanTag}`);
+    }
+    return clauses.length > 0 ? clauses.join(" AND ") : undefined;
+}
+
+function reportFailure(message: string, exitCode: number = CLI_EXIT_CODES.UPSTREAM_ERROR): void {
     console.error(pc.bold(pc.red("Hata: ")) + pc.red(message));
-    process.exitCode = 1;
+    process.exitCode = exitCode;
+}
+
+function handleCommandError(error: unknown): void {
+    const code = error instanceof CliUsageError ? CLI_EXIT_CODES.INVALID_ARGUMENTS : CLI_EXIT_CODES.UPSTREAM_ERROR;
+    reportFailure(errorMessage(error), code);
 }
 
 function errorMessage(error: unknown): string {
@@ -68,11 +148,15 @@ function errorMessage(error: unknown): string {
 }
 
 function outputFormatOption(): Option {
-    return new Option("-f, --format <format>", "Çıktı biçimi").choices(["table", "json"]).default("table");
+    return new Option("-f, --format <format>", "Çıktı biçimi").choices(["table", "json", "csv"]).default("table");
 }
 
-function printJson(value: unknown): void {
-    console.log(JSON.stringify(value, null, 2));
+function printJson(value: unknown, compact: boolean): void {
+    console.log(compact ? JSON.stringify(value) : JSON.stringify(value, null, 2));
+}
+
+function printCsv(items: Record<string, unknown>[]): void {
+    console.log(formatCsv(items));
 }
 
 function printTable(items: any[], emptyMessage: string): void {
@@ -153,6 +237,73 @@ function printInspectionTable(
     }
 }
 
+function extractTabularItems(data: any): Record<string, unknown>[] {
+    if (Array.isArray(data)) {
+        return data;
+    }
+    if (typeof data === "object" && data !== null) {
+        if (Array.isArray(data.onemliyer)) {
+            return data.onemliyer;
+        }
+        if (Array.isArray(data.kayitlar)) {
+            return data.kayitlar;
+        }
+        return [data];
+    }
+    return [];
+}
+
+function generateCompletionScript(shell: string): string {
+    const commands = "get search inspect datastore stats completion";
+    const globalFlags = "--timeout --pretty --compact --version --help";
+    switch (shell) {
+        case "bash":
+            return `# izmir-cli bash completion
+_izmir_cli_completions() {
+  local cur="\${COMP_WORDS[COMP_CWORD]}"
+  if [[ \${COMP_CWORD} -eq 1 ]]; then
+    COMPREPLY=( $(compgen -W "${commands} ${globalFlags}" -- "$cur") )
+    return 0
+  fi
+  case "\${COMP_WORDS[1]}" in
+    get) COMPREPLY=( $(compgen -W "--format --pretty --compact --timeout --help" -- "$cur") ) ;;
+    search) COMPREPLY=( $(compgen -W "--limit --offset --fq --organization --tag --sort --format --pretty --compact --timeout --help" -- "$cur") ) ;;
+    inspect) COMPREPLY=( $(compgen -W "--format --pretty --compact --timeout --help" -- "$cur") ) ;;
+    datastore) COMPREPLY=( $(compgen -W "--limit --offset --query --filter --fields --sort --format --pretty --compact --timeout --help" -- "$cur") ) ;;
+    stats) COMPREPLY=( $(compgen -W "--by --limit --format --pretty --compact --timeout --help" -- "$cur") ) ;;
+    completion) COMPREPLY=( $(compgen -W "bash zsh fish" -- "$cur") ) ;;
+  esac
+}
+complete -F _izmir_cli_completions izmir-cli izmir`;
+        case "zsh":
+            return `#compdef izmir-cli izmir
+_izmir_cli() {
+  local -a commands
+  commands=(
+    'get:Fetch and display a dataset'
+    'search:Search the CKAN dataset catalog'
+    'inspect:Inspect a CKAN dataset and its resources'
+    'datastore:Query records from a CKAN datastore resource'
+    'stats:Summarize record counts and field distribution'
+    'completion:Generate shell completion script'
+  )
+  _arguments '1:command:->cmd' '*::arg:->args'
+  case $state in
+    cmd) _describe 'command' commands ;;
+  esac
+}
+compdef _izmir_cli izmir-cli izmir`;
+        case "fish":
+            return `# izmir-cli fish completion
+complete -c izmir-cli -f -n "__fish_use_subcommand" -a "${commands}"
+complete -c izmir -f -n "__fish_use_subcommand" -a "${commands}"
+complete -c izmir-cli -n "__fish_seen_subcommand_from completion" -a "bash zsh fish"
+complete -c izmir -n "__fish_seen_subcommand_from completion" -a "bash zsh fish"`;
+        default:
+            throw new CliUsageError(`Desteklenmeyen kabuk: '${shell}'. Desteklenen değerler: bash, zsh, fish.`);
+    }
+}
+
 export function createProgram(
     clientFactory: () => IzmirClient = () => new IzmirClient(),
     signal?: AbortSignal,
@@ -162,7 +313,9 @@ export function createProgram(
         .name("izmir-cli")
         .description("Izmir Open Data CLI")
         .version(PACKAGE_VERSION)
-        .option("--timeout <ms>", "İstek zaman aşımı süresi (milisaniye)");
+        .option("--timeout <ms>", "İstek zaman aşımı süresi (milisaniye)")
+        .option("--pretty", "JSON çıktısını girintili biçimlendir (varsayılan)")
+        .option("--compact", "JSON çıktısını tek satır sıkıştırılmış biçimde yazdır");
 
     const getRequestOptions = (): RequestOptions<any> | undefined => {
         const rawTimeout = program.opts<{ timeout?: string }>().timeout;
@@ -176,6 +329,14 @@ export function createProgram(
         };
     };
 
+    const isCompactJson = (): boolean => {
+        const opts = program.opts<{ pretty?: boolean; compact?: boolean }>();
+        if (opts.pretty && opts.compact) {
+            throw new CliUsageError("--pretty ve --compact seçenekleri aynı anda kullanılamaz.");
+        }
+        return opts.compact === true;
+    };
+
     program
         .command("get")
         .description("Fetch and display a dataset from Izmir Open Data API.")
@@ -183,15 +344,20 @@ export function createProgram(
         .addOption(outputFormatOption())
         .action(async (datasetId: string, options: { format: OutputFormat }) => {
             if (!/^[a-zA-Z0-9_\-/]+$/.test(datasetId) || datasetId.includes("..")) {
-                reportFailure("Geçersiz veya güvensiz dataset_id formatı.");
+                reportFailure("Geçersiz veya güvensiz dataset_id formatı.", CLI_EXIT_CODES.INVALID_ARGUMENTS);
                 return;
             }
 
             try {
+                const compact = isCompactJson();
                 const requestOptions = getRequestOptions();
                 const data = await clientFactory().get(`ibb/${datasetId}`, requestOptions);
                 if (options.format === "json") {
-                    printJson(data);
+                    printJson(data, compact);
+                    return;
+                }
+                if (options.format === "csv") {
+                    printCsv(extractTabularItems(data));
                     return;
                 }
 
@@ -208,14 +374,14 @@ export function createProgram(
                     } else if (Array.isArray(data.kayitlar)) {
                         items = data.kayitlar;
                     } else {
-                        console.log(JSON.stringify(data, null, 2));
+                        printJson(data, compact);
                         return;
                     }
                 }
 
                 printTable(items, "Veri bulunamadı veya liste boş.");
             } catch (error) {
-                reportFailure(errorMessage(error));
+                handleCommandError(error);
             }
         });
 
@@ -225,49 +391,91 @@ export function createProgram(
         .argument("<query>", "Search keyword (e.g. 'otopark', 'tuvalet', 'itfaiye')")
         .option("-l, --limit <number>", "Maximum results to display", "10")
         .option("--offset <number>", "Starting result index", "0")
+        .option(
+            "--fq <expression>",
+            "CKAN catalog filter query (Solr fq); repeat to combine with AND",
+            (value: string, previous: string[]) => [...previous, value],
+            [],
+        )
+        .option("--organization <slug>", "Filter catalog by organization slug")
+        .option("--tag <tag>", "Filter catalog by tag")
+        .option("--sort <expression>", "Sort catalog results, for example 'metadata_modified desc'")
         .addOption(outputFormatOption())
-        .action(async (query: string, options: { limit: string; offset: string; format: OutputFormat }) => {
-            try {
-                const limit = parseInteger(options.limit, "--limit");
-                const offset = parseInteger(options.offset, "--offset", true);
-                const requestOptions = getRequestOptions();
-                const result = await ckan(clientFactory()).searchPackages(
-                    query,
-                    { rows: limit, start: offset },
-                    requestOptions,
-                );
+        .action(
+            async (
+                query: string,
+                options: {
+                    limit: string;
+                    offset: string;
+                    fq: string[];
+                    organization?: string;
+                    tag?: string;
+                    sort?: string;
+                    format: OutputFormat;
+                },
+            ) => {
+                try {
+                    const compact = isCompactJson();
+                    const limit = parseInteger(options.limit, "--limit");
+                    const offset = parseInteger(options.offset, "--offset", true);
+                    const fq = buildCatalogFq(options.fq, options.organization, options.tag);
+                    const sort = options.sort?.trim() || undefined;
+                    const requestOptions = getRequestOptions();
+                    const result = await ckan(clientFactory()).searchPackages(
+                        query,
+                        {
+                            rows: limit,
+                            start: offset,
+                            ...(fq !== undefined ? { fq } : {}),
+                            ...(sort !== undefined ? { sort } : {}),
+                        },
+                        requestOptions,
+                    );
 
-                if (options.format === "json") {
-                    printJson(result);
-                    return;
+                    if (options.format === "json") {
+                        printJson(result, compact);
+                        return;
+                    }
+                    if (options.format === "csv") {
+                        printCsv(
+                            (result.results ?? []).map((pkg) => ({
+                                id: pkg.id,
+                                name: pkg.name,
+                                title: pkg.title,
+                                organization: pkg.organization?.name ?? "",
+                                num_resources: pkg.num_resources,
+                            })),
+                        );
+                        return;
+                    }
+
+                    if (!result.results || result.results.length === 0) {
+                        console.log(pc.yellow(`"${query}" ile eşleşen veri seti bulunamadı.`));
+                        return;
+                    }
+
+                    console.log(
+                        pc.green(`Toplam bulunan veri seti: ${result.count} (Gösterilen: ${result.results.length})\n`),
+                    );
+                    const table = new Table({
+                        head: [
+                            pc.bold(pc.magenta("ID / Slug")),
+                            pc.bold(pc.magenta("Başlık")),
+                            pc.bold(pc.magenta("Kaynak Sayısı")),
+                        ],
+                        style: { head: [], border: ["cyan"] },
+                    });
+
+                    for (const pkg of result.results) {
+                        table.push([formatValue(pkg.name), formatValue(pkg.title), formatValue(pkg.num_resources)]);
+                    }
+
+                    console.log(table.toString());
+                } catch (error) {
+                    handleCommandError(error);
                 }
-
-                if (!result.results || result.results.length === 0) {
-                    console.log(pc.yellow(`"${query}" ile eşleşen veri seti bulunamadı.`));
-                    return;
-                }
-
-                console.log(
-                    pc.green(`Toplam bulunan veri seti: ${result.count} (Gösterilen: ${result.results.length})\n`),
-                );
-                const table = new Table({
-                    head: [
-                        pc.bold(pc.magenta("ID / Slug")),
-                        pc.bold(pc.magenta("Başlık")),
-                        pc.bold(pc.magenta("Kaynak Sayısı")),
-                    ],
-                    style: { head: [], border: ["cyan"] },
-                });
-
-                for (const pkg of result.results) {
-                    table.push([formatValue(pkg.name), formatValue(pkg.title), formatValue(pkg.num_resources)]);
-                }
-
-                console.log(table.toString());
-            } catch (error) {
-                reportFailure(errorMessage(error));
-            }
-        });
+            },
+        );
 
     program
         .command("inspect")
@@ -276,6 +484,7 @@ export function createProgram(
         .addOption(outputFormatOption())
         .action(async (dataset: string, options: { format: OutputFormat }) => {
             try {
+                const compact = isCompactJson();
                 const requestOptions = getRequestOptions();
                 const endpoint = ckan(clientFactory());
                 const pkg = await endpoint.getPackage(dataset, requestOptions);
@@ -313,14 +522,27 @@ export function createProgram(
                 );
 
                 if (options.format === "json") {
-                    printJson({
-                        id: pkg.id,
-                        name: pkg.name,
-                        title: pkg.title,
-                        notes: pkg.notes,
-                        organization: pkg.organization,
-                        resources,
-                    });
+                    printJson(
+                        {
+                            id: pkg.id,
+                            name: pkg.name,
+                            title: pkg.title,
+                            notes: pkg.notes,
+                            organization: pkg.organization,
+                            resources,
+                        },
+                        compact,
+                    );
+                } else if (options.format === "csv") {
+                    printCsv(
+                        resources.map((resource) => ({
+                            id: resource.id,
+                            name: resource.name,
+                            format: resource.format,
+                            datastore_active: resource.datastore_active,
+                            url: resource.url,
+                        })),
+                    );
                 } else {
                     printInspectionTable(pkg, resources);
                 }
@@ -335,7 +557,7 @@ export function createProgram(
                     }
                 }
             } catch (error) {
-                reportFailure(errorMessage(error));
+                handleCommandError(error);
             }
         });
 
@@ -369,11 +591,12 @@ export function createProgram(
                 },
             ) => {
                 if (!/^[a-zA-Z0-9_-]+$/.test(resourceId)) {
-                    reportFailure("Geçersiz veya güvensiz resource_id formatı.");
+                    reportFailure("Geçersiz veya güvensiz resource_id formatı.", CLI_EXIT_CODES.INVALID_ARGUMENTS);
                     return;
                 }
 
                 try {
+                    const compact = isCompactJson();
                     const limit = parseInteger(options.limit, "--limit");
                     const offset = parseInteger(options.offset, "--offset", true);
                     const requestOptions = getRequestOptions();
@@ -391,7 +614,11 @@ export function createProgram(
                     );
 
                     if (options.format === "json") {
-                        printJson(result);
+                        printJson(result, compact);
+                        return;
+                    }
+                    if (options.format === "csv") {
+                        printCsv(result.records ?? []);
                         return;
                     }
 
@@ -403,10 +630,100 @@ export function createProgram(
                     console.log(pc.green(`Toplam kayıt: ${result.total} (Gösterilen: ${result.records.length})\n`));
                     printTable(result.records, "Kayıt bulunamadı.");
                 } catch (error) {
-                    reportFailure(errorMessage(error));
+                    handleCommandError(error);
                 }
             },
         );
+
+    program
+        .command("stats")
+        .description("Summarize record count, fields, and optional field value distribution for a CKAN datastore.")
+        .argument("<resource_id>", "The UUID of the CKAN resource")
+        .option("--by <field>", "Group and count records by this field (e.g. 'ILCE')")
+        .option("-l, --limit <number>", "Maximum sample records to analyze", "1000")
+        .addOption(outputFormatOption())
+        .action(async (resourceId: string, options: { by?: string; limit: string; format: OutputFormat }) => {
+            if (!/^[a-zA-Z0-9_-]+$/.test(resourceId)) {
+                reportFailure("Geçersiz veya güvensiz resource_id formatı.", CLI_EXIT_CODES.INVALID_ARGUMENTS);
+                return;
+            }
+
+            try {
+                const compact = isCompactJson();
+                const limit = parseInteger(options.limit, "--limit");
+                const groupField = options.by?.trim() || undefined;
+                const requestOptions = getRequestOptions();
+
+                const result = await ckan(clientFactory()).searchDatastore<Record<string, unknown>>(
+                    resourceId,
+                    { limit: groupField ? limit : 0 },
+                    requestOptions,
+                );
+
+                const fields = (result.fields ?? []).map((f) => ({ id: f.id, type: f.type }));
+                const records = result.records ?? [];
+                let breakdown: { value: string; count: number }[] | undefined;
+
+                if (groupField) {
+                    const counts = new Map<string, number>();
+                    for (const record of records) {
+                        const raw = record[groupField];
+                        const key =
+                            raw === null || raw === undefined || String(raw).trim() === ""
+                                ? "(boş)"
+                                : String(raw).trim();
+                        counts.set(key, (counts.get(key) ?? 0) + 1);
+                    }
+                    breakdown = Array.from(counts.entries())
+                        .map(([value, count]) => ({ value, count }))
+                        .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+                }
+
+                const summary = {
+                    resource_id: resourceId,
+                    total: result.total,
+                    sampled: records.length,
+                    field_count: fields.length,
+                    fields,
+                    ...(groupField ? { group_by: groupField, breakdown } : {}),
+                };
+
+                if (options.format === "json") {
+                    printJson(summary, compact);
+                    return;
+                }
+                if (options.format === "csv") {
+                    if (breakdown) {
+                        printCsv(breakdown);
+                    } else {
+                        printCsv(fields);
+                    }
+                    return;
+                }
+
+                console.log(`${pc.bold("Resource:")} ${resourceId}`);
+                console.log(`${pc.bold("Total Records:")} ${result.total}`);
+                console.log(`${pc.bold("Fields:")} ${fields.map((f) => f.id).join(", ") || "-"}`);
+                if (breakdown) {
+                    console.log(`\n${pc.bold(`Distribution by ${groupField} (sampled: ${records.length})`)}`);
+                    printTable(breakdown, "Kayıt bulunamadı.");
+                }
+            } catch (error) {
+                handleCommandError(error);
+            }
+        });
+
+    program
+        .command("completion")
+        .description("Generate shell completion script (bash, zsh, or fish).")
+        .argument("<shell>", "Target shell: bash, zsh, or fish")
+        .action((shell: string) => {
+            try {
+                console.log(generateCompletionScript(shell.trim().toLowerCase()));
+            } catch (error) {
+                handleCommandError(error);
+            }
+        });
 
     return program;
 }

@@ -177,8 +177,9 @@ const customApi = new IzmirAPI({
 const eczaneler1 = await api.eczaneler.getNobetciList();
 const eczaneler2 = await api.eczaneler.getNobetciList();
 
-// Gerektiğinde önbelleği temizleme
+// Gerektiğinde önbelleği temizleme veya istek bazlı tazeleme
 api.clearCache();
+const taze = await api.ckan.listPackages(undefined, { cache: "reload" });
 ```
 
 #### İstek Yeniden Deneme (Retry Middleware), Zaman Aşımı ve Tip Güvenli Hatalar

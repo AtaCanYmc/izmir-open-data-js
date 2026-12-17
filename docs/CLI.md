@@ -47,16 +47,22 @@ npx izmir-cli get <dataset_id>
 
 | Komut | Parametre | Açıklama |
 | --- | --- | --- |
-| `get` | `<dataset_id> [--format table\|json]` | Veri setini çeker ve tabloda veya JSON olarak gösterir. |
-| `search` | `<query> [-l limit] [--offset number] [--format table\|json]` | CKAN kataloğunda arama yapar. |
-| `inspect` | `<dataset> [--format table\|json]` | CKAN veri seti açıklamasını, kaynaklarını, biçimlerini, kaynak kimliklerini ve sorgulanabilir kaynakların alanlarını gösterir. `dataset`, slug veya paket UUID'si olabilir. |
-| `datastore` | `<resource_id> [-l limit] [--offset number] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--format table\|json]` | CKAN Datastore kaynağını filtreleyip sıralar ve sayfalar. `--filter` birden fazla kez kullanılabilir. |
+| `get` | `<dataset_id> [--format table\|json\|csv]` | Veri setini çeker ve tablo, JSON veya CSV olarak gösterir. |
+| `search` | `<query> [-l limit] [--offset number] [--fq expr] [--organization slug] [--tag tag] [--sort expr] [--format table\|json\|csv]` | CKAN kataloğunda arama, katalog filtreleme (`fq`) ve sıralama yapar. |
+| `inspect` | `<dataset> [--format table\|json\|csv]` | CKAN veri seti açıklamasını, kaynaklarını, biçimlerini, kaynak kimliklerini ve sorgulanabilir kaynakların alanlarını gösterir. `dataset`, slug veya paket UUID'si olabilir. |
+| `datastore` | `<resource_id> [-l limit] [--offset number] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--format table\|json\|csv]` | CKAN Datastore kaynağını filtreleyip sıralar ve sayfalar. `--filter` birden fazla kez kullanılabilir. |
+| `stats` | `<resource_id> [--by field] [-l limit] [--format table\|json\|csv]` | Datastore kayıt sayısını, alan listesini ve isteğe bağlı alan değer dağılımını özetler. |
+| `completion` | `<bash\|zsh\|fish>` | İlgili kabuk için otomatik tamamlama betiği üretir. |
 
 ## Seçenekler
 
 | Seçenek | Kapsam | Varsayılan | Açıklama |
 | --- | --- | --- | --- |
-| `-f, --format <format>` | `get`, `search`, `inspect`, `datastore` | `table` | `table` veya `json`. JSON yanıtı stdout'a, hata mesajları stderr'e yazılır. |
+| `-f, --format <format>` | `get`, `search`, `inspect`, `datastore`, `stats` | `table` | `table`, `json` veya `csv`. JSON/CSV çıktısı stdout'a, hata mesajları stderr'e yazılır. |
+| `--pretty` / `--compact` | Tümü | `--pretty` | JSON çıktısını girintili veya tek satır sıkıştırılmış biçimde yazar (birlikte kullanılamaz). |
+| `--fq <expression>` | `search` | - | CKAN katalog filtresi (Solr `fq`). Tekrarlandığında `AND` ile birleştirilir. Datastore kayıt filtresi olan `--filter` seçeneğinden farklıdır. |
+| `--organization <slug>` / `--tag <tag>` | `search` | - | Katalog aramasını kurum veya etikete göre daraltan `fq` kısayolları. |
+| `--by <field>` | `stats` | - | Örneklenen kayıtları belirtilen alana göre gruplayıp sayar. |
 | `-l, --limit <number>` | `search`, `datastore` | `10` | Döndürülecek en fazla sonuç veya kayıt sayısı. Pozitif tam sayı olmalıdır. |
 | `--offset <number>` | `search`, `datastore` | `0` | Sonuç kümesindeki başlangıç indeksi. Sıfır veya pozitif tam sayı olmalıdır. |
 | `-q, --query <string>` | `datastore` | - | CKAN Datastore tam metin araması. |
@@ -67,7 +73,7 @@ npx izmir-cli get <dataset_id>
 | `-h, --help` | Tümü | - | Komut veya seçenek yardımını gösterir. |
 | `--version` | CLI | - | `package.json` içindeki paket sürümünü gösterir. |
 
-Geçersiz girdi, sayısal seçenek veya başarısız API isteği sıfırdan farklı çıkış kodu üretir. Hata açıklaması stderr'e yazılır. Başarılı boş sonuçlar hata sayılmaz. JSON modunda sonuç boş liste veya boş `results`/`records` alanı olsa da stdout geçerli JSON olarak kalır.
+Çıkış kodları standartlaştırılmıştır: başarı `0`, üst kaynak veya ağ hatası `1`, geçersiz argüman veya seçenek kullanımı `2`. Hata açıklaması stderr'e yazılır. Başarılı boş sonuçlar hata sayılmaz. JSON modunda sonuç boş liste veya boş `results`/`records` alanı olsa da stdout geçerli JSON olarak kalır.
 
 ---
 

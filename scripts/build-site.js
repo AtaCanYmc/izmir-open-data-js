@@ -7,6 +7,7 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
 const docsDir = path.join(rootDir, "docs");
 const siteDir = path.join(rootDir, "site");
+const packageVersion = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8")).version;
 
 function getCommonHead(
     title,
@@ -116,7 +117,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <a href="${relativeRoot}index.html" class="brand-link" aria-label="İzmir Open Data JS Ana Sayfa">
         <img src="${relativeRoot}assets/logo.svg" alt="Logo" class="brand-logo" width="32" height="32">
         <span>izmir-open-data-js</span>
-        <span class="version-pill">v2.1.0</span>
+        <span class="version-pill">v${packageVersion}</span>
       </a>
 
       <nav class="nav-menu" aria-label="Ana Gezinti">

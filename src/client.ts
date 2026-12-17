@@ -8,6 +8,37 @@ export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
 
 export type BrowserTransportMode = "jsonp" | "fetch" | "fetch-first";
 
+export type CacheMode = "default" | "no-cache" | "reload";
+
+export interface IzmirLogger {
+    debug?: (message: string, meta?: Record<string, unknown>) => void;
+    info?: (message: string, meta?: Record<string, unknown>) => void;
+    warn?: (message: string, meta?: Record<string, unknown>) => void;
+    error?: (message: string, meta?: Record<string, unknown>) => void;
+}
+
+export interface IzmirRequestContext {
+    url: string;
+    operation: "get" | "ckan" | "dump" | "csv" | "raw";
+    cacheKey?: string;
+}
+
+export interface IzmirResponseContext extends IzmirRequestContext {
+    durationMs: number;
+    fromCache: boolean;
+}
+
+export interface IzmirErrorContext extends IzmirRequestContext {
+    durationMs: number;
+    error: unknown;
+}
+
+export interface IzmirInterceptors {
+    onRequest?: (ctx: IzmirRequestContext) => void | Promise<void>;
+    onResponse?: (ctx: IzmirResponseContext) => void | Promise<void>;
+    onError?: (ctx: IzmirErrorContext) => void | Promise<void>;
+}
+
 export interface RequestOptions<T = unknown> {
     /** İstek bazlı zaman aşımı süresi (ms). 0 verilirse istemci varsayılanı devre dışı bırakılır. */
     timeoutMs?: number;
@@ -15,6 +46,8 @@ export interface RequestOptions<T = unknown> {
     signal?: AbortSignal;
     /** İstek bazlı çalışma zamanı yanıt doğrulayıcısı (ValidationError fırlatır) */
     validate?: ResponseValidator<T>;
+    /** İstek bazlı önbellek davranışı ('default' | 'no-cache' | 'reload'). Varsayılan: 'default'. */
+    cache?: CacheMode;
 }
 
 export interface IzmirClientOptions {
@@ -33,6 +66,10 @@ export interface IzmirClientOptions {
     browserTransport?: BrowserTransportMode;
     /** İsteğe bağlı global çalışma zamanı yanıt doğrulayıcısı. */
     responseValidator?: ResponseValidator<any>;
+    /** İsteğe bağlı yapılandırılmış logger. */
+    logger?: IzmirLogger;
+    /** İstek/yanıt/hata yaşam döngüsü kancaları. */
+    interceptors?: IzmirInterceptors;
 }
 
 function isBrowserEnv(): boolean {
@@ -59,6 +96,8 @@ export class IzmirClient {
     private readonly customFetch?: FetchLike;
     private readonly browserTransport: BrowserTransportMode;
     private readonly responseValidator?: ResponseValidator<any>;
+    private readonly logger?: IzmirLogger;
+    private readonly interceptors?: IzmirInterceptors;
 
     constructor(
         baseUrlOrOptions: string | IzmirClientOptions = "https://openapi.izmir.bel.tr/api/",
@@ -74,6 +113,8 @@ export class IzmirClient {
             this.customFetch = baseUrlOrOptions.fetch;
             this.browserTransport = baseUrlOrOptions.browserTransport ?? "jsonp";
             this.responseValidator = baseUrlOrOptions.responseValidator;
+            this.logger = baseUrlOrOptions.logger;
+            this.interceptors = baseUrlOrOptions.interceptors;
 
             if (baseUrlOrOptions.cache === true) {
                 this.cacheProvider = new MemoryCache();
@@ -120,6 +161,57 @@ export class IzmirClient {
     private validateResponse<T>(data: unknown, url: string, options?: RequestOptions<T>): T {
         const validator = options?.validate ?? this.responseValidator;
         return validator ? validator(data, { url }) : (data as T);
+    }
+
+    private async runWithLifecycle<T>(
+        ctx: IzmirRequestContext,
+        options: RequestOptions<T> | undefined,
+        fetcher: () => Promise<T>,
+    ): Promise<T> {
+        const cacheMode: CacheMode = options?.cache ?? "default";
+        const startedAt = Date.now();
+
+        this.logger?.debug?.("İstek başlatıldı", { operation: ctx.operation, url: ctx.url, cacheMode });
+        await this.interceptors?.onRequest?.(ctx);
+
+        try {
+            if (this.cacheProvider && ctx.cacheKey && cacheMode === "default") {
+                const cached = await this.cacheProvider.get<T>(ctx.cacheKey);
+                if (cached !== undefined) {
+                    const durationMs = Date.now() - startedAt;
+                    this.logger?.debug?.("Önbellekten yanıt döndü", {
+                        operation: ctx.operation,
+                        url: ctx.url,
+                        durationMs,
+                    });
+                    await this.interceptors?.onResponse?.({ ...ctx, durationMs, fromCache: true });
+                    return cached;
+                }
+            }
+
+            const result = this.retryConfig
+                ? await executeWithRetry(fetcher, this.retryConfig, options?.signal)
+                : await fetcher();
+
+            if (this.cacheProvider && ctx.cacheKey && cacheMode !== "no-cache") {
+                await this.cacheProvider.set(ctx.cacheKey, result);
+            }
+
+            const durationMs = Date.now() - startedAt;
+            this.logger?.info?.("İstek tamamlandı", { operation: ctx.operation, url: ctx.url, durationMs });
+            await this.interceptors?.onResponse?.({ ...ctx, durationMs, fromCache: false });
+            return result;
+        } catch (error) {
+            const durationMs = Date.now() - startedAt;
+            this.logger?.error?.("İstek başarısız", {
+                operation: ctx.operation,
+                url: ctx.url,
+                durationMs,
+                error: error instanceof Error ? error.message : String(error),
+            });
+            await this.interceptors?.onError?.({ ...ctx, durationMs, error });
+            throw error;
+        }
     }
 
     /**
@@ -205,31 +297,14 @@ export class IzmirClient {
         const url = this.baseUrl + normalizedPath;
         const cacheKey = `GET:${url}`;
 
-        if (this.cacheProvider) {
-            const cached = await this.cacheProvider.get<T>(cacheKey);
-            if (cached !== undefined) {
-                return cached;
-            }
-        }
-
-        const execute = async () => {
+        return this.runWithLifecycle({ url, operation: "get", cacheKey }, options, async () => {
             const res = await this.fetchRaw(url, undefined, options);
             if (!res.ok) {
                 throw createHttpApiError(res, `API response error: ${res.status}`, url);
             }
             const data = await res.json();
             return this.validateResponse<T>(data, url, options);
-        };
-
-        const result = this.retryConfig
-            ? await executeWithRetry(execute, this.retryConfig, options?.signal)
-            : await execute();
-
-        if (this.cacheProvider) {
-            await this.cacheProvider.set(cacheKey, result);
-        }
-
-        return result;
+        });
     }
 
     /**
@@ -257,14 +332,7 @@ export class IzmirClient {
         const url = qs ? `${this.ckanBaseUrl}${cleanAction}?${qs}` : `${this.ckanBaseUrl}${cleanAction}`;
         const cacheKey = `CKAN:${url}`;
 
-        if (this.cacheProvider) {
-            const cached = await this.cacheProvider.get<T>(cacheKey);
-            if (cached !== undefined) {
-                return cached;
-            }
-        }
-
-        const execute = async () => {
+        return this.runWithLifecycle({ url, operation: "ckan", cacheKey }, options, async () => {
             let rawResult: unknown;
             if (!isBrowserEnv() || this.browserTransport === "fetch") {
                 rawResult = await this.getCKANWithFetch<T>(url, options);
@@ -283,17 +351,7 @@ export class IzmirClient {
             }
 
             return this.validateResponse<T>(rawResult, url, options);
-        };
-
-        const result = this.retryConfig
-            ? await executeWithRetry(execute, this.retryConfig, options?.signal)
-            : await execute();
-
-        if (this.cacheProvider) {
-            await this.cacheProvider.set(cacheKey, result);
-        }
-
-        return result;
+        });
     }
 
     /**
@@ -364,14 +422,7 @@ export class IzmirClient {
         const url = `${this.ckanDumpBaseUrl}${cleanId}?format=json`;
         const cacheKey = `DUMP:${url}`;
 
-        if (this.cacheProvider) {
-            const cached = await this.cacheProvider.get<T>(cacheKey);
-            if (cached !== undefined) {
-                return cached;
-            }
-        }
-
-        const execute = async () => {
+        return this.runWithLifecycle({ url, operation: "dump", cacheKey }, options, async () => {
             let rawResult: unknown;
             if (!isBrowserEnv() || this.browserTransport === "fetch") {
                 rawResult = await this.getCKANDumpWithFetch<T>(url, options);
@@ -390,17 +441,7 @@ export class IzmirClient {
             }
 
             return this.validateResponse<T>(rawResult, url, options);
-        };
-
-        const result = this.retryConfig
-            ? await executeWithRetry(execute, this.retryConfig, options?.signal)
-            : await execute();
-
-        if (this.cacheProvider) {
-            await this.cacheProvider.set(cacheKey, result);
-        }
-
-        return result;
+        });
     }
 
     /**
@@ -448,14 +489,7 @@ export class IzmirClient {
     ): Promise<T[]> {
         const cacheKey = `CSV:${url}`;
 
-        if (this.cacheProvider) {
-            const cached = await this.cacheProvider.get<T[]>(cacheKey);
-            if (cached !== undefined) {
-                return cached;
-            }
-        }
-
-        const execute = async () => {
+        return this.runWithLifecycle({ url, operation: "csv", cacheKey }, options, async () => {
             const res = await this.fetchRaw(url, undefined, options);
             if (!res.ok) {
                 throw createHttpApiError(res, `CSV API response error: ${res.status}`, url);
@@ -463,17 +497,7 @@ export class IzmirClient {
             const text = await res.text();
             const parsed = this.parseCSV<T>(text, delimiter);
             return this.validateResponse<T[]>(parsed, url, options);
-        };
-
-        const result = this.retryConfig
-            ? await executeWithRetry(execute, this.retryConfig, options?.signal)
-            : await execute();
-
-        if (this.cacheProvider) {
-            await this.cacheProvider.set(cacheKey, result);
-        }
-
-        return result;
+        });
     }
 
     /**

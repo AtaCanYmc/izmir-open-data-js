@@ -259,7 +259,7 @@ describe("CLI", () => {
 
         expect(mockFetch).not.toHaveBeenCalled();
         expect(error).toHaveBeenCalled();
-        expect(process.exitCode).toBe(1);
+        expect(process.exitCode).toBe(2);
     });
 
     it("returns a failing exit code when the API request fails", async () => {

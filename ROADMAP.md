@@ -27,16 +27,11 @@ This roadmap focuses on making İzmir open data reliable to access, easy to disc
 - **Custom fetch and transport consistency**: Custom `fetch` injection via `IzmirClientOptions.fetch`, with `eshot.scrapEshotSiraliDurakListesi` routed through `IzmirClient.fetchRaw` while preserving its fallback behavior on upstream errors.
 - **Browser and JSONP hardening**: Hardened `fetchJsonpSafe` transport with collision-safe unique callbacks, guaranteed DOM/global cleanup on success, error, timeout, or abort, malformed payload validation, optional `browserTransport` (`"jsonp"`, `"fetch"`, `"fetch-first"`), and automated browser/JSONP tests.
 - **Normalization and opt-in runtime validation**: Strict `normalizeDate` and `normalizeCoordinate` helpers plus zero-dependency opt-in validators (`createObjectValidator`, `createArrayValidator`, `RequestOptions.validate`, `IzmirClientOptions.responseValidator`) that reject invalid payloads before caching.
-
-## Next (P1): Catalog search, SDK ergonomics, CLI, MCP, and packaging
-
-- **Catalog search filters and sorting**: Expose CKAN `fq` filters and `sort` options in the CLI `search` command and the MCP `search_datasets` tool while keeping keyword search defaults, with tests and documentation distinguishing catalog filters from datastore record filters.
-- **SDK developer experience**: Add per-request options (timeout, signal, explicit cache bypass or refresh), reusable pagination helpers for CKAN and datastore queries, optional lightweight logger/interceptor hooks, and a mock client helper for downstream tests.
-- **CLI formatting and ergonomics**: Add `--format csv`, `--pretty` and `--compact` JSON output flags, standardized exit codes (distinguishing invalid arguments from upstream failures), shell completion, and focused dataset summary/export commands.
-- **MCP server maturity**: Propagate request timeouts and cancellation for long-running queries, expand MCP protocol compliance tests, and add focused analytical or proximity tools where upstream schemas are stable.
-- **Package and distribution quality**: Add an explicit `package.json` `"exports"` map with a `"types"` condition so registries and `NodeNext` module resolution locate `.d.ts` files cleanly, publish source maps, add consumer install/import smoke tests (ESM and browser bundles; evaluate dual CJS only if user demand warrants it), and keep generated docs-site version metadata synchronized with `package.json`.
-
-**Done when:** users can narrow and sort catalog searches across CLI and MCP, export structured CLI output cleanly, control per-request client behavior, and rely on verified package exports and type resolution in CI.
+- **Catalog search filters and sorting**: CKAN `fq` filters (`--fq`, `--organization`, `--tag` in CLI; `fq` in MCP) and `sort` support in CLI `search` and MCP `search_datasets`.
+- **SDK ergonomics**: Per-request cache modes (`"default"`, `"no-cache"`, `"reload"`), optional `logger` and request/response/error `interceptors`, async pagination helpers (`paginatePackages`, `paginateDatastore`, `collectPages`), and a deterministic `createMockClient` helper for downstream tests.
+- **CLI formatting and ergonomics**: RFC 4180 `--format csv`, `--pretty` / `--compact` JSON flags, standardized exit codes (`CLI_EXIT_CODES`: `0` success, `1` upstream/runtime error, `2` invalid arguments), `completion` (`bash`, `zsh`, `fish`), and `stats <resource_id> [--by <field>]`.
+- **MCP server maturity**: Added `find_nearby_stops` and `summarize_datastore` tools alongside `fq`/`sort` catalog search and expanded protocol compliance tests.
+- **Package and distribution quality**: Explicit `package.json` `"exports"` map with `"types"`, `sourceMap` and `declarationMap` output, ESM consumer/exports smoke tests, and dynamic version metadata in `scripts/build-site.js`.
 
 ## Later (P2): Ecosystem contract standard and upstream monitoring
 

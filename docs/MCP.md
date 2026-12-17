@@ -60,9 +60,11 @@ Günlük CKAN akışları için araçlar açık isimlere ve alan bazlı argüman
 
 | Araç | Gerekli girdiler | İsteğe bağlı girdiler | Davranış |
 | --- | --- | --- | --- |
-| `search_datasets` | `query` | `limit` (varsayılan `10`, en fazla `50`), `offset` (varsayılan `0`) | Katalogda arama yapar ve kısa veri seti özetleri döndürür. |
+| `search_datasets` | `query` | `limit` (varsayılan `10`, en fazla `50`), `offset` (varsayılan `0`), `fq`, `sort` | Katalogda arama, `fq` ile katalog filtreleme ve `sort` ile sıralama yapar. |
 | `inspect_dataset` | `dataset` | `resource_limit` (varsayılan `20`, en fazla `20`) | Açıklama ve kaynak metaverisini döndürür. Datastore kaynaklarının alanlarını da getirir. |
 | `query_datastore` | `resource_id` | `query`, `filters`, `fields`, `sort`, `limit` (varsayılan `20`, en fazla `100`), `offset` | Kaydı filtreler, alanları seçer, sıralar ve sayfalar. |
+| `find_nearby_stops` | `latitude`, `longitude` | `limit` (varsayılan `10`, en fazla `50`) | Verilen WGS84 koordinatına en yakın ESHOT duraklarını mesafeye göre sıralı döndürür. |
+| `summarize_datastore` | `resource_id` | `group_by`, `sample_limit` (varsayılan `500`), `top_n` (varsayılan `20`) | Datastore toplam kayıt sayısını, alan şemasını ve isteğe bağlı grup dağılımını özetler. |
 | `list_endpoints` | Yok | Yok | İstemcideki metod yollarını listeler. |
 | `call_endpoint` | `namespace`, `endpoint_name` | `args` | Belirli bir metodu sıralı argümanlarla çağırır. İleri kullanım içindir. |
 
