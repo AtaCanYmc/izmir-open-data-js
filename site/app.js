@@ -272,7 +272,8 @@ const INSTALL_COMMANDS = {
   pnpm: "pnpm add izmir-open-data-js",
   yarn: "yarn add izmir-open-data-js",
   brew: "brew install AtaCanYmc/tap/izmir-cli",
-  npx: "npx izmir-cli get nobetcieczaneler"
+  npx: "npx izmir-cli get nobetcieczaneler",
+  skills: "npx skills add AtaCanYmc/izmir-open-data-js"
 };
 
 function initInstallTabs() {
@@ -537,8 +538,18 @@ $ brew install izmir-cli
 ==> Installing izmir-cli from atacanymc/tap
 ==> Downloading registry.npmjs.org/izmir-open-data-js-2.4.0.tgz
 ==> Symlinking izmir-cli and izmir to /opt/homebrew/bin
-🍺  /opt/homebrew/Cellar/izmir-cli/2.4.0: 96 files, 248.9KB, built in 2 seconds`
+🍺  /opt/homebrew/Cellar/izmir-cli/2.4.0: 96 files, 248.9KB, built in 2 seconds`,
   // x-release-please-end
+
+  skills: `$ npx skills add AtaCanYmc/izmir-open-data-js
+Fetching skills from github:AtaCanYmc/izmir-open-data-js...
+Found 5 skills:
+  + izmir-open-data-sdk     (Node.js/Browser SDK, timeouts, retry, validation)
+  + izmir-ckan-explorer     (CKAN fq/sort search, inspect, datastore, stats)
+  + izmir-transit-mobility  (ESHOT, Metro, IZBAN, Vapur, BISIM, CSV streaming)
+  + izmir-geojson-gis       (RFC 7946 GeoJSON, coordinate & date normalization)
+  + izmir-mcp-ops           (izmir-mcp tools & upstream health/drift monitoring)
+Installed 5 skills successfully.`
 };
 
 function initTerminalTabs() {

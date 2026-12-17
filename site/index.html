@@ -99,6 +99,7 @@
         <a href="ENDPOINTS.html" class="nav-link">Uç Noktalar</a>
         <a href="CLI.html" class="nav-link">CLI</a>
         <a href="MCP.html" class="nav-link">MCP</a>
+        <a href="#skills" class="nav-link">Skills</a>
         <a href="specs/index.html" class="nav-link">Şartnameler</a>
       </nav>
 
@@ -148,6 +149,7 @@
             <button type="button" class="install-tab-btn" data-pm="yarn" role="tab" aria-selected="false">yarn</button>
             <button type="button" class="install-tab-btn" data-pm="brew" role="tab" aria-selected="false">brew</button>
             <button type="button" class="install-tab-btn" data-pm="npx" role="tab" aria-selected="false">npx</button>
+            <button type="button" class="install-tab-btn" data-pm="skills" role="tab" aria-selected="false">skills</button>
           </div>
 
           <div class="install-command-row">
@@ -458,6 +460,7 @@
             <button type="button" class="term-tab-btn" data-term-cmd="get" style="font-size: 0.8125rem; font-family: var(--font-mono); color: #38bdf8; padding: 0.2rem 0.5rem; border-radius: 4px; background: rgba(56, 189, 248, 0.1);" aria-selected="true">izmir get</button>
             <button type="button" class="term-tab-btn" data-term-cmd="search" style="font-size: 0.8125rem; font-family: var(--font-mono); color: #94a3b8; padding: 0.2rem 0.5rem; border-radius: 4px;" aria-selected="false">izmir search</button>
             <button type="button" class="term-tab-btn" data-term-cmd="brew" style="font-size: 0.8125rem; font-family: var(--font-mono); color: #94a3b8; padding: 0.2rem 0.5rem; border-radius: 4px;" aria-selected="false">brew install</button>
+            <button type="button" class="term-tab-btn" data-term-cmd="skills" style="font-size: 0.8125rem; font-family: var(--font-mono); color: #94a3b8; padding: 0.2rem 0.5rem; border-radius: 4px;" aria-selected="false">skills add</button>
           </div>
 
           <div class="terminal-body">
@@ -490,7 +493,7 @@ Not: Terminale sığması için 4 sütun gösterildi.</pre>
             <div class="section-tag">Model Context Protocol</div>
             <h2 class="section-title">Yapay Zeka Ajanları için Belediye Aklı</h2>
             <p class="section-desc" style="margin-bottom: 1.5rem;">
-              İzmir Açık Veri Portalı'nı Claude Desktop, Cursor veya yerel LLM ajanlarınıza bağlayın. <code>list_endpoints</code> ve <code>call_endpoint</code> araçları ile yapay zeka asistanınız kullanıcı sorularını canlı belediye verileriyle yanıtlasın.
+              İzmir Açık Veri Portalı'nı Claude Desktop, Cursor, Antigravity veya yerel LLM ajanlarınıza bağlayın. <code>search_datasets</code>, <code>inspect_dataset</code>, <code>query_datastore</code>, <code>find_nearby_stops</code> ve <code>summarize_datastore</code> araçları ile yapay zeka asistanınız kullanıcı sorularını canlı belediye verileriyle yanıtlasın.
             </p>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
               <a href="MCP.html" class="btn-github" style="background: var(--brand-aegean); color: #fff; border-color: var(--brand-aegean); padding: 0.6rem 1.25rem;">
@@ -507,6 +510,55 @@ Not: Terminale sığması için 4 sütun gösterildi.</pre>
         </div>
       </div>
     </section>
+
+    <!-- Agent Skills Section -->
+    <section class="categories-section" id="skills" style="border-top: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Agent Skills</div>
+          <h2 class="section-title">Kodlama Ajanları için Hazır Çok Amaçlı Skiller</h2>
+          <p class="section-desc">
+            Antigravity, Claude Code, Codex, Cursor ve Gemini CLI için <code>skills/&lt;name&gt;/SKILL.md</code> standardında 5 hazır skill. Tek komutla kurun: <code>npx skills add AtaCanYmc/izmir-open-data-js</code>
+          </p>
+        </div>
+
+        <div class="category-grid">
+          <a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/skills/izmir-open-data-sdk/SKILL.md" class="category-card" target="_blank" rel="noopener noreferrer">
+            <div class="category-title">izmir-open-data-sdk</div>
+            <div class="category-desc">Node.js ve tarayıcı uygulamaları için IzmirAPI kurulumu, zaman aşımı, AbortSignal, tip güvenli hatalar, Retry-After, önbellek modları ve createMockClient.</div>
+            <div class="category-meta">SDK & Test ↗</div>
+          </a>
+
+          <a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/skills/izmir-ckan-explorer/SKILL.md" class="category-card" target="_blank" rel="noopener noreferrer">
+            <div class="category-title">izmir-ckan-explorer</div>
+            <div class="category-desc">CKAN kataloğunda fq/sort arama, inspect ile şema inceleme, datastore sorgulama, stats ile ilçe dağılımı ve JSON/CSV/NDJSON dışa aktarma.</div>
+            <div class="category-meta">CKAN & CLI ↗</div>
+          </a>
+
+          <a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/skills/izmir-transit-mobility/SKILL.md" class="category-card" target="_blank" rel="noopener noreferrer">
+            <div class="category-title">izmir-transit-mobility</div>
+            <div class="category-desc">ESHOT, Metro, Tramvay, İZBAN, Vapur, BİSİM, otopark, İZUM trafik sorguları ve büyük ESHOT CSV dosyalarını streamCSVRows ile akış halinde okuma.</div>
+            <div class="category-meta">Ulaşım & Mobilite ↗</div>
+          </a>
+
+          <a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/skills/izmir-geojson-gis/SKILL.md" class="category-card" target="_blank" rel="noopener noreferrer">
+            <div class="category-title">izmir-geojson-gis</div>
+            <div class="category-desc">CBS (BOYLAM/ENLEM) ve eczane (LokasyonX/Y) verilerini RFC 7946 GeoJSON formatına dönüştürme, koordinat ve Türkçe tarih normalizasyonu.</div>
+            <div class="category-meta">GeoJSON & Harita ↗</div>
+          </a>
+
+          <a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/skills/izmir-mcp-ops/SKILL.md" class="category-card" target="_blank" rel="noopener noreferrer">
+            <div class="category-title">izmir-mcp-ops</div>
+            <div class="category-desc">izmir-mcp sunucu kurulumu, görev odaklı MCP araç seçimi, 64 KB yanıt sınırı yönetimi ve izmir-cli health ile şema kayması (schema drift) izleme.</div>
+            <div class="category-meta">MCP & İzleme ↗</div>
+          </a>
+        </div>
+
+        <div style="text-align: center; margin-top: 1.5rem;">
+          <a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/skills/README.md" class="btn-github" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.25rem;">
+            <span>Tüm Skilleri ve Kurulum Rehberini İncele ↗</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -531,6 +583,7 @@ Not: Terminale sığması için 4 sütun gösterildi.</pre>
             <li><a href="ENDPOINTS.html" class="footer-link">Uç Nokta Listesi</a></li>
             <li><a href="CLI.html" class="footer-link">CLI Kılavuzu</a></li>
             <li><a href="MCP.html" class="footer-link">Model Context Protocol (MCP)</a></li>
+            <li><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/skills/README.md" class="footer-link" target="_blank" rel="noopener noreferrer">Agent Skills</a></li>
             <li><a href="specs/index.html" class="footer-link">Resmi Şartnameler (Specs)</a></li>
           </ul>
         </div>
