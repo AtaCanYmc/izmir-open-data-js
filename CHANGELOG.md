@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [2.4.0](https://github.com/AtaCanYmc/izmir-open-data-js/compare/v2.3.0...v2.4.0) (2026-12-17)
+
+
+### Features
+
+* add launch video links to README files and update .gitignore ([752fd23](https://github.com/AtaCanYmc/izmir-open-data-js/commit/752fd236e42568a4d0c7a843a5a6112f91abc0d5))
+* add multi-purpose Agent Skills documentation and installation instructions ([600acca](https://github.com/AtaCanYmc/izmir-open-data-js/commit/600acca055c05fe651478bf7a168d44aa477bf3e))
+* add P1 catalog fq/sort, SDK ergonomics, CLI csv/stats/completion, MCP tools, and package exports ([db7f6e9](https://github.com/AtaCanYmc/izmir-open-data-js/commit/db7f6e9563a99baeba984289b6e485894df52ffe))
+* add P2 cross-SDK API contract, health/schema-drift monitoring, and CSV/NDJSON streaming ([50986e2](https://github.com/AtaCanYmc/izmir-open-data-js/commit/50986e277dfbdb6f27bcddb8ef06e18bc4e6ec22))
+* **client:** add P0 timeouts, typed errors, Retry-After, hardened JSONP, and validation ([e243798](https://github.com/AtaCanYmc/izmir-open-data-js/commit/e2437980c8936fd08eb008a1ed3cf4465784afa9))
+
 ## [2.3.0](https://github.com/AtaCanYmc/izmir-open-data-js/compare/v2.2.0...v2.3.0) (2026-11-30)
 
 
