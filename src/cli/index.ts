@@ -3,7 +3,7 @@ import { Command, Option } from "commander";
 import Table from "cli-table3";
 import pc from "picocolors";
 import { pathToFileURL } from "node:url";
-import { IzmirClient } from "../client.js";
+import { IzmirClient, RequestOptions } from "../client.js";
 import { CKANPackage, CKANResource, ckan } from "../endpoints/ckan.js";
 import { PACKAGE_VERSION } from "../version.js";
 
@@ -153,9 +153,28 @@ function printInspectionTable(
     }
 }
 
-export function createProgram(clientFactory: () => IzmirClient = () => new IzmirClient()): Command {
+export function createProgram(
+    clientFactory: () => IzmirClient = () => new IzmirClient(),
+    signal?: AbortSignal,
+): Command {
     const program = new Command();
-    program.name("izmir-cli").description("Izmir Open Data CLI").version(PACKAGE_VERSION);
+    program
+        .name("izmir-cli")
+        .description("Izmir Open Data CLI")
+        .version(PACKAGE_VERSION)
+        .option("--timeout <ms>", "İstek zaman aşımı süresi (milisaniye)");
+
+    const getRequestOptions = (): RequestOptions<any> | undefined => {
+        const rawTimeout = program.opts<{ timeout?: string }>().timeout;
+        const timeoutMs = rawTimeout !== undefined ? parseInteger(rawTimeout, "--timeout") : undefined;
+        if (timeoutMs === undefined && !signal) {
+            return undefined;
+        }
+        return {
+            ...(timeoutMs !== undefined ? { timeoutMs } : {}),
+            ...(signal ? { signal } : {}),
+        };
+    };
 
     program
         .command("get")
@@ -169,7 +188,8 @@ export function createProgram(clientFactory: () => IzmirClient = () => new Izmir
             }
 
             try {
-                const data = await clientFactory().get(`ibb/${datasetId}`);
+                const requestOptions = getRequestOptions();
+                const data = await clientFactory().get(`ibb/${datasetId}`, requestOptions);
                 if (options.format === "json") {
                     printJson(data);
                     return;
@@ -210,7 +230,12 @@ export function createProgram(clientFactory: () => IzmirClient = () => new Izmir
             try {
                 const limit = parseInteger(options.limit, "--limit");
                 const offset = parseInteger(options.offset, "--offset", true);
-                const result = await ckan(clientFactory()).searchPackages(query, { rows: limit, start: offset });
+                const requestOptions = getRequestOptions();
+                const result = await ckan(clientFactory()).searchPackages(
+                    query,
+                    { rows: limit, start: offset },
+                    requestOptions,
+                );
 
                 if (options.format === "json") {
                     printJson(result);
@@ -251,8 +276,9 @@ export function createProgram(clientFactory: () => IzmirClient = () => new Izmir
         .addOption(outputFormatOption())
         .action(async (dataset: string, options: { format: OutputFormat }) => {
             try {
+                const requestOptions = getRequestOptions();
                 const endpoint = ckan(clientFactory());
-                const pkg = await endpoint.getPackage(dataset);
+                const pkg = await endpoint.getPackage(dataset, requestOptions);
                 const resources = await Promise.all(
                     (pkg.resources ?? []).map(async (resource): Promise<InspectedResource> => {
                         const inspected: InspectedResource = {
@@ -266,7 +292,11 @@ export function createProgram(clientFactory: () => IzmirClient = () => new Izmir
 
                         if (inspected.datastore_active) {
                             try {
-                                const schema = await endpoint.searchDatastore(resource.id, { limit: 0 });
+                                const schema = await endpoint.searchDatastore(
+                                    resource.id,
+                                    { limit: 0 },
+                                    requestOptions,
+                                );
                                 inspected.fields = schema.fields.map((field) => ({
                                     id: field.id,
                                     type: field.type,
@@ -346,14 +376,19 @@ export function createProgram(clientFactory: () => IzmirClient = () => new Izmir
                 try {
                     const limit = parseInteger(options.limit, "--limit");
                     const offset = parseInteger(options.offset, "--offset", true);
-                    const result = await ckan(clientFactory()).searchDatastore(resourceId, {
-                        limit,
-                        q: options.query,
-                        filters: parseFilters(options.filter),
-                        fields: parseFields(options.fields),
-                        sort: options.sort,
-                        offset,
-                    });
+                    const requestOptions = getRequestOptions();
+                    const result = await ckan(clientFactory()).searchDatastore(
+                        resourceId,
+                        {
+                            limit,
+                            q: options.query,
+                            filters: parseFilters(options.filter),
+                            fields: parseFields(options.fields),
+                            sort: options.sort,
+                            offset,
+                        },
+                        requestOptions,
+                    );
 
                     if (options.format === "json") {
                         printJson(result);
@@ -377,5 +412,14 @@ export function createProgram(clientFactory: () => IzmirClient = () => new Izmir
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-    void createProgram().parseAsync();
+    const controller = new AbortController();
+    const onSignal = () => controller.abort();
+    process.once("SIGINT", onSignal);
+    process.once("SIGTERM", onSignal);
+    void createProgram(undefined, controller.signal)
+        .parseAsync()
+        .finally(() => {
+            process.removeListener("SIGINT", onSignal);
+            process.removeListener("SIGTERM", onSignal);
+        });
 }

@@ -68,6 +68,8 @@ Günlük CKAN akışları için araçlar açık isimlere ve alan bazlı argüman
 
 `query_datastore` en fazla 50 filtre çifti ve 50 alan adı kabul eder. Filtre değerleri metin, sayı veya boolean olabilir. Sayısal limitler tam sayı olmalı ve araç şemasındaki aralıkta kalmalıdır.
 
+`createMcpServer(api, { timeoutMs })` seçeneği ile araç çağrılarına varsayılan zaman aşımı tanımlanabilir; MCP istemcisinden gelen iptal sinyalleri (`AbortSignal`) alttaki HTTP isteklerine iletilir ve zaman aşımı/iptal durumları sırasıyla `TIMEOUT` ve `REQUEST_CANCELLED` hata kodlarıyla döndürülür.
+
 `search_datasets` örneği:
 
 ```json

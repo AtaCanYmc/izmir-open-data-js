@@ -136,10 +136,14 @@ export class IzmirAPI {
     }
 }
 
-export { IzmirClient, IzmirClientOptions } from "./client.js";
+export { BrowserTransportMode, FetchLike, IzmirClient, IzmirClientOptions, RequestOptions } from "./client.js";
 export * from "./common/cache/memoryCache.js";
+export * from "./common/errors/index.js";
 export * from "./common/retry/retryMiddleware.js";
+export * from "./common/transport/jsonp.js";
+export * from "./common/utils/dateUtils.js";
 export * from "./common/utils/geojson.js";
+export * from "./common/utils/validation.js";
 export * from "./endpoints/ckanQueryBuilder.js";
 export * from "./endpoints/ckan.js";
 export * from "./endpoints/tuvalet.js";

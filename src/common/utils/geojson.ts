@@ -18,19 +18,27 @@ export interface GeoJSONFeatureCollection<P = Record<string, any>> {
 }
 
 /**
- * Verilen metin veya sayısal koordinat değerini geçerli bir float sayıya dönüştürür.
+ * Verilen metin veya sayısal koordinat değerini geçerli bir sonlu sayıya dönüştürür.
+ * Türkçe ondalık virgülünü (ör. "38,4192") destekler, kısmi metinleri (ör. "38.4abc") reddeder.
  */
-function parseCoordinate(val: any): number | null {
+export function normalizeCoordinate(val: unknown): number | null {
     if (val === null || val === undefined) return null;
     if (typeof val === "number") {
         return Number.isFinite(val) ? val : null;
     }
     if (typeof val === "string") {
         const cleaned = val.trim().replace(",", ".");
-        const parsed = parseFloat(cleaned);
+        if (!cleaned || !/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(cleaned)) {
+            return null;
+        }
+        const parsed = Number(cleaned);
         return Number.isFinite(parsed) ? parsed : null;
     }
     return null;
+}
+
+function parseCoordinate(val: unknown): number | null {
+    return normalizeCoordinate(val);
 }
 
 /**

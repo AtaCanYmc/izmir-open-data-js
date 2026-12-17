@@ -3,6 +3,8 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { pathToFileURL } from "node:url";
+import { RequestOptions } from "../client.js";
+import { isAbortError, TimeoutError, ValidationError } from "../common/errors/index.js";
 import { CKANPackage, CKANResource, CKANDatastoreField } from "../endpoints/ckan.js";
 import { IzmirAPI } from "../index.js";
 import { PACKAGE_VERSION } from "../version.js";
@@ -90,7 +92,16 @@ function jsonResponse(value: unknown, isError = false) {
 }
 
 function errorResponse(error: unknown) {
-    const code = error instanceof ToolError ? error.code : "UPSTREAM_ERROR";
+    let code = "UPSTREAM_ERROR";
+    if (error instanceof ToolError) {
+        code = error.code;
+    } else if (error instanceof TimeoutError) {
+        code = "TIMEOUT";
+    } else if (isAbortError(error)) {
+        code = "REQUEST_CANCELLED";
+    } else if (error instanceof ValidationError) {
+        code = "VALIDATION_ERROR";
+    }
     const message = (error instanceof Error ? error.message : "Bilinmeyen bir hata oluştu.").slice(0, 1000);
     const result = { error: { code, message } };
 
@@ -212,10 +223,10 @@ function optionalString(args: ToolArguments, name: string, maximumLength = 1000)
     return value;
 }
 
-async function inspectDataset(api: IzmirAPI, args: ToolArguments) {
+async function inspectDataset(api: IzmirAPI, args: ToolArguments, requestOptions?: RequestOptions<any>) {
     const dataset = requiredString(args, "dataset");
     const resourceLimit = optionalInteger(args, "resource_limit", 20, 1, MAX_RESOURCE_LIMIT);
-    const pkg = await api.ckan.getPackage(dataset);
+    const pkg = await api.ckan.getPackage(dataset, requestOptions);
     const allResources = pkg.resources ?? [];
     const resources = [];
     let schemaError = false;
@@ -224,7 +235,7 @@ async function inspectDataset(api: IzmirAPI, args: ToolArguments) {
         const inspected = resourceSummary(resource);
         if (inspected.datastore_active) {
             try {
-                const schema = await api.ckan.searchDatastore(resource.id, { limit: 0 });
+                const schema = await api.ckan.searchDatastore(resource.id, { limit: 0 }, requestOptions);
                 const fields = schema.fields ?? [];
                 Object.assign(inspected, {
                     fields: fields.slice(0, MAX_FIELD_LIMIT).map(fieldSummary),
@@ -252,7 +263,12 @@ async function inspectDataset(api: IzmirAPI, args: ToolArguments) {
     };
 }
 
-export function createMcpServer(api: IzmirAPI = new IzmirAPI()): Server {
+export interface McpServerOptions {
+    /** Araç çağrıları için varsayılan zaman aşımı (ms) */
+    timeoutMs?: number;
+}
+
+export function createMcpServer(api: IzmirAPI = new IzmirAPI(), options: McpServerOptions = {}): Server {
     const server = new Server(
         {
             name: "izmir-open-data-mcp",
@@ -379,9 +395,16 @@ export function createMcpServer(api: IzmirAPI = new IzmirAPI()): Server {
         ],
     }));
 
-    server.setRequestHandler(CallToolRequestSchema, async (request) => {
+    server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
         try {
             const args = getArguments(request.params.arguments);
+            const requestOptions: RequestOptions<any> | undefined =
+                options.timeoutMs !== undefined || extra?.signal
+                    ? {
+                          ...(options.timeoutMs !== undefined ? { timeoutMs: options.timeoutMs } : {}),
+                          ...(extra?.signal ? { signal: extra.signal } : {}),
+                      }
+                    : undefined;
             switch (request.params.name) {
                 case "search_datasets": {
                     const query = optionalString(args, "query", 500);
@@ -390,7 +413,7 @@ export function createMcpServer(api: IzmirAPI = new IzmirAPI()): Server {
                     }
                     const limit = optionalInteger(args, "limit", 10, 1, MAX_SEARCH_LIMIT);
                     const offset = optionalInteger(args, "offset", 0, 0, Number.MAX_SAFE_INTEGER);
-                    const result = await api.ckan.searchPackages(query, { rows: limit, start: offset });
+                    const result = await api.ckan.searchPackages(query, { rows: limit, start: offset }, requestOptions);
                     return jsonResponse({
                         count: result.count,
                         limit,
@@ -399,7 +422,7 @@ export function createMcpServer(api: IzmirAPI = new IzmirAPI()): Server {
                     });
                 }
                 case "inspect_dataset": {
-                    const result = await inspectDataset(api, args);
+                    const result = await inspectDataset(api, args, requestOptions);
                     return jsonResponse(result, result.schema_errors);
                 }
                 case "query_datastore": {
@@ -410,14 +433,18 @@ export function createMcpServer(api: IzmirAPI = new IzmirAPI()): Server {
                     const sort = optionalString(args, "sort", 200);
                     const filters = validateFilters(args.filters);
                     const fields = validateFields(args.fields);
-                    const result = await api.ckan.searchDatastore(resourceId, {
-                        ...(query !== undefined ? { q: query } : {}),
-                        ...(filters !== undefined ? { filters } : {}),
-                        ...(fields !== undefined ? { fields } : {}),
-                        ...(sort !== undefined ? { sort } : {}),
-                        limit,
-                        offset,
-                    });
+                    const result = await api.ckan.searchDatastore(
+                        resourceId,
+                        {
+                            ...(query !== undefined ? { q: query } : {}),
+                            ...(filters !== undefined ? { filters } : {}),
+                            ...(fields !== undefined ? { fields } : {}),
+                            ...(sort !== undefined ? { sort } : {}),
+                            limit,
+                            offset,
+                        },
+                        requestOptions,
+                    );
                     return jsonResponse(result);
                 }
                 case "list_endpoints":

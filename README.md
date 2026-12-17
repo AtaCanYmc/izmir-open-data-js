@@ -181,12 +181,16 @@ const eczaneler2 = await api.eczaneler.getNobetciList();
 api.clearCache();
 ```
 
-#### İstek Yeniden Deneme (Retry Middleware)
+#### İstek Yeniden Deneme (Retry Middleware), Zaman Aşımı ve Tip Güvenli Hatalar
 
-Geçici 5xx sunucu hataları ve ağ kesintilerinde rastgele sapmalı (jitter) üstel geri çekilme:
+Geçici 5xx sunucu hataları, ağ kesintileri ve HTTP 429 (`Retry-After`) yanıtlarında rastgele sapmalı (jitter) üstel geri çekilme, zaman aşımı, `AbortSignal` iptali, özel `fetch` ve tarayıcı taşıma modu:
 
 ```typescript
+import { ApiError, IzmirAPI, TimeoutError, createArrayValidator } from "izmir-open-data-js";
+
 const api = new IzmirAPI({
+    timeoutMs: 8000,               // Varsayılan istek zaman aşımı (ms)
+    browserTransport: "fetch-first", // Tarayıcıda önce CORS fetch, ağ hatasında JSONP
     retry: {
         retries: 3,         // Azami 3 deneme
         baseDelayMs: 300,   // Başlangıç beklemesi (ms)
@@ -194,6 +198,19 @@ const api = new IzmirAPI({
         jitter: true,       // Yük yığılmasını önleyen rastgele sapma
     },
 });
+
+const controller = new AbortController();
+try {
+    const validator = createArrayValidator({ Adi: { type: "string" } });
+    const data = await api.ckan.listPackages(undefined, { signal: controller.signal });
+    console.log(data.length, validator);
+} catch (error) {
+    if (error instanceof TimeoutError) {
+        console.error("Zaman aşımı:", error.timeoutMs);
+    } else if (error instanceof ApiError) {
+        console.error("HTTP Hatası:", error.status, error.isClientError, error.retryAfterMs);
+    }
+}
 ```
 
 #### CKAN Akıcı Sorgu Oluşturucu (Query Builder)

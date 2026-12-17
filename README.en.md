@@ -181,12 +181,16 @@ const pharmacies2 = await api.eczaneler.getNobetciList();
 api.clearCache();
 ```
 
-#### Request Retry Middleware
+#### Request Retry Middleware, Timeouts, and Typed Errors
 
-Exponential backoff with full jitter to handle transient HTTP 5xx errors and network timeouts:
+Exponential backoff with full jitter, HTTP 429 `Retry-After` handling, request timeouts, `AbortSignal` cancellation, custom `fetch`, and browser transport selection:
 
 ```typescript
+import { ApiError, IzmirAPI, TimeoutError, createArrayValidator } from "izmir-open-data-js";
+
 const api = new IzmirAPI({
+    timeoutMs: 8000,                 // Default request timeout (ms)
+    browserTransport: "fetch-first", // Try CORS fetch in browsers, fall back to JSONP on network error
     retry: {
         retries: 3,         // Maximum attempts
         baseDelayMs: 300,   // Initial delay (ms)
@@ -194,6 +198,19 @@ const api = new IzmirAPI({
         jitter: true,       // Full jitter to prevent thundering herd
     },
 });
+
+const controller = new AbortController();
+try {
+    const validator = createArrayValidator({ Adi: { type: "string" } });
+    const data = await api.ckan.listPackages(undefined, { signal: controller.signal });
+    console.log(data.length, validator);
+} catch (error) {
+    if (error instanceof TimeoutError) {
+        console.error("Timed out:", error.timeoutMs);
+    } else if (error instanceof ApiError) {
+        console.error("HTTP Error:", error.status, error.isClientError, error.retryAfterMs);
+    }
+}
 ```
 
 #### CKAN Fluent Query Builder

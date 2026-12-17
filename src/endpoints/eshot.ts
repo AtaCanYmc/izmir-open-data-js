@@ -1,4 +1,5 @@
-import { IzmirClient } from "../client.js";
+import { IzmirClient, RequestOptions } from "../client.js";
+import { isAbortError } from "../common/errors/index.js";
 import { DefaultOnemliYer } from "../common/types/onemliYer.js";
 import * as cheerio from "cheerio";
 
@@ -272,18 +273,26 @@ export function eshot(client: IzmirClient) {
          * @param yon 0: Gidiş, 1: Dönüş
          * @returns Sıralı durak listesi [{hatNo, yon, durakAdi, sira}]
          */
-        async scrapEshotSiraliDurakListesi(hatNo: string, yon: 0 | 1): Promise<EshotSiraliDurak[]> {
+        async scrapEshotSiraliDurakListesi(
+            hatNo: string,
+            yon: 0 | 1,
+            requestOptions?: RequestOptions<Response>,
+        ): Promise<EshotSiraliDurak[]> {
             const url = `https://www.eshot.gov.tr/tr/UlasimSaatleri/${hatNo}/288`;
             try {
-                const response = await fetch(url, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded",
-                        "User-Agent":
-                            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                const response = await client.fetchRaw(
+                    url,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded",
+                            "User-Agent":
+                                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                        },
+                        body: new URLSearchParams({ hatYon: yon.toString() }),
                     },
-                    body: new URLSearchParams({ hatYon: yon.toString() }),
-                });
+                    requestOptions,
+                );
                 if (!response.ok) {
                     throw new Error(`HTTP hata kodu: ${response.status}`);
                 }
@@ -308,6 +317,9 @@ export function eshot(client: IzmirClient) {
                     sira: idx + 1,
                 }));
             } catch (error) {
+                if (isAbortError(error)) {
+                    throw error;
+                }
                 console.error(`ESHOT durakları çekilirken hata oluştu:`, error);
                 return [];
             }

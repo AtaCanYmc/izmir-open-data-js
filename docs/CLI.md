@@ -63,6 +63,7 @@ npx izmir-cli get <dataset_id>
 | `--filter <field=value>` | `datastore` | - | Alan filtresi. Birden çok alan için tekrarlanabilir. Değer `=` karakteri içerebilir. |
 | `--fields <field,...>` | `datastore` | - | Döndürülecek virgülle ayrılmış alan adları. |
 | `--sort <field [direction]>` | `datastore` | - | CKAN sıralama ifadesi, örneğin `ADI asc`. |
+| `--timeout <ms>` | Tümü | - | İstek zaman aşımı süresi (pozitif tam sayı, milisaniye). `SIGINT`/`SIGTERM` sinyalleri etkin istekleri iptal eder. |
 | `-h, --help` | Tümü | - | Komut veya seçenek yardımını gösterir. |
 | `--version` | CLI | - | `package.json` içindeki paket sürümünü gösterir. |
 

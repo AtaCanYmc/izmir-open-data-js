@@ -324,7 +324,12 @@
 | Fonksiyon / Sınıf | Modül | Açıklama |
 |---|---|---|
 | `MemoryCache` | `izmir-open-data-js` | TTL süreli ve azami eleman sınırlı dahili in-memory önbellek sağlayıcısı. |
-| `executeWithRetry(fn, config)` | `izmir-open-data-js` | Jitter destekli üstel geri çekilme (exponential backoff) retry mekanizması. |
+| `executeWithRetry(fn, config, signal)` | `izmir-open-data-js` | Jitter, HTTP `Retry-After` ve `AbortSignal` destekli üstel geri çekilme (exponential backoff) retry mekanizması. |
+| `parseRetryAfter(headerValue)` | `izmir-open-data-js` | HTTP `Retry-After` başlığını (saniye veya HTTP-date) milisaniyeye dönüştürür. |
+| `IzmirError` / `ApiError` / `TimeoutError` / `NetworkError` / `AbortError` / `ValidationError` | `izmir-open-data-js` | 4xx/5xx ayrımı, zaman aşımı, ağ, iptal ve doğrulama için tip güvenli hata sınıfları. |
+| `fetchJsonpSafe(url, options)` | `izmir-open-data-js` | Benzersiz callback üretimi, timeout/abort ve DOM temizliği sağlayan güvenli tarayıcı JSONP taşıma katmanı. |
+| `createObjectValidator(schema)` / `createArrayValidator(schema)` | `izmir-open-data-js` | Sıfır bağımlılıklı, isteğe bağlı çalışma zamanı API yanıt doğrulayıcıları. |
+| `normalizeDate(value)` / `normalizeCoordinate(value)` | `izmir-open-data-js` | Belediye tarih (ISO, `DD.MM.YYYY`, `DD/MM/YYYY`) ve koordinat (ondalık virgül dahil) değerlerini standartlaştırır. |
 | `CKANQueryBuilder` | `izmir-open-data-js` | CKAN Datastore için zincirlenebilir akıcı arama ve sayfalama oluşturucusu. |
 | `toGeoJSON(data)` | `izmir-open-data-js` | CBS, İZBAN, ESHOT veya POI verilerini standart RFC 7946 GeoJSON FeatureCollection nesnesine dönüştürür. |
 | `toGeoJSONFeature(item)` | `izmir-open-data-js` | Tekil bir POI kaydını GeoJSON Feature nesnesine dönüştürür. |

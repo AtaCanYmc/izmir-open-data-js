@@ -1,4 +1,4 @@
-import { IzmirClient } from "../client.js";
+import { IzmirClient, RequestOptions } from "../client.js";
 import { CKANQueryBuilder } from "./ckanQueryBuilder.js";
 
 export interface CKANTag {
@@ -121,6 +121,7 @@ export function ckan(client: IzmirClient) {
         searchPackages(
             query?: string | CKANPackageSearchOptions,
             options?: CKANPackageSearchOptions,
+            requestOptions?: RequestOptions<CKANPackageSearchResult>,
         ): Promise<CKANPackageSearchResult> {
             let params: Record<string, any> = {};
             if (typeof query === "string") {
@@ -133,22 +134,25 @@ export function ckan(client: IzmirClient) {
             } else if (options) {
                 params = { ...options };
             }
-            return client.getCKAN<CKANPackageSearchResult>("package_search", params);
+            return client.getCKAN<CKANPackageSearchResult>("package_search", params, requestOptions);
         },
 
         /**
          * Belirli bir veri setinin (package) tüm meta bilgilerini ve kaynaklarını (resources) getirir.
          * @param idOrName Veri seti adı veya ID'si (Örn: 'akilli-tuvaletler', 'eshot-otobus-hatlari')
          */
-        getPackage(idOrName: string): Promise<CKANPackage> {
-            return client.getCKAN<CKANPackage>("package_show", { id: idOrName });
+        getPackage(idOrName: string, requestOptions?: RequestOptions<CKANPackage>): Promise<CKANPackage> {
+            return client.getCKAN<CKANPackage>("package_show", { id: idOrName }, requestOptions);
         },
 
         /**
          * Portaldaki tüm veri setlerinin slug isimlerini listeler.
          */
-        listPackages(options?: { limit?: number; offset?: number }): Promise<string[]> {
-            return client.getCKAN<string[]>("package_list", options || {});
+        listPackages(
+            options?: { limit?: number; offset?: number },
+            requestOptions?: RequestOptions<string[]>,
+        ): Promise<string[]> {
+            return client.getCKAN<string[]>("package_list", options || {}, requestOptions);
         },
 
         /**
@@ -169,6 +173,7 @@ export function ckan(client: IzmirClient) {
         searchDatastore<T = any>(
             resourceId: string,
             options?: Omit<CKANDatastoreSearchOptions, "resource_id">,
+            requestOptions?: RequestOptions<CKANDatastoreSearchResult<T>>,
         ): Promise<CKANDatastoreSearchResult<T>> {
             const params: Record<string, any> = {
                 resource_id: resourceId,
@@ -177,7 +182,7 @@ export function ckan(client: IzmirClient) {
             if (Array.isArray(params.fields)) {
                 params.fields = params.fields.join(",");
             }
-            return client.getCKAN<CKANDatastoreSearchResult<T>>("datastore_search", params);
+            return client.getCKAN<CKANDatastoreSearchResult<T>>("datastore_search", params, requestOptions);
         },
 
         /**

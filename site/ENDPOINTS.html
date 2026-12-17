@@ -157,7 +157,7 @@
               >
             </div>
             <div class="doc-search-stats" id="endpoint-search-stats" aria-live="polite">
-              Toplam 36 servis grubu ve 178 metot listeleniyor.
+              Toplam 36 servis grubu ve 183 metot listeleniyor.
             </div>
           </div>
 
@@ -2090,7 +2090,7 @@
           </div>
           <div style="display: flex; align-items: center; gap: 0.75rem;">
             <span class="doc-card-badge" style="background: rgba(2, 132, 199, 0.05); color: var(--text-muted);">Genel Veri</span>
-            <span class="text-muted" style="font-size: 0.8125rem;">6 metot</span>
+            <span class="text-muted" style="font-size: 0.8125rem;">11 metot</span>
           </div>
         </div>
         <div class="doc-table-wrapper">
@@ -2108,9 +2108,34 @@
                   <td>TTL süreli ve azami eleman sınırlı dahili in-memory önbellek sağlayıcısı. (Modül: <code>izmir-open-data-js</code>)</td>
                 </tr>
               
-                <tr class="endpoint-row" data-search="executewithretry(fn, config) jitter destekli üstel geri çekilme (exponential backoff) retry mekanizması. (modül: <code>izmir-open-data-js</code>)">
-                  <td><code class="method-chip">executeWithRetry(fn, config)</code></td>
-                  <td>Jitter destekli üstel geri çekilme (exponential backoff) retry mekanizması. (Modül: <code>izmir-open-data-js</code>)</td>
+                <tr class="endpoint-row" data-search="executewithretry(fn, config, signal) jitter, http `retry-after` ve `abortsignal` destekli üstel geri çekilme (exponential backoff) retry mekanizması. (modül: <code>izmir-open-data-js</code>)">
+                  <td><code class="method-chip">executeWithRetry(fn, config, signal)</code></td>
+                  <td>Jitter, HTTP `Retry-After` ve `AbortSignal` destekli üstel geri çekilme (exponential backoff) retry mekanizması. (Modül: <code>izmir-open-data-js</code>)</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="parseretryafter(headervalue) http `retry-after` başlığını (saniye veya http-date) milisaniyeye dönüştürür. (modül: <code>izmir-open-data-js</code>)">
+                  <td><code class="method-chip">parseRetryAfter(headerValue)</code></td>
+                  <td>HTTP `Retry-After` başlığını (saniye veya HTTP-date) milisaniyeye dönüştürür. (Modül: <code>izmir-open-data-js</code>)</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="izmirerror / apierror / timeouterror / networkerror / aborterror / validationerror 4xx/5xx ayrımı, zaman aşımı, ağ, iptal ve doğrulama için tip güvenli hata sınıfları. (modül: <code>izmir-open-data-js</code>)">
+                  <td><code class="method-chip">IzmirError / ApiError / TimeoutError / NetworkError / AbortError / ValidationError</code></td>
+                  <td>4xx/5xx ayrımı, zaman aşımı, ağ, iptal ve doğrulama için tip güvenli hata sınıfları. (Modül: <code>izmir-open-data-js</code>)</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="fetchjsonpsafe(url, options) benzersiz callback üretimi, timeout/abort ve dom temizliği sağlayan güvenli tarayıcı jsonp taşıma katmanı. (modül: <code>izmir-open-data-js</code>)">
+                  <td><code class="method-chip">fetchJsonpSafe(url, options)</code></td>
+                  <td>Benzersiz callback üretimi, timeout/abort ve DOM temizliği sağlayan güvenli tarayıcı JSONP taşıma katmanı. (Modül: <code>izmir-open-data-js</code>)</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="createobjectvalidator(schema) / createarrayvalidator(schema) sıfır bağımlılıklı, isteğe bağlı çalışma zamanı api yanıt doğrulayıcıları. (modül: <code>izmir-open-data-js</code>)">
+                  <td><code class="method-chip">createObjectValidator(schema) / createArrayValidator(schema)</code></td>
+                  <td>Sıfır bağımlılıklı, isteğe bağlı çalışma zamanı API yanıt doğrulayıcıları. (Modül: <code>izmir-open-data-js</code>)</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="normalizedate(value) / normalizecoordinate(value) belediye tarih (iso, `dd.mm.yyyy`, `dd/mm/yyyy`) ve koordinat (ondalık virgül dahil) değerlerini standartlaştırır. (modül: <code>izmir-open-data-js</code>)">
+                  <td><code class="method-chip">normalizeDate(value) / normalizeCoordinate(value)</code></td>
+                  <td>Belediye tarih (ISO, `DD.MM.YYYY`, `DD/MM/YYYY`) ve koordinat (ondalık virgül dahil) değerlerini standartlaştırır. (Modül: <code>izmir-open-data-js</code>)</td>
                 </tr>
               
                 <tr class="endpoint-row" data-search="ckanquerybuilder ckan datastore için zincirlenebilir akıcı arama ve sayfalama oluşturucusu. (modül: <code>izmir-open-data-js</code>)">
@@ -2149,7 +2174,7 @@
       const statsEl = document.getElementById("endpoint-search-stats");
       const cards = document.querySelectorAll(".endpoint-module-card");
       const filterBtns = document.querySelectorAll(".quick-filter-btn");
-      const totalCount = 178;
+      const totalCount = 183;
 
       let activeCategory = "all";
 

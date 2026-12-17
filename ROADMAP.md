@@ -20,15 +20,13 @@ This roadmap focuses on making İzmir open data reliable to access, easy to disc
 - Consistent package metadata and local/CI parity: CLI `--version` and MCP server metadata read from `package.json`, `engines.node` and the CI matrix align on Node `>=22.12.0` (`22.x` and `24.x`), and `make check` / `make package-dry-run` match CI checks.
 - Verifiable examples and architecture docs: offline tests cover documented SDK, CLI, and MCP workflows; optional municipal live integration checks remain isolated; English and Turkish system architecture diagrams are included.
 
-## Now (P0): HTTP client reliability, browser safety, and typed errors
+## Implemented after v2.3.0
 
-- **Timeouts and cancellation**: Add default and per-request timeout configuration plus `AbortSignal` / `AbortController` cancellation across `IzmirClient` (`get`, `getCKAN`, `getCKANDump`, `getCSV`), and propagate cancellation from CLI and MCP calls.
-- **Typed error classes and Retry-After**: Replace generic `Error` throws with structured error types (`ApiError` with HTTP status and 4xx/5xx classification, `NetworkError`, `TimeoutError`), and honor HTTP `429` `Retry-After` headers in `executeWithRetry`.
-- **Custom fetch and transport consistency**: Allow a custom `fetch` implementation in `IzmirClientOptions` for custom runtimes and deterministic testing, and align or explicitly document endpoints that bypass `IzmirClient` (such as `eshot.scrapEshotSiraliDurakListesi`).
-- **Browser and JSONP hardening**: Offer an optional CORS `fetch`-first mode in browsers, enforce unique safe callback names and script cleanup on timeout or failure, validate malformed JSONP responses, and add automated browser/JSONP compatibility tests.
-- **Type safety at API boundaries**: Audit nullable fields across municipal response models, standardize date and coordinate normalization helpers, and provide opt-in runtime response validation so unexpected upstream payloads fail predictably without breaking existing callers.
-
-**Done when:** requests can be timed out and cancelled reliably, 4xx/5xx and network failures are distinguishable programmatically, `Retry-After` is respected on rate limits, and browser/JSONP behavior is covered by automated tests.
+- **Timeouts and cancellation**: Default and per-request `timeoutMs` plus `AbortSignal` / `AbortController` cancellation across `IzmirClient` (`get`, `getCKAN`, `getCKANDump`, `getCSV`, `fetchRaw`), propagated through CLI (`--timeout` and `SIGINT`/`SIGTERM`) and MCP (`McpServerOptions.timeoutMs` and request signal cancellation).
+- **Typed error classes and Retry-After**: Structured error hierarchy (`IzmirError`, `ApiError` with 4xx/5xx classification and `retryable`, `TimeoutError`, `NetworkError`, `AbortError`, `ValidationError`) and HTTP `429`/`503` `Retry-After` parsing (`parseRetryAfter`) with abortable retry waits.
+- **Custom fetch and transport consistency**: Custom `fetch` injection via `IzmirClientOptions.fetch`, with `eshot.scrapEshotSiraliDurakListesi` routed through `IzmirClient.fetchRaw` while preserving its fallback behavior on upstream errors.
+- **Browser and JSONP hardening**: Hardened `fetchJsonpSafe` transport with collision-safe unique callbacks, guaranteed DOM/global cleanup on success, error, timeout, or abort, malformed payload validation, optional `browserTransport` (`"jsonp"`, `"fetch"`, `"fetch-first"`), and automated browser/JSONP tests.
+- **Normalization and opt-in runtime validation**: Strict `normalizeDate` and `normalizeCoordinate` helpers plus zero-dependency opt-in validators (`createObjectValidator`, `createArrayValidator`, `RequestOptions.validate`, `IzmirClientOptions.responseValidator`) that reject invalid payloads before caching.
 
 ## Next (P1): Catalog search, SDK ergonomics, CLI, MCP, and packaging
 
