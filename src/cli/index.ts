@@ -4,10 +4,12 @@ import Table from "cli-table3";
 import pc from "picocolors";
 import { pathToFileURL } from "node:url";
 import { IzmirClient, RequestOptions } from "../client.js";
+import { checkApiHealth } from "../common/monitoring/healthCheck.js";
 import { CKANPackage, CKANResource, ckan } from "../endpoints/ckan.js";
+import { IzmirAPI } from "../index.js";
 import { PACKAGE_VERSION } from "../version.js";
 
-export type OutputFormat = "table" | "json" | "csv";
+export type OutputFormat = "table" | "json" | "csv" | "ndjson";
 
 export const CLI_EXIT_CODES = {
     SUCCESS: 0,
@@ -148,7 +150,9 @@ function errorMessage(error: unknown): string {
 }
 
 function outputFormatOption(): Option {
-    return new Option("-f, --format <format>", "Çıktı biçimi").choices(["table", "json", "csv"]).default("table");
+    return new Option("-f, --format <format>", "Çıktı biçimi")
+        .choices(["table", "json", "csv", "ndjson"])
+        .default("table");
 }
 
 function printJson(value: unknown, compact: boolean): void {
@@ -157,6 +161,12 @@ function printJson(value: unknown, compact: boolean): void {
 
 function printCsv(items: Record<string, unknown>[]): void {
     console.log(formatCsv(items));
+}
+
+function printNdjson(items: unknown[]): void {
+    for (const item of items) {
+        console.log(JSON.stringify(item));
+    }
 }
 
 function printTable(items: any[], emptyMessage: string): void {
@@ -254,7 +264,7 @@ function extractTabularItems(data: any): Record<string, unknown>[] {
 }
 
 function generateCompletionScript(shell: string): string {
-    const commands = "get search inspect datastore stats completion";
+    const commands = "get search inspect datastore stats health completion";
     const globalFlags = "--timeout --pretty --compact --version --help";
     switch (shell) {
         case "bash":
@@ -271,6 +281,7 @@ _izmir_cli_completions() {
     inspect) COMPREPLY=( $(compgen -W "--format --pretty --compact --timeout --help" -- "$cur") ) ;;
     datastore) COMPREPLY=( $(compgen -W "--limit --offset --query --filter --fields --sort --format --pretty --compact --timeout --help" -- "$cur") ) ;;
     stats) COMPREPLY=( $(compgen -W "--by --limit --format --pretty --compact --timeout --help" -- "$cur") ) ;;
+    health) COMPREPLY=( $(compgen -W "--format --pretty --compact --timeout --help" -- "$cur") ) ;;
     completion) COMPREPLY=( $(compgen -W "bash zsh fish" -- "$cur") ) ;;
   esac
 }
@@ -285,6 +296,7 @@ _izmir_cli() {
     'inspect:Inspect a CKAN dataset and its resources'
     'datastore:Query records from a CKAN datastore resource'
     'stats:Summarize record counts and field distribution'
+    'health:Check upstream municipal API availability, latency, and schema drift'
     'completion:Generate shell completion script'
   )
   _arguments '1:command:->cmd' '*::arg:->args'
@@ -358,6 +370,10 @@ export function createProgram(
                 }
                 if (options.format === "csv") {
                     printCsv(extractTabularItems(data));
+                    return;
+                }
+                if (options.format === "ndjson") {
+                    printNdjson(extractTabularItems(data));
                     return;
                 }
 
@@ -446,6 +462,10 @@ export function createProgram(
                                 num_resources: pkg.num_resources,
                             })),
                         );
+                        return;
+                    }
+                    if (options.format === "ndjson") {
+                        printNdjson(result.results ?? []);
                         return;
                     }
 
@@ -621,6 +641,10 @@ export function createProgram(
                         printCsv(result.records ?? []);
                         return;
                     }
+                    if (options.format === "ndjson") {
+                        printNdjson(result.records ?? []);
+                        return;
+                    }
 
                     if (!result.records || result.records.length === 0) {
                         console.log(pc.yellow("Kayıt bulunamadı."));
@@ -707,6 +731,62 @@ export function createProgram(
                 if (breakdown) {
                     console.log(`\n${pc.bold(`Distribution by ${groupField} (sampled: ${records.length})`)}`);
                     printTable(breakdown, "Kayıt bulunamadı.");
+                }
+            } catch (error) {
+                handleCommandError(error);
+            }
+        });
+
+    program
+        .command("health")
+        .description("Check upstream municipal API availability, latency, and schema drift.")
+        .addOption(outputFormatOption())
+        .action(async (options: { format: OutputFormat }) => {
+            try {
+                const compact = isCompactJson();
+                const requestOptions = getRequestOptions();
+                const client = clientFactory();
+                const api = new IzmirAPI({
+                    fetch: (url, init) => client.fetchRaw(url, init),
+                    ...(requestOptions?.timeoutMs !== undefined ? { timeoutMs: requestOptions.timeoutMs } : {}),
+                });
+                const report = await checkApiHealth(api, undefined, {
+                    timeoutMs: requestOptions?.timeoutMs ?? 10_000,
+                    signal: requestOptions?.signal,
+                });
+
+                if (options.format === "json") {
+                    printJson(report, compact);
+                } else if (options.format === "csv") {
+                    printCsv(
+                        report.results.map((r) => ({
+                            name: r.name,
+                            status: r.status,
+                            latencyMs: r.latencyMs,
+                            recordCount: r.recordCount ?? "",
+                            missingFields: r.missingFields.join("|"),
+                            errorCode: r.errorCode ?? "",
+                        })),
+                    );
+                } else if (options.format === "ndjson") {
+                    printNdjson(report.results);
+                } else {
+                    console.log(`${pc.bold("Overall Status:")} ${report.overallStatus} (${report.checkedAt})\n`);
+                    printTable(
+                        report.results.map((r) => ({
+                            probe: r.name,
+                            status: r.status,
+                            latencyMs: r.latencyMs,
+                            records: r.recordCount ?? "-",
+                            drift: r.missingFields.length > 0 ? r.missingFields.join(",") : "none",
+                            error: r.errorCode ?? "",
+                        })),
+                        "Prob bulunamadı.",
+                    );
+                }
+
+                if (report.overallStatus === "unhealthy") {
+                    process.exitCode = CLI_EXIT_CODES.UPSTREAM_ERROR;
                 }
             } catch (error) {
                 handleCommandError(error);

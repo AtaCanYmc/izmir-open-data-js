@@ -32,12 +32,14 @@ This roadmap focuses on making İzmir open data reliable to access, easy to disc
 - **CLI formatting and ergonomics**: RFC 4180 `--format csv`, `--pretty` / `--compact` JSON flags, standardized exit codes (`CLI_EXIT_CODES`: `0` success, `1` upstream/runtime error, `2` invalid arguments), `completion` (`bash`, `zsh`, `fish`), and `stats <resource_id> [--by <field>]`.
 - **MCP server maturity**: Added `find_nearby_stops` and `summarize_datastore` tools alongside `fq`/`sort` catalog search and expanded protocol compliance tests.
 - **Package and distribution quality**: Explicit `package.json` `"exports"` map with `"types"`, `sourceMap` and `declarationMap` output, ESM consumer/exports smoke tests, and dynamic version metadata in `scripts/build-site.js`.
+- **Cross-SDK API contract specification**: Added language-agnostic `specs/api-contract.v1.json` covering base URLs, core endpoints, error semantics, and security vectors, backed by an automated contract test suite (`tests/p2_contract.test.ts`).
+- **Upstream API health and schema-drift monitoring**: Added `checkApiHealth`, `checkEndpointHealth`, `detectSchemaDrift`, `izmir-cli health`, and scheduled health/drift reporting in `.github/workflows/live-api.yml`.
+- **Bounded-memory streaming helpers**: Added `streamCSVRows` (Web `ReadableStream` with multi-byte UTF-8 and `AbortSignal` support), `streamDatastoreNDJSON`, and CLI `--format ndjson` for large CSV and datastore exports.
 
-## Later (P2): Ecosystem contract standard and upstream monitoring
+## Future (v3.0 horizon)
 
-- **Cross-SDK API specification and contract tests**: Define a shared API contract (services, parameters, response shapes, and error semantics) and a shared contract test suite across `izmir-open-data-js`, `izmir-open-data-py`, `izmir-open-data-go`, and `izmir-open-data-java` once upstream contracts can be verified automatically; reserve any breaking architectural or contract alignment for `v3.0`.
-- **Upstream API health and drift monitoring**: Extend the scheduled live integration workflow to track endpoint availability, response latency, and response schema drift across municipal services.
-- **Streaming**: Consider streaming only for upstream services that document and support a stable streaming interface.
+- Align `izmir-open-data-py`, `izmir-open-data-go`, and `izmir-open-data-java` against `specs/api-contract.v1.json` and reserve any breaking module or response contract changes for `v3.0`.
+- Evaluate server-push streaming (SSE/WebSocket) only if municipal upstream services document and maintain a stable streaming interface.
 
 **Done when:** each addition solves a demonstrated use case, has defined behavior when upstream data changes or is unavailable, and does not imply guarantees the municipal APIs do not provide.
 

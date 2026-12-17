@@ -157,7 +157,7 @@
               >
             </div>
             <div class="doc-search-stats" id="endpoint-search-stats" aria-live="polite">
-              Toplam 36 servis grubu ve 185 metot listeleniyor.
+              Toplam 36 servis grubu ve 187 metot listeleniyor.
             </div>
           </div>
 
@@ -2090,7 +2090,7 @@
           </div>
           <div style="display: flex; align-items: center; gap: 0.75rem;">
             <span class="doc-card-badge" style="background: rgba(2, 132, 199, 0.05); color: var(--text-muted);">Genel Veri</span>
-            <span class="text-muted" style="font-size: 0.8125rem;">13 metot</span>
+            <span class="text-muted" style="font-size: 0.8125rem;">15 metot</span>
           </div>
         </div>
         <div class="doc-table-wrapper">
@@ -2148,6 +2148,16 @@
                   <td>Global `fetch`'i değiştirmeden deterministik birim testi yazmak için mock istemci üreticisi. (Modül: <code>izmir-open-data-js</code>)</td>
                 </tr>
               
+                <tr class="endpoint-row" data-search="checkapihealth / checkendpointhealth / detectschemadrift üst kaynak api erişilebilirlik, gecikme ve şema kayması izleme yardımcıları. (modül: <code>izmir-open-data-js</code>)">
+                  <td><code class="method-chip">checkApiHealth / checkEndpointHealth / detectSchemaDrift</code></td>
+                  <td>Üst kaynak API erişilebilirlik, gecikme ve şema kayması izleme yardımcıları. (Modül: <code>izmir-open-data-js</code>)</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="streamcsvrows / streamdatastorendjson büyük csv dosyaları ve datastore sorguları için sınırlı bellekli akış (stream) yardımcıları. (modül: <code>izmir-open-data-js</code>)">
+                  <td><code class="method-chip">streamCSVRows / streamDatastoreNDJSON</code></td>
+                  <td>Büyük CSV dosyaları ve Datastore sorguları için sınırlı bellekli akış (stream) yardımcıları. (Modül: <code>izmir-open-data-js</code>)</td>
+                </tr>
+              
                 <tr class="endpoint-row" data-search="ckanquerybuilder ckan datastore için zincirlenebilir akıcı arama ve sayfalama oluşturucusu. (modül: <code>izmir-open-data-js</code>)">
                   <td><code class="method-chip">CKANQueryBuilder</code></td>
                   <td>CKAN Datastore için zincirlenebilir akıcı arama ve sayfalama oluşturucusu. (Modül: <code>izmir-open-data-js</code>)</td>
@@ -2184,7 +2194,7 @@
       const statsEl = document.getElementById("endpoint-search-stats");
       const cards = document.querySelectorAll(".endpoint-module-card");
       const filterBtns = document.querySelectorAll(".quick-filter-btn");
-      const totalCount = 185;
+      const totalCount = 187;
 
       let activeCategory = "all";
 

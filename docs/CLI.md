@@ -52,13 +52,14 @@ npx izmir-cli get <dataset_id>
 | `inspect` | `<dataset> [--format table\|json\|csv]` | CKAN veri seti açıklamasını, kaynaklarını, biçimlerini, kaynak kimliklerini ve sorgulanabilir kaynakların alanlarını gösterir. `dataset`, slug veya paket UUID'si olabilir. |
 | `datastore` | `<resource_id> [-l limit] [--offset number] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--format table\|json\|csv]` | CKAN Datastore kaynağını filtreleyip sıralar ve sayfalar. `--filter` birden fazla kez kullanılabilir. |
 | `stats` | `<resource_id> [--by field] [-l limit] [--format table\|json\|csv]` | Datastore kayıt sayısını, alan listesini ve isteğe bağlı alan değer dağılımını özetler. |
+| `health` | `[--format table\|json\|csv\|ndjson] [--timeout ms]` | Belediye OpenAPI ve CKAN servislerinin erişilebilirliğini, yanıt süresini ve şema kaymasını kontrol eder. |
 | `completion` | `<bash\|zsh\|fish>` | İlgili kabuk için otomatik tamamlama betiği üretir. |
 
 ## Seçenekler
 
 | Seçenek | Kapsam | Varsayılan | Açıklama |
 | --- | --- | --- | --- |
-| `-f, --format <format>` | `get`, `search`, `inspect`, `datastore`, `stats` | `table` | `table`, `json` veya `csv`. JSON/CSV çıktısı stdout'a, hata mesajları stderr'e yazılır. |
+| `-f, --format <format>` | `get`, `search`, `inspect`, `datastore`, `stats`, `health` | `table` | `table`, `json`, `csv` veya `ndjson`. JSON/CSV/NDJSON çıktısı stdout'a, hata mesajları stderr'e yazılır. |
 | `--pretty` / `--compact` | Tümü | `--pretty` | JSON çıktısını girintili veya tek satır sıkıştırılmış biçimde yazar (birlikte kullanılamaz). |
 | `--fq <expression>` | `search` | - | CKAN katalog filtresi (Solr `fq`). Tekrarlandığında `AND` ile birleştirilir. Datastore kayıt filtresi olan `--filter` seçeneğinden farklıdır. |
 | `--organization <slug>` / `--tag <tag>` | `search` | - | Katalog aramasını kurum veya etikete göre daraltan `fq` kısayolları. |

@@ -6,6 +6,9 @@ on:
     # Her gün saat 06:00 UTC'de çalışır
     - cron: '0 6 * * *'
 
+permissions:
+  contents: read
+
 jobs:
   live-api-tests:
     runs-on: ubuntu-latest
@@ -17,11 +20,24 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 20.x
+          node-version: 22.x
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Build package
+        run: npm run build
+
+      - name: Run upstream health and schema-drift check
+        id: health-check
+        run: |
+          node dist/cli/index.js health --format json --timeout 15000 > health-report.json || true
+          echo "### Upstream API Health & Schema Drift Report" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat health-report.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+        continue-on-error: true
 
       - name: Run upstream integration checks
         id: upstream-checks

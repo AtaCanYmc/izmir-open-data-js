@@ -151,12 +151,14 @@ export {
 } from "./client.js";
 export * from "./common/cache/memoryCache.js";
 export * from "./common/errors/index.js";
+export * from "./common/monitoring/healthCheck.js";
 export * from "./common/retry/retryMiddleware.js";
 export * from "./common/testing/mockClient.js";
 export * from "./common/transport/jsonp.js";
 export * from "./common/utils/dateUtils.js";
 export * from "./common/utils/geojson.js";
 export * from "./common/utils/pagination.js";
+export * from "./common/utils/streaming.js";
 export * from "./common/utils/validation.js";
 export * from "./endpoints/ckanQueryBuilder.js";
 export * from "./endpoints/ckan.js";
