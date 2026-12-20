@@ -1,6 +1,7 @@
 import { IzmirClient, RequestOptions } from "../client.js";
-import { isAbortError } from "../common/errors/index.js";
+import { ApiError, isAbortError } from "../common/errors/index.js";
 import { DefaultOnemliYer } from "../common/types/onemliYer.js";
+import { parseCsvRecords } from "../common/utils/csv.js";
 import * as cheerio from "cheerio";
 
 export interface EshotDurak extends DefaultOnemliYer {}
@@ -178,6 +179,8 @@ export function eshot(client: IzmirClient) {
         getDuraklar(): Promise<EshotDurakCSV[]> {
             return client.getCSV<EshotDurakCSV>(
                 "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-duraklari.csv",
+                ";",
+                { stringColumns: ["DURAKTAN_GECEN_HATLAR"] },
             );
         },
 
@@ -200,10 +203,25 @@ export function eshot(client: IzmirClient) {
          *
          * Kaynak: https://acikveri.bizizmir.com/dataset/otobus-hatlarinin-diger-ulasim-araclari-ile-baglanti-tipleri
          */
-        getBaglantiTipleri(): Promise<EshotBaglantiTipi[]> {
-            return client.getCSV<EshotBaglantiTipi>(
-                "https://acikveri.bizizmir.com/dataset/f0964595-53e0-4b94-bf11-9423f8bb595e/resource/c228da75-adfd-422a-a480-2a4c7ffa7586/download/eshot-otobus-baglanti-tipleri.csv",
-            );
+        async getBaglantiTipleri(): Promise<EshotBaglantiTipi[]> {
+            const url =
+                "https://acikveri.bizizmir.com/dataset/f0964595-53e0-4b94-bf11-9423f8bb595e/resource/c228da75-adfd-422a-a480-2a4c7ffa7586/download/eshot-otobus-baglanti-tipleri.csv";
+            const res = await client.fetchRaw(url);
+            if (!res.ok) {
+                throw new ApiError(`API response error: ${res.status}`, { status: res.status, url });
+            }
+            const text = await res.text();
+            const trimmed = text.trim();
+            if (trimmed.startsWith("{")) {
+                const parsed = JSON.parse(trimmed) as { Data?: { Id: number; Adi: string }[] };
+                if (Array.isArray(parsed.Data)) {
+                    return parsed.Data.map((item) => ({
+                        BAGLANTI_TIP_ID: Number(item.Id),
+                        BAGLANTI_TIPI: String(item.Adi),
+                    }));
+                }
+            }
+            return parseCsvRecords<EshotBaglantiTipi>(text, ";");
         },
 
         /**
@@ -276,7 +294,7 @@ export function eshot(client: IzmirClient) {
         async scrapEshotSiraliDurakListesi(
             hatNo: string,
             yon: 0 | 1,
-            requestOptions?: RequestOptions<Response>,
+            requestOptions?: RequestOptions<Response> & { throwOnError?: boolean },
         ): Promise<EshotSiraliDurak[]> {
             const url = `https://www.eshot.gov.tr/tr/UlasimSaatleri/${hatNo}/288`;
             try {
@@ -309,15 +327,21 @@ export function eshot(client: IzmirClient) {
                         if (stops.length > 0) return false;
                     }
                 });
-                return stops.map((durak, idx) => ({
-                    hatNo,
-                    yon,
-                    durakAdi: durak.split(" - ")[0] ?? "-",
-                    durakId: durak.split(" - ")[1] ?? "-",
-                    sira: idx + 1,
-                }));
+                return stops.map((durak, idx) => {
+                    const sepIdx = durak.lastIndexOf(" - ");
+                    const rawName = sepIdx === -1 ? durak : durak.slice(0, sepIdx);
+                    const durakAdi = rawName.replace(/^\d+\.\s*/, "").trim() || "-";
+                    const durakId = sepIdx === -1 ? "-" : durak.slice(sepIdx + 3).trim() || "-";
+                    return {
+                        hatNo,
+                        yon,
+                        durakAdi,
+                        durakId,
+                        sira: idx + 1,
+                    };
+                });
             } catch (error) {
-                if (isAbortError(error)) {
+                if (isAbortError(error) || requestOptions?.throwOnError) {
                     throw error;
                 }
                 console.error(`ESHOT durakları çekilirken hata oluştu:`, error);

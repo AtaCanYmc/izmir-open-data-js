@@ -45,6 +45,9 @@ export interface CKANPackage {
     metadata_created: string;
     metadata_modified: string;
     url?: string;
+    license_id?: string;
+    license_title?: string;
+    license_url?: string;
 }
 
 export interface CKANPackageSearchResult {

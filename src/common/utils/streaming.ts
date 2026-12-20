@@ -1,49 +1,15 @@
 import { IzmirClient, RequestOptions } from "../../client.js";
 import { AbortError, ApiError } from "../errors/index.js";
+import { CsvParseOptions, parseCsvLine, parseCsvRow } from "./csv.js";
 import { paginateDatastore, PaginateDatastoreOptions } from "./pagination.js";
 
-export interface StreamCsvOptions {
+export interface StreamCsvOptions extends CsvParseOptions {
     /** Sütun ayırıcı karakter (varsayılan: ";") */
     delimiter?: string;
     /** En fazla üretilecek satır sayısı */
     maxRows?: number;
     /** İstek bazlı zaman aşımı ve iptal seçenekleri */
     requestOptions?: RequestOptions<any>;
-}
-
-function cleanCsvCell(val: string): string {
-    let cleaned = val.trim();
-    if (cleaned.startsWith('"') && cleaned.endsWith('"') && cleaned.length >= 2) {
-        cleaned = cleaned.slice(1, -1);
-    }
-    return cleaned;
-}
-
-function parseCsvDataRow<T>(line: string, headers: string[], delimiter: string): T {
-    const values = line.split(delimiter);
-    const obj: Record<string, string | number> = {};
-
-    for (let j = 0; j < headers.length; j++) {
-        const header = headers[j];
-        if (!header || header === "__proto__" || header === "constructor" || header === "prototype") {
-            continue;
-        }
-        const value = cleanCsvCell(values[j] ?? "");
-        if (
-            value === "" ||
-            value.includes(":") ||
-            value.includes("-") ||
-            value.toLowerCase() === "true" ||
-            value.toLowerCase() === "false"
-        ) {
-            obj[header] = value;
-        } else {
-            const numValue = Number(value);
-            obj[header] = !Number.isNaN(numValue) ? numValue : value;
-        }
-    }
-
-    return obj as T;
 }
 
 /**
@@ -55,7 +21,8 @@ export async function* streamCSVRows<T = Record<string, string | number>>(
     url: string,
     options: StreamCsvOptions = {},
 ): AsyncGenerator<T, void, unknown> {
-    const { delimiter = ";", maxRows, requestOptions } = options;
+    const { delimiter = ";", maxRows, requestOptions, parseNumbers, stringColumns } = options;
+    const parseOpts: CsvParseOptions = { parseNumbers, stringColumns };
     const signal = requestOptions?.signal;
 
     const res = await client.fetchRaw(url, undefined, requestOptions);
@@ -72,10 +39,11 @@ export async function* streamCSVRows<T = Record<string, string | number>>(
             return null;
         }
         if (!headers) {
-            headers = line.split(delimiter).map((h) => cleanCsvCell(h));
+            const cleanHeaderLine = line.startsWith("\uFEFF") ? line.slice(1) : line;
+            headers = parseCsvLine(cleanHeaderLine, delimiter);
             return null;
         }
-        return parseCsvDataRow<T>(line, headers, delimiter);
+        return parseCsvRow<T>(line, headers, delimiter, parseOpts);
     };
 
     // Mock Response.body yoksa res.text() üzerinden zarif geri dönüş

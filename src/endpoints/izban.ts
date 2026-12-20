@@ -4,8 +4,8 @@ export interface IzbanIstasyon {
     IstasyonId: number;
     IstasyonAdi: string;
     IstasyonSirasi: number;
-    Boylam: number;
-    Enlem: number;
+    Boylam: number | string;
+    Enlem: number | string;
 }
 
 export interface IzbanSeferSaati {

@@ -68,14 +68,23 @@ export interface TramvayDurakMesafesi {
  */
 export type TramvayHatTipi = "karsiyaka" | "konak-sag" | "konak-sol" | "cigili";
 
-const TRAMVAY_DURAK_MESAFE_URLS: Record<TramvayHatTipi, string> = {
-    karsiyaka:
-        "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/45d03ae3-f928-441f-bed3-e26c5edd9f42/download/tramvay-karsiyaka-durak-mesafeleri.csv",
-    "konak-sag":
-        "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/32930780-fd3a-4b9d-a1b5-a299440a1d6c/download/tramvay-konak-durak-mesafeleri-sag.csv",
-    "konak-sol":
-        "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/33480acc-873b-43e5-aa3d-2bd6d5fb2134/download/tramvay-konak-durak-mesafeleri-sol.csv",
-    cigili: "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/b29426e4-39ae-4b89-8bbd-be6104161fb7/download/tramvay-cigili-durak-mesafeleri.csv",
+const TRAMVAY_DURAK_MESAFE_CONFIG: Record<TramvayHatTipi, { url: string; delimiter: string }> = {
+    karsiyaka: {
+        url: "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/45d03ae3-f928-441f-bed3-e26c5edd9f42/download/tramvay-karsiyaka-durak-mesafeleri.csv",
+        delimiter: ";",
+    },
+    "konak-sag": {
+        url: "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/32930780-fd3a-4b9d-a1b5-a299440a1d6c/download/tramvay-konak-durak-mesafeleri-sag.csv",
+        delimiter: ";",
+    },
+    "konak-sol": {
+        url: "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/33480acc-873b-43e5-aa3d-2bd6d5fb2134/download/tramvay-konak-durak-mesafeleri-sol.csv",
+        delimiter: ";",
+    },
+    cigili: {
+        url: "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/b29426e4-39ae-4b89-8bbd-be6104161fb7/download/tramvay-cigili-durak-mesafeleri.csv",
+        delimiter: ",",
+    },
 };
 
 export function tramvay(client: IzmirClient) {
@@ -149,8 +158,8 @@ export function tramvay(client: IzmirClient) {
          * const konakSag = await api.tramvay.getDurakMesafeleri('konak-sag');
          */
         getDurakMesafeleri(hat: TramvayHatTipi): Promise<TramvayDurakMesafesi[]> {
-            const url = TRAMVAY_DURAK_MESAFE_URLS[hat];
-            return client.getCSV<TramvayDurakMesafesi>(url);
+            const { url, delimiter } = TRAMVAY_DURAK_MESAFE_CONFIG[hat];
+            return client.getCSV<TramvayDurakMesafesi>(url, delimiter);
         },
     };
 }

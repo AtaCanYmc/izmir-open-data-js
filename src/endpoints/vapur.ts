@@ -89,11 +89,11 @@ export function vapur(client: IzmirClient) {
          * Kaynak: https://acikveri.bizizmir.com/dataset/vapur-hareket-saatleri
          * @param kalkis kalkış iskelesi ID'si
          * @param varis varış iskelesi ID'si
-         * @param gunTipi (0: pazartesi, 1: salı, 2: çarşamba, 3: perşembe, 4: cuma, 5: cumartesi, 6: pazar)
+         * @param gunTipi (1: pazartesi, 2: salı, 3: çarşamba, 4: perşembe, 5: cuma, 6: cumartesi, 7: pazar)
          * @param detay
          */
-        getHareketSaatleri(kalkis: string, varis: string, gunTipi: number, detay: number = 0) {
-            return client.get(`izdeniz/vapursaatleri/${kalkis}/${varis}/${gunTipi}/${detay}`);
+        getHareketSaatleri(kalkis: string, varis: string, gunTipi: number, detay: number = 0): Promise<VapurHatti[]> {
+            return client.get<VapurHatti[]>(`izdeniz/vapursaatleri/${kalkis}/${varis}/${gunTipi}/${detay}`);
         },
 
         /**
@@ -101,8 +101,8 @@ export function vapur(client: IzmirClient) {
          *
          * Kaynak: https://acikveri.bizizmir.com/dataset/vapur-hareket-saatleri
          */
-        getCalismaGunleri() {
-            return client.get<GunReferansi>("izdeniz/gunler");
+        getCalismaGunleri(): Promise<GunReferansi[]> {
+            return client.get<GunReferansi[]>("izdeniz/gunler");
         },
 
         /**
@@ -110,10 +110,10 @@ export function vapur(client: IzmirClient) {
          *
          * Kaynak: https://acikveri.bizizmir.com/dataset/vapur-hareket-saatleri
          * @param iskeleId İskele ID'si
-         * @param gunId (0: pazartesi, 1: salı, 2: çarşamba, 3: perşembe, 4: cuma, 5: cumartesi, 6: pazar)
+         * @param gunId (1: pazartesi, 2: salı, 3: çarşamba, 4: perşembe, 5: cuma, 6: cumartesi, 7: pazar)
          */
-        getHareketSaatleriByHat(iskeleId: string, gunId: number) {
-            return client.get<VapurHatti[]>(`izdeniz/iskelesefersaatleri/${iskeleId}/${gunId}`);
+        getHareketSaatleriByHat(iskeleId: string, gunId: number): Promise<GunlukVapurPlani> {
+            return client.get<GunlukVapurPlani>(`izdeniz/iskelesefersaatleri/${iskeleId}/${gunId}`);
         },
 
         /**

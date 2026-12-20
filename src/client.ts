@@ -2,6 +2,7 @@ import { CacheProvider, MemoryCache, MemoryCacheOptions } from "./common/cache/m
 import { AbortError, ApiError, isAbortError, IzmirError, NetworkError, TimeoutError } from "./common/errors/index.js";
 import { executeWithRetry, parseRetryAfter, RetryConfig } from "./common/retry/retryMiddleware.js";
 import { fetchJsonpSafe } from "./common/transport/jsonp.js";
+import { CsvParseOptions, parseCsvRecords } from "./common/utils/csv.js";
 import { ResponseValidator } from "./common/utils/validation.js";
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
@@ -49,6 +50,8 @@ export interface RequestOptions<T = unknown> {
     /** İstek bazlı önbellek davranışı ('default' | 'no-cache' | 'reload'). Varsayılan: 'default'. */
     cache?: CacheMode;
 }
+
+export interface CsvRequestOptions<T = unknown> extends RequestOptions<T>, CsvParseOptions {}
 
 export interface IzmirClientOptions {
     baseUrl?: string;
@@ -485,7 +488,7 @@ export class IzmirClient {
     async getCSV<T = Record<string, string>>(
         url: string,
         delimiter = ";",
-        options?: RequestOptions<T[]>,
+        options?: CsvRequestOptions<T[]>,
     ): Promise<T[]> {
         const cacheKey = `CSV:${url}`;
 
@@ -495,7 +498,7 @@ export class IzmirClient {
                 throw createHttpApiError(res, `CSV API response error: ${res.status}`, url);
             }
             const text = await res.text();
-            const parsed = this.parseCSV<T>(text, delimiter);
+            const parsed = this.parseCSV<T>(text, delimiter, options);
             return this.validateResponse<T[]>(parsed, url, options);
         });
     }
@@ -505,51 +508,7 @@ export class IzmirClient {
      * @param csv CSV string
      * @param delimiter Ayırıcı karakter
      */
-    private parseCSV<T>(csv: string, delimiter: string): T[] {
-        const lines = csv.trim().split("\n");
-        if (lines.length < 2) return [];
-
-        const cleanValue = (val: string): string => {
-            let cleaned = val.trim();
-            if (cleaned.startsWith('"') && cleaned.endsWith('"')) {
-                cleaned = cleaned.slice(1, -1);
-            }
-            return cleaned;
-        };
-
-        const headers = lines[0].split(delimiter).map((h) => cleanValue(h));
-        const results: T[] = [];
-
-        for (let i = 1; i < lines.length; i++) {
-            const values = lines[i].split(delimiter);
-            const obj: Record<string, string | number> = {};
-
-            for (let j = 0; j < headers.length; j++) {
-                const header = headers[j];
-                // Prototype pollution koruması
-                if (!header || header === "__proto__" || header === "constructor" || header === "prototype") {
-                    continue;
-                }
-
-                const rawValue = values[j]?.trim() || "";
-                const value = cleanValue(rawValue);
-                if (
-                    value === "" ||
-                    value.includes(":") ||
-                    value.includes("-") ||
-                    value.toLowerCase() === "true" ||
-                    value.toLowerCase() === "false"
-                ) {
-                    obj[header] = value;
-                } else {
-                    const numValue = parseFloat(value);
-                    obj[header] = !isNaN(numValue) ? numValue : value;
-                }
-            }
-
-            results.push(obj as T);
-        }
-
-        return results;
+    private parseCSV<T>(csv: string, delimiter: string, options?: CsvParseOptions): T[] {
+        return parseCsvRecords<T>(csv, delimiter, options);
     }
 }
