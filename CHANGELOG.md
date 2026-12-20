@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [2.5.0](https://github.com/AtaCanYmc/izmir-open-data-js/compare/v2.4.0...v2.5.0) (2026-12-20)
+
+
+### Features
+
+* add Agent Skills section with installation instructions and commands ([e4910b9](https://github.com/AtaCanYmc/izmir-open-data-js/commit/e4910b98f0d87ddd5c12a832e68058f21e75344e))
+* enhance CSV parsing with new options and refactor related functions ([208ff79](https://github.com/AtaCanYmc/izmir-open-data-js/commit/208ff79f9487a090d8535d742aa7710a869547b6))
+
 ## [2.4.0](https://github.com/AtaCanYmc/izmir-open-data-js/compare/v2.3.0...v2.4.0) (2026-12-17)
 
 
