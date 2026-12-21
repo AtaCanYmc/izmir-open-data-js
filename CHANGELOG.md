@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [2.6.0](https://github.com/AtaCanYmc/izmir-open-data-js/compare/v2.5.0...v2.6.0) (2026-12-21)
+
+
+### Features
+
+* **izsu:** add Açık Veri API dam and water-quality methods ([57b23a9](https://github.com/AtaCanYmc/izmir-open-data-js/commit/57b23a93b2d0aeb89b2eef78f251f1bd68497d4b))
+* **izsu:** migrate dam and water-quality methods to the Açık Veri API ([7df9e3c](https://github.com/AtaCanYmc/izmir-open-data-js/commit/7df9e3cd1dda9d4b0009ed99e2616a2f4d471fbc))
+
 ## [2.5.0](https://github.com/AtaCanYmc/izmir-open-data-js/compare/v2.4.0...v2.5.0) (2026-12-20)
 
 
