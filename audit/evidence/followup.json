@@ -1,0 +1,69 @@
+{
+ "5d38b964-8990-4884-93e4-8f7ed89a531c": {
+  "ok": true,
+  "json": true,
+  "sniff": "json",
+  "tries": [
+   "GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/askidan-alinan-fatura-listesi -> 404 in 0.2s ''",
+   "GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/askida-fatura-listesi?$top=1&$count=true -> 200 in 0.1s JSON '{\"@odata.count\":22483,\"value\":[{\"faturaAdet\":37,\"ilce\":\"KARABAĞLAR\",\"mahalle\":\"GÜNALTAY\"'"
+  ],
+  "result": "reachable: GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/askidan-alinan-fatura-listesi -> 404 in 0.2s '' ; GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/askida-fatura-listesi?$top=1&$count=true -> 200 in 0.1s JSON '{\"@odata.count\":22483,\"value\":[{\"faturaAdet\":37,\"ilce\":\"KARABAĞLAR\",\"mahalle\":\"GÜNALTAY\"'"
+ },
+ "d1b2d88f-8976-45a5-9cc5-af6e18dfadb4": {
+  "ok": true,
+  "json": true,
+  "sniff": "json",
+  "tries": [
+   "GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsuApi/WaterQualityAnalysisReport?damFellFacilityId=c7623aa5-5e0d-4fa5-5f6e-08de4e88add2&analysisDate=2024-01-01 -> 200 in 0.4s JSON '{\"data\":[],\"statusCode\":200,\"ok\":true,\"errorMessage\":null}'",
+   "GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsuApi/WaterQualityAnalysisReport?damFellFacilityId=c7623aa5-5e0d-4fa5-5f6e-08de4e88add2 -> 200 in 0.2s JSON '{\"analysisDate\":\"2026-03-02\",\"data\":[{\"id\":\"d72f89c9-2a14-4874-0966-08de8aff98fd\",\"rawWate'"
+  ],
+  "result": "reachable: GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsuApi/WaterQualityAnalysisReport?damFellFacilityId=c7623aa5-5e0d-4fa5-5f6e-08de4e88add2&analysisDate=2024-01-01 -> 200 in 0.4s JSON '{\"data\":[],\"statusCode\":200,\"ok\":true,\"errorMessage\":null}' ; GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsuApi/WaterQualityAnalysisReport?damFellFacilityId=c7623aa5-5e0d-4fa5-5f6e-08de4e88add2 -> 200 in 0.2s JSON '{\"analysisDate\":\"2026-03-02\",\"data\":[{\"id\":\"d72f89c9-2a14-4874-0966-08de8aff98fd\",\"rawWate'"
+ },
+ "50e6226c-7655-4e8f-84f8-7e004af7d64b": {
+  "ok": true,
+  "json": true,
+  "sniff": "json",
+  "tries": [
+   "GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsuApi/WaterQualityAnalysisReport/WithTypeList?damFellFacilityId=c7623aa5-5e0d-4fa5-5f6e-08de4e88add2 -> 200 in 0.1s JSON '{\"analysisDate\":\"2026-03-02\",\"data\":{\"analysisDate\":\"2026-03-02\",\"damWellFacility\":{\"id\":\"'"
+  ],
+  "result": "reachable: GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsuApi/WaterQualityAnalysisReport/WithTypeList?damFellFacilityId=c7623aa5-5e0d-4fa5-5f6e-08de4e88add2 -> 200 in 0.1s JSON '{\"analysisDate\":\"2026-03-02\",\"data\":{\"analysisDate\":\"2026-03-02\",\"damWellFacility\":{\"id\":\"'"
+ },
+ "0f26d368-0ba3-493c-a7dc-d56bfd17d5ec": {
+  "ok": true,
+  "json": true,
+  "sniff": "json",
+  "tries": [
+   "GET https://acikveriwapi.izmir.bel.tr/AcikVeriEshot/Araclar/DuragaYaklasanOtobusler?durakKodu=41154 -> 200 in 0.2s JSON '{\"Kod\":0,\"DataId\":null,\"Mesaj\":\"Veriler hazırlandı\",\"Data\":{\"data\":[{\"angle\":259.9,\"line'"
+  ],
+  "result": "reachable: GET https://acikveriwapi.izmir.bel.tr/AcikVeriEshot/Araclar/DuragaYaklasanOtobusler?durakKodu=41154 -> 200 in 0.2s JSON '{\"Kod\":0,\"DataId\":null,\"Mesaj\":\"Veriler hazırlandı\",\"Data\":{\"data\":[{\"angle\":259.9,\"line'"
+ },
+ "23e35599-f1c8-4537-a5fc-b0f86ce1a610": {
+  "ok": true,
+  "json": true,
+  "sniff": "json",
+  "tries": [
+   "GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/yillik-abone-sayilari/2024/1?$top=1 -> 200 in 3.4s JSON '{\"value\":[{\"yil\":2024,\"aboneTipiAdi\":\"BELDE ŞANTİYE ABONELERİ\",\"ilceAdi\":\"ÇEŞME\",\"abo'"
+  ],
+  "result": "reachable: GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/yillik-abone-sayilari/2024/1?$top=1 -> 200 in 3.4s JSON '{\"value\":[{\"yil\":2024,\"aboneTipiAdi\":\"BELDE ŞANTİYE ABONELERİ\",\"ilceAdi\":\"ÇEŞME\",\"abo'"
+ },
+ "d369283b-072a-4515-b415-e2a681295911": {
+  "ok": false,
+  "json": false,
+  "sniff": null,
+  "tries": [
+   "GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari/2024/1?$top=1 -> None in 120.1s 'The read operation timed out'",
+   "GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari/2025/1?$top=1 -> None in 121.8s 'The read operation timed out'"
+  ],
+  "result": "not reachable: GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari/2024/1?$top=1 -> None in 120.1s 'The read operation timed out' ; GET https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari/2025/1?$top=1 -> None in 121.8s 'The read operation timed out'"
+ },
+ "55e1be70-6dea-495b-89e9-c56190e44f77": {
+  "ok": true,
+  "json": false,
+  "sniff": null,
+  "tries": [
+   "GET https://www.izmir.bel.tr/izmirdeprem/index.html -> 200 in 3.8s '<!DOCTYPE html>\\r\\n<html lang=\"tr\">\\r\\n<head>\\r\\n  <meta charset=\"utf-8\">\\r\\n  <title>İzmir Depre'",
+   "GET http://www.izmir.bel.tr/izmirdeprem/index.html -> None in 75.0s '<urlopen error [Errno 60] Operation timed out>'"
+  ],
+  "result": "reachable: GET https://www.izmir.bel.tr/izmirdeprem/index.html -> 200 in 3.8s '<!DOCTYPE html>\\r\\n<html lang=\"tr\">\\r\\n<head>\\r\\n  <meta charset=\"utf-8\">\\r\\n  <title>İzmir Depre' ; GET http://www.izmir.bel.tr/izmirdeprem/index.html -> None in 75.0s '<urlopen error [Errno 60] Operation timed out>'"
+ }
+}

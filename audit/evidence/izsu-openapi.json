@@ -1,0 +1,1520 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "İZSU Abone ve Tüketim Verileri",
+    "description": "İZSU Genel Müdürlüğü'nün abone, tarife, su kaybı, dilekçe, askıda fatura ve tüketim istatistikleri. Veriler İZSU\naçık veri servisinden alınır ve JSON olarak sunulur. Her veri setinin ayrıntılı açıklaması, alan\nlistesi ve kullanım notları soldaki menüde kendi başlığı altındadır.\n\n## Veri setleri\n\nHer veri setinin kısa tanımı, servis adresi ve yardım bağlantısı:\n\n### İlk Abonelik Gerçekleşme Süreleri\n\nSu hizmetine ilk kez abone olan başvuruların şube veya bölge bazında yıllık ortalama süreleri; keşif, tahsilat ve bağlama aşamalarının ortalama süreleri ayrı ayrı verilir.\n\nServis adresi: <https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/ilk-abonelik-listesi>\n\nDetaylı bilgi ve filtreleme seçenekleri için [yardım dokümanına](https://acikveriwapi.izmir.bel.tr/docs/#izsu/tag/abone-tarife-ve-tuketim/GET/AcikVeriIzsu/ilk-abonelik-listesi) bakabilirsiniz.\n\n### İlk Kanal Abonelik Gerçekleşme Süreleri\n\nKanalizasyon hizmetine ilk kez abone olan başvuruların şube veya bölge bazında yıllık ortalama süreleri; keşif, tahsilat ve bağlama aşamalarıyla.\n\nServis adresi: <https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/kanal-abonelik-listesi>\n\nDetaylı bilgi ve filtreleme seçenekleri için [yardım dokümanına](https://acikveriwapi.izmir.bel.tr/docs/#izsu/tag/abone-tarife-ve-tuketim/GET/AcikVeriIzsu/kanal-abonelik-listesi) bakabilirsiniz.\n\n### Su Kayıpları\n\nİlçe bazında yıllık içme suyu bilançosu: sisteme giren suyun ne kadarının faturalandığı, ne kadarının izinli ama faturalanmamış tüketim olduğu ve ne kadarının kayba uğradığı (m³).\n\nServis adresi: <https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/su-kayiplari-listesi>\n\nDetaylı bilgi ve filtreleme seçenekleri için [yardım dokümanına](https://acikveriwapi.izmir.bel.tr/docs/#izsu/tag/abone-tarife-ve-tuketim/GET/AcikVeriIzsu/su-kayiplari-listesi) bakabilirsiniz.\n\n### Su, Atık Su ve K.Ö.P. Tarifeleri\n\nİZSU su, atık su ve K.Ö.P. (Kirlilik Önlem Payı) tarifeleri: abone tipine ve tüketim kademesine göre m³ birim fiyatları ve geçerlilik başlangıçları; geçmiş tarifeler dahil.\n\nServis adresi: <https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/tarife-listesi>\n\nDetaylı bilgi ve filtreleme seçenekleri için [yardım dokümanına](https://acikveriwapi.izmir.bel.tr/docs/#izsu/tag/abone-tarife-ve-tuketim/GET/AcikVeriIzsu/tarife-listesi) bakabilirsiniz.\n\n### Dilekçe Sayıları ve Kapanma Süreleri\n\nAbonelerden alınan dilekçelerin yıl, ay, işlem tipi ve vezne/bölge bazında sayıları ile ortalama kapanma süreleri.\n\nServis adresi: <https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/vezne-dilekce-sayilari>\n\nDetaylı bilgi ve filtreleme seçenekleri için [yardım dokümanına](https://acikveriwapi.izmir.bel.tr/docs/#izsu/tag/abone-tarife-ve-tuketim/GET/AcikVeriIzsu/vezne-dilekce-sayilari) bakabilirsiniz.\n\n### Askıda Fatura\n\nAskıya bırakılan ve askıdan alınarak ödenen su faturalarının ilçe ve mahalle bazında adet ve tutarları. İZSU'daki karşılığı **Askıda Fatura Rakamları ve Başvurular** ile **Askıdan Alınan Fatura Listesi** raporlarıdır.\n\nServis adresi: <https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/askida-fatura-listesi>\n\nDetaylı bilgi ve filtreleme seçenekleri için [yardım dokümanına](https://acikveriwapi.izmir.bel.tr/docs/#izsu/tag/abone-tarife-ve-tuketim/GET/AcikVeriIzsu/askida-fatura-listesi) bakabilirsiniz.\n\n### Yıllık ve Aylık Abone Sayıları\n\nİlçe ve abone tipi bazında abone sayıları. Yıl verilirse o yılın, yıl ve ay verilirse o ayın sayıları döner (aylık: `/yillik-abone-sayilari/2026/03`).\n\nServis adresi: <https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/yillik-abone-sayilari/2026>\n\nDetaylı bilgi ve filtreleme seçenekleri için [yardım dokümanına](https://acikveriwapi.izmir.bel.tr/docs/#izsu/tag/abone-tarife-ve-tuketim/GET/AcikVeriIzsu/yillik-abone-sayilari/{yil}) bakabilirsiniz.\n\n### Mahalle Bazlı Su Tüketimi\n\nİlçe ve mahalle bazında; abone grubu, abonelik türü ve abone tipine göre aylık su ve atık su tüketim miktarları ile tüketimi okunan abone sayıları.\n\nServis adresi: <https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari/2026/03>\n\nDetaylı bilgi ve filtreleme seçenekleri için [yardım dokümanına](https://acikveriwapi.izmir.bel.tr/docs/#izsu/tag/abone-tarife-ve-tuketim/GET/AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari/{yil}/{ay}) bakabilirsiniz.\n\n## Veri biçimi\n\n- Her uç bir JSON dizisi döndürür; dizinin her elemanı bir kayıttır.\n- **Tarih alanları UTC'dir.** Örneğin `2026-05-31T21:00:00+00:00`, Türkiye saatiyle\n  1 Haziran 2026 00:00'dır. Tarihi gün olarak kullanacaksanız önce Türkiye saatine (UTC+3) çevirin.\n- İlçe, mahalle, abone tipi ve kademe gibi metin alanları kaynak sistemdeki gibi gelir: çoğunlukla\n  büyük harflidir, başında veya sonunda boşluk bulunabilir. Karşılaştırmadan önce boşlukları kırpın.\n- Bazı veri setleri birkaç MB büyüklüğündedir (ör. dilekçe sayıları). Bu verileri her istekte\n  yeniden çekmek yerine önbellek süresi boyunca saklayın.\n\n## Örnek sorgular (OData)\n\nAşağıdaki bağlantılar tarayıcıda doğrudan açılır. Parametrelerin anlamı **Sorgulama (OData)** bölümündedir.\n\n- [Konut su tarifesinin 2026'dan itibaren geçerli kademeleri](https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/tarife-listesi?$filter=tur%20eq%20%27SU%27%20and%20aboneTipi%20eq%20%27KONUT%20ABONELER%C4%B0%27%20and%20gecTarih%20ge%202026-01-01&$select=barajMetrekup,suFiyat,gecTarih)\n- [Su kaybı en yüksek beş ilçe](https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/su-kayiplari-listesi?$select=ilce,suKayiplari&$orderby=suKayiplari%20desc&$top=5)\n- [Konak'ın 2026 abone sayıları, büyükten küçüğe](https://acikveriwapi.izmir.bel.tr/AcikVeriIzsu/yillik-abone-sayilari/2026?$filter=ilceAdi%20eq%20%27KONAK%27&$orderby=aboneSayisi%20desc)\n\n## Erişim\n\n- Temel adres: `https://acikveriwapi.izmir.bel.tr`\n- Kimlik doğrulama veya API anahtarı gerekmez.\n- Yanıtlar JSON biçimindedir; istisnalar ilgili veri setinin açıklamasında belirtilir.\n- Sağdaki panelde her uç için `curl`, JavaScript, Python gibi dillerde hazır istek örnekleri ve\n  isteği doğrudan bu sayfadan gönderebileceğiniz **Test Request** düğmesi bulunur.\n- **Test Request** ekranındaki **Query Parameters** bölümünde OData parametreleri (`$filter`,\n  `$select`, `$orderby`, `$top`, `$skip`, `$count`) veri setinin örnek sorgusuyla dolu gelir. Bir\n  parametreyi isteğe katmak için satırın başındaki kutuyu işaretleyin, değeri dilediğiniz gibi\n  değiştirin ve **Send** ile gönderin.\n\n## Kullanım limiti\n\nHer IP adresi **60 saniyede en fazla 120 istek** gönderebilir.\nLimit aşıldığında `429 Too Many Requests` döner; `Retry-After` başlığı kaç saniye sonra yeniden\ndeneyebileceğinizi bildirir.\n\n## Önbellek ve güncellik\n\nVeriler kaynak kurumun servisinden alınır ve bir süre önbellekte tutulur. Bu süre içinde aynı\nistek kaynak servise gitmeden yanıtlanır.\n\n- `Cache-Control: public,max-age=N` — yanıtın kaç saniye güncel kabul edildiği.\n- `X-Cache: HIT` yanıtın önbellekten, `X-Cache: MISS` kaynak servisten yeni alındığını gösterir.\n\nAynı veriyi sık sorgulayan uygulamalar yanıtı `max-age` süresi boyunca kendi tarafında\nsaklamalıdır; bu hem yanıt süresini kısaltır hem de kullanım limitine takılmayı önler.\n\n## Sorgulama (OData)\n\nListe döndüren uçlar OData sorgu parametrelerini destekler. Sorgular önbellekteki tam veri üzerinde\nçalışır; kaynak kurum servisine ek istek gönderilmez.\n\n| Parametre | Ne yapar | Örnek |\n| --- | --- | --- |\n| `$filter` | Kayıtları koşula göre süzer | `$filter=yili eq 2026 and okulTuru eq 'Lise'` |\n| `$select` | Yalnızca istenen alanları döndürür | `$select=yili,bolum,stajyerSayisi` |\n| `$orderby` | Sıralar (`asc`, `desc`; en fazla 5 alan) | `$orderby=yili desc,bolum` |\n| `$top` | İlk N kaydı döndürür (en fazla 10000) | `$top=50` |\n| `$skip` | İlk N kaydı atlar | `$skip=100` |\n| `$count` | Süzülen toplam kayıt sayısını ekler | `$count=true` |\n\nSorgu parametresi verildiğinde yanıt OData biçimindedir. `@odata.count` yalnızca `$count=true` ile\ngelir ve `$top`/`$skip` uygulanmadan önceki toplamdır. Sorgu parametresi yoksa yanıt, veri setinin\naçıklamasındaki biçimde döner.\n\n```json\n{\n  \"@odata.count\": 202,\n  \"value\": [ ... ]\n}\n```\n\n`$filter` içinde kullanılabilenler:\n\n- Karşılaştırma: `eq`, `ne`, `gt`, `ge`, `lt`, `le`; liste: `bolum in ('MUHASEBE VE FİNANSMAN','BİLİŞİM TEKNOLOJİLERİ')`\n- Mantık: `and`, `or`, `not` ve parantez\n- Metin fonksiyonları: `contains`, `startswith`, `endswith`, `tolower`, `toupper`, `trim`, `length`\n- Tarih fonksiyonları: `year`, `month`, `day`\n- Değerler: sayı (`2026`, `12.5`), metin (`'KONAK'`; metin içindeki tek tırnak `''` yazılır),\n  `true`, `false`, `null`, tarih (`2025-01-01`) ve tarih-saat (`2025-01-01T10:00:00Z`)\n- İç içe alan: `damWellFacility/name eq 'Tahtalı Barajı'`\n\nKurallar:\n\n- Metin karşılaştırması büyük/küçük harfe duyarlıdır. Duyarsız arama için `tolower` kullanın:\n  `contains(tolower(bolum),'muhasebe')`. `tolower` ve `toupper` Türkçe kurallarla çalışır (İ→i, I→ı).\n- Metinler Türkçe alfabe sırasına göre sıralanır (C, Ç, D…).\n- Tırnaksız tarih (`2025-01-01`), tarih içeren alanlarla Türkiye saatine göre gün olarak\n  karşılaştırılır: `gecTarih ge 2026-06-01`.\n- Sayı içeren metin alanları sayıyla karşılaştırılabilir: `HatNo eq 302`.\n- Alan adları büyük/küçük harfe duyarsız eşleşir; yanıtta kaynaktaki yazımıyla döner.\n- Yanıtında liste olmayan uçlarda sorgu parametresi `400` döner; bu uçlar kendi açıklamalarında belirtilir.\n- `$filter` en fazla 1000 karakter olabilir. Hatalı sorgu `400` ile hatanın yerini ve nedenini söyler.\n\n## Hata kodları\n\n| Kod | Anlamı | Ne yapmalı |\n| --- | --- | --- |\n| `400` | Parametre ya da OData sorgusu eksik veya hatalı. | Yanıt gövdesindeki açıklamaya göre isteği düzeltin. |\n| `429` | Kullanım limiti aşıldı. | `Retry-After` süresi kadar bekleyip yeniden deneyin. |\n| `502` | Kaynak kurum servisine ulaşılamadı ya da servis hata döndü. | Bir süre sonra yeniden deneyin. |\n| `504` | Kaynak servis zamanında yanıt vermedi. | Bir süre sonra yeniden deneyin. |",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "https://acikveriwapi.izmir.bel.tr"
+    }
+  ],
+  "paths": {
+    "/AcikVeriIzsu/ilk-abonelik-listesi": {
+      "get": {
+        "tags": [
+          "Abone, Tarife ve Tüketim"
+        ],
+        "summary": "İlk Abonelik Gerçekleşme Süreleri",
+        "description": "Su hizmetine ilk kez abone olan başvuruların şube veya bölge bazında yıllık ortalama süreleri.\nAbonelik süreci keşif, tahsilat ve bağlama aşamalarından oluşur; her aşamanın ortalama süresi ayrı\nalanda verilir.\n\n## İstek\n\nParametre almaz; tüm yıllar tek seferde döner.\n\n```http\nGET /AcikVeriIzsu/ilk-abonelik-listesi\n```\n\n## Yanıt alanları\n\n| Alan | Tip | Açıklama |\n| --- | --- | --- |\n| `subeBolge` | metin | Başvurunun yapıldığı şube veya bölge |\n| `yil` | sayı | Yıl |\n| `dilekceSayi` | sayı | İlk abonelik başvurusu (dilekçe) sayısı |\n| `kesifSure` | sayı | Keşif aşamasının ortalama süresi |\n| `tahsilatSure` | sayı | Tahsilat aşamasının ortalama süresi |\n| `baglamaSure` | sayı | Bağlama aşamasının ortalama süresi |\n| `ortAboneSure` | sayı | Ortalama toplam abonelik süresi (`kesifSure` + `tahsilatSure` + `baglamaSure`) |\n\n## Sorgu örneği\n\n2025'te ortalama abonelik süresi en uzun beş şube:\n\n```http\nGET /AcikVeriIzsu/ilk-abonelik-listesi?$filter=yil eq 2025&$orderby=ortAboneSure desc&$top=5\n```\n\nSorgu parametreleri için modülün giriş bölümündeki **Sorgulama (OData)** kısmına bakın.\n\n## Notlar\n\n- Kanalizasyon aboneliğine ait aynı yapıdaki veri **İlk Kanal Abonelik Gerçekleşme Süreleri**\n  veri setindedir (`/AcikVeriIzsu/kanal-abonelik-listesi`).\n- Süre alanlarının birimi kaynak veri setinde belirtilmemiştir.",
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "OData süzgeci. Örnek: `yili eq 2026 and contains(bolum,'MUHASEBE')`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "yil eq 2025"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Döndürülecek alanlar, virgülle. Örnek: `yili,bolum`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Sıralama, en fazla 5 alan. Örnek: `yili desc,bolum`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "ortAboneSure desc"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "En fazla kaç kayıt dönsün (en fazla 10000).",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 5
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Baştan kaç kayıt atlansın.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$count",
+            "in": "query",
+            "description": "`true` ise süzülen toplam kayıt sayısı `@odata.count` alanında döner.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/XxbiIlkAbonelikRecTypeUser"
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/AcikVeriIzsu/kanal-abonelik-listesi": {
+      "get": {
+        "tags": [
+          "Abone, Tarife ve Tüketim"
+        ],
+        "summary": "İlk Kanal Abonelik Gerçekleşme Süreleri",
+        "description": "Kanalizasyon hizmetine ilk kez abone olan başvuruların şube veya bölge bazında yıllık ortalama\nsüreleri. Alanlar **İlk Abonelik Gerçekleşme Süreleri** veri setiyle aynıdır.\n\n## İstek\n\nParametre almaz; tüm yıllar tek seferde döner.\n\n```http\nGET /AcikVeriIzsu/kanal-abonelik-listesi\n```\n\n## Yanıt alanları\n\n| Alan | Tip | Açıklama |\n| --- | --- | --- |\n| `subeBolge` | metin | Başvurunun yapıldığı şube veya bölge |\n| `yil` | sayı | Yıl |\n| `dilekceSayi` | sayı | İlk kanal aboneliği başvurusu (dilekçe) sayısı |\n| `kesifSure` | sayı | Keşif aşamasının ortalama süresi |\n| `tahsilatSure` | sayı | Tahsilat aşamasının ortalama süresi |\n| `baglamaSure` | sayı | Bağlama aşamasının ortalama süresi |\n| `ortAboneSure` | sayı | Ortalama toplam abonelik süresi (`kesifSure` + `tahsilatSure` + `baglamaSure`) |\n\n## Sorgu örneği\n\nBir şubenin yıllara göre süreleri:\n\n```http\nGET /AcikVeriIzsu/kanal-abonelik-listesi?$filter=subeBolge eq 'ALİAĞA'&$orderby=yil\n```\n\nSorgu parametreleri için modülün giriş bölümündeki **Sorgulama (OData)** kısmına bakın.\n\n## Notlar\n\n- Bazı kayıtlarda süre alanları `null` gelir; o şube ve yıl için ilgili aşama verisi yoktur.\n- Süre alanlarının birimi kaynak veri setinde belirtilmemiştir.",
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "OData süzgeci. Örnek: `yili eq 2026 and contains(bolum,'MUHASEBE')`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "subeBolge eq 'ALİAĞA'"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Döndürülecek alanlar, virgülle. Örnek: `yili,bolum`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Sıralama, en fazla 5 alan. Örnek: `yili desc,bolum`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "yil"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "En fazla kaç kayıt dönsün (en fazla 10000).",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Baştan kaç kayıt atlansın.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$count",
+            "in": "query",
+            "description": "`true` ise süzülen toplam kayıt sayısı `@odata.count` alanında döner.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/XxbiKanalAbonelikRecTypeUser"
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/AcikVeriIzsu/su-kayiplari-listesi": {
+      "get": {
+        "tags": [
+          "Abone, Tarife ve Tüketim"
+        ],
+        "summary": "Su Kayıpları",
+        "description": "İçme suyu temin ve dağıtım sistemindeki su bilançosu: sisteme giren suyun ne kadarının\nfaturalandığı, ne kadarının izinli ama faturalanmamış tüketim olduğu ve ne kadarının kayba\nuğradığı. Her kayıt bir ilçenin bir yıllık bilançosudur. Tüm miktarlar m³ cinsindendir.\n\n## İstek\n\nParametre almaz.\n\n```http\nGET /AcikVeriIzsu/su-kayiplari-listesi\n```\n\n## Yanıt alanları\n\n| Alan | Açıklama |\n| --- | --- |\n| `yil` | Yıl |\n| `ilce` | İlçe adı. Merkezdeki 11 ilçe tek kayıtta `MERKEZ` adıyla verilir. |\n| `sistemeGirenSuMiktari` | Sisteme giren toplam su = `izinliTuketim` + `suKayiplari` |\n| `izinliTuketim` | İzinli tüketim = `faturalanIzinliSuTuketim` + `faturalanmayanIzinliTuketim` |\n| `faturalanIzinliSuTuketim` | Faturalanan izinli tüketim = `faturalanOlculenKullanim` + `faturalanOlculmeyenKullanim` |\n| `faturalanOlculenKullanim` | Faturalanan, sayaçla ölçülen kullanım |\n| `faturalanOlculmeyenKullanim` | Faturalanan, ölçülmeyen kullanım |\n| `faturalanmayanIzinliTuketim` | Faturalanmayan izinli tüketim = `faturalanmayanOlclenKullanim` + `faturalanmynOlclmyenKullanim` |\n| `faturalanmayanOlclenKullanim` | Faturalanmayan, ölçülen kullanım |\n| `faturalanmynOlclmyenKullanim` | Faturalanmayan, ölçülmeyen kullanım |\n| `suKayiplari` | Toplam su kaybı = `idariKayiplar` + `fizikiKayiplar` |\n| `idariKayiplar` | İdari (ticari) kayıplar = `izinsizTuketim` + `sayaclardakiOlcumHatasi` |\n| `izinsizTuketim` | İzinsiz tüketim (kaçak kullanım) |\n| `sayaclardakiOlcumHatasi` | Sayaçlardaki ölçüm hataları |\n| `fizikiKayiplar` | Fiziki kayıplar = `teminServisBaglantisiKayip` + `depolardaMeydanaGelenKacak` |\n| `teminServisBaglantisiKayip` | İsale, dağıtım hatları ve servis bağlantılarındaki kayıplar |\n| `depolardaMeydanaGelenKacak` | Depolardaki kaçak ve taşmalar |\n| `gelirGetirenSuMiktari` | Gelir getiren su (faturalanan izinli tüketim) |\n| `gelirGetirmeyenSuMiktari` | Gelir getirmeyen su = `faturalanmayanIzinliTuketim` + `suKayiplari` |\n\n## Sorgu örneği\n\nSu kaybı en yüksek beş ilçe, yalnızca ilgili alanlarla:\n\n```http\nGET /AcikVeriIzsu/su-kayiplari-listesi?$select=ilce,sistemeGirenSuMiktari,suKayiplari&$orderby=suKayiplari desc&$top=5\n```\n\nSorgu parametreleri için modülün giriş bölümündeki **Sorgulama (OData)** kısmına bakın.\n\n## Notlar\n\n- `faturalanmayanOlclenKullanim` ve `faturalanmynOlclmyenKullanim` alan adları kaynak serviste bu\n  yazımla tanımlıdır.",
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "OData süzgeci. Örnek: `yili eq 2026 and contains(bolum,'MUHASEBE')`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Döndürülecek alanlar, virgülle. Örnek: `yili,bolum`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "ilce,sistemeGirenSuMiktari,suKayiplari"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Sıralama, en fazla 5 alan. Örnek: `yili desc,bolum`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "suKayiplari desc"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "En fazla kaç kayıt dönsün (en fazla 10000).",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 5
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Baştan kaç kayıt atlansın.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$count",
+            "in": "query",
+            "description": "`true` ise süzülen toplam kayıt sayısı `@odata.count` alanında döner.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/XxbiSuKayipRecTypeUser"
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/AcikVeriIzsu/tarife-listesi": {
+      "get": {
+        "tags": [
+          "Abone, Tarife ve Tüketim"
+        ],
+        "summary": "Su, Atık Su ve K.Ö.P. Tarifeleri",
+        "description": "İZSU su, atık su ve K.Ö.P. (Kirlilik Önlem Payı) tarifeleri: abone tipine ve tüketim kademesine\ngöre m³ birim fiyatları ve her tarifenin geçerlilik başlangıcı. Yanıt yalnızca güncel tarifeyi\ndeğil, geçmiş tarifeleri de içerir.\n\n## İstek\n\nParametre almaz.\n\n```http\nGET /AcikVeriIzsu/tarife-listesi\n```\n\n## Yanıt alanları\n\n| Alan | Tip | Açıklama |\n| --- | --- | --- |\n| `tur` | metin | Tarife türü: `SU`, `ATIK SU` veya `KÖP` |\n| `aboneTipi` | metin | Abone tipi. Örnek: `KONUT ABONELERİ`, `ENGELLİ ABONELERİ` |\n| `barajMetrekup` | metin | Tüketim kademesi. Örnek: `   0-  10 m3`, `  40-üstü m3` |\n| `suFiyat` | sayı | Kademedeki su birim fiyatı (TL/m³) |\n| `atiksuFiyat` | sayı | Kademedeki atık su birim fiyatı (TL/m³) |\n| `gecTarih` | tarih-saat (UTC) | Tarifenin geçerli olmaya başladığı gün |\n\n## Sorgu örneği\n\nKonut su tarifesinin 2026'dan itibaren geçerli kademeleri:\n\n```http\nGET /AcikVeriIzsu/tarife-listesi?$filter=tur eq 'SU' and aboneTipi eq 'KONUT ABONELERİ' and gecTarih ge 2026-01-01&$orderby=gecTarih desc&$select=barajMetrekup,suFiyat,gecTarih\n```\n\nSorgu parametreleri için modülün giriş bölümündeki **Sorgulama (OData)** kısmına bakın.\n\n## Notlar\n\n- Bir abone tipinin güncel tarifesi için aynı `tur`, `aboneTipi` ve `barajMetrekup` değerine sahip\n  kayıtlardan `gecTarih` değeri en yeni olanı alın.\n- `gecTarih` UTC'dir: `2026-05-31T21:00:00+00:00` tarifesi 1 Haziran 2026'dan itibaren geçerlidir.\n- `barajMetrekup` değeri baştaki boşluklarla gelir; kademe sınırlarını okumadan önce kırpın.",
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "OData süzgeci. Örnek: `yili eq 2026 and contains(bolum,'MUHASEBE')`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "tur eq 'SU' and aboneTipi eq 'KONUT ABONELERİ' and gecTarih ge 2026-01-01"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Döndürülecek alanlar, virgülle. Örnek: `yili,bolum`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "barajMetrekup,suFiyat,gecTarih"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Sıralama, en fazla 5 alan. Örnek: `yili desc,bolum`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "gecTarih desc"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "En fazla kaç kayıt dönsün (en fazla 10000).",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Baştan kaç kayıt atlansın.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$count",
+            "in": "query",
+            "description": "`true` ise süzülen toplam kayıt sayısı `@odata.count` alanında döner.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/XxbiTarifelerRecTypeUser"
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/AcikVeriIzsu/vezne-dilekce-sayilari": {
+      "get": {
+        "tags": [
+          "Abone, Tarife ve Tüketim"
+        ],
+        "summary": "Dilekçe Sayıları ve Kapanma Süreleri",
+        "description": "Abonelerden alınan dilekçelerin yıl, ay, işlem tipi ve vezne/bölge bazında sayıları ile\ndilekçelerin ortalama kapanma süreleri.\n\n## İstek\n\nParametre almaz; tüm yıllar tek seferde döner.\n\n```http\nGET /AcikVeriIzsu/vezne-dilekce-sayilari\n```\n\n## Yanıt alanları\n\n| Alan | Tip | Açıklama |\n| --- | --- | --- |\n| `yil` | sayı | Yıl |\n| `ay` | sayı | Ay (1–12) |\n| `vezneBolge` | metin | Dilekçenin alındığı vezne veya bölge |\n| `islemTipi` | metin | Dilekçe konusu. Örnek: `İlk Abonelik`, `Abone Tipi Değişikliği`, `İlişik Kesme` |\n| `dilekceSayisi` | sayı | Alınan dilekçe sayısı |\n| `ortSure` | sayı | Dilekçelerin ortalama kapanma süresi |\n\n## Sorgu örneği\n\nKonak'ta 2025'te en çok dilekçe alınan on işlem ve toplam kayıt sayısı:\n\n```http\nGET /AcikVeriIzsu/vezne-dilekce-sayilari?$filter=yil eq 2025 and vezneBolge eq 'KONAK'&$orderby=dilekceSayisi desc&$top=10&$count=true\n```\n\nSorgu parametreleri için modülün giriş bölümündeki **Sorgulama (OData)** kısmına bakın.\n\n## Notlar\n\n- Yanıt büyüktür (yaklaşık 50 bin kayıt, birkaç MB). Uygulamanızda bir kez çekip önbellek süresi\n  boyunca saklayın.\n- Süre alanının birimi kaynak veri setinde belirtilmemiştir.",
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "OData süzgeci. Örnek: `yili eq 2026 and contains(bolum,'MUHASEBE')`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "yil eq 2025 and vezneBolge eq 'KONAK'"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Döndürülecek alanlar, virgülle. Örnek: `yili,bolum`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Sıralama, en fazla 5 alan. Örnek: `yili desc,bolum`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "dilekceSayisi desc"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "En fazla kaç kayıt dönsün (en fazla 10000).",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 10
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Baştan kaç kayıt atlansın.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$count",
+            "in": "query",
+            "description": "`true` ise süzülen toplam kayıt sayısı `@odata.count` alanında döner.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/XxbiVezneDilRecTypeUser"
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/AcikVeriIzsu/askida-fatura-listesi": {
+      "get": {
+        "tags": [
+          "Abone, Tarife ve Tüketim"
+        ],
+        "summary": "Askıda Fatura",
+        "description": "Askıya bırakılan ve askıdan alınarak ödenen su faturalarının ilçe ve mahalle bazında adet ve\ntutarları. İZSU'daki karşılığı **Askıda Fatura Rakamları ve Başvurular** ile **Askıdan Alınan Fatura\nListesi** raporlarıdır.\n\n## İstek\n\nParametre almaz.\n\n```http\nGET /AcikVeriIzsu/askida-fatura-listesi\n```\n\n## Yanıt alanları\n\n| Alan | Açıklama |\n| --- | --- |\n| `ilce` | İlçe adı |\n| `mahalle` | Mahalle adı |\n| `faturaAdet` | Fatura adedi |\n| `tutar` | Fatura tutarı |\n| `kapanmaTarihi` | Kapanma tarihi (UTC) |\n\n## Sorgu örneği\n\nBornova'daki kayıtlar, tutara göre büyükten küçüğe:\n\n```http\nGET /AcikVeriIzsu/askida-fatura-listesi?$filter=ilce eq 'BORNOVA'&$orderby=tutar desc\n```\n\nSorgu parametreleri için modülün giriş bölümündeki **Sorgulama (OData)** kısmına bakın.\n\n## Notlar\n\n- Alanlar İZSU açık veri servisinin tanımından (WSDL) alınmıştır. Servise şu an erişilemediği için\n  alanların anlamı ve birimleri gerçek yanıtla doğrulanmamıştır.",
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "OData süzgeci. Örnek: `yili eq 2026 and contains(bolum,'MUHASEBE')`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "ilce eq 'BORNOVA'"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Döndürülecek alanlar, virgülle. Örnek: `yili,bolum`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Sıralama, en fazla 5 alan. Örnek: `yili desc,bolum`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "tutar desc"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "En fazla kaç kayıt dönsün (en fazla 10000).",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Baştan kaç kayıt atlansın.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$count",
+            "in": "query",
+            "description": "`true` ise süzülen toplam kayıt sayısı `@odata.count` alanında döner.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/XxbiAskiFatRecTypeUser"
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/AcikVeriIzsu/yillik-abone-sayilari/{yil}": {
+      "get": {
+        "tags": [
+          "Abone, Tarife ve Tüketim"
+        ],
+        "summary": "Yıllık ve Aylık Abone Sayıları",
+        "description": "İlçe ve abone tipi bazında abone sayıları. Yalnızca yıl verilirse o yılın, yıl ile birlikte ay\nverilirse o ayın abone sayıları döner.\n\n## İstek\n\n| Parametre | Konum | Zorunlu | Açıklama |\n| --- | --- | --- | --- |\n| `yil` | path | evet | Dört haneli yıl. Örnek: `2026` |\n| `ay` | path | hayır | Ay, `1`–`12` arası. Örnek: `3` veya `03` |\n\n```http\nGET /AcikVeriIzsu/yillik-abone-sayilari/2026\nGET /AcikVeriIzsu/yillik-abone-sayilari/2026/03\n```\n\n## Yanıt alanları\n\n| Alan | Tip | Açıklama |\n| --- | --- | --- |\n| `yil` | sayı | Yıl |\n| `ilceAdi` | metin | İlçe adı |\n| `aboneTipiAdi` | metin | Abone tipi. Örnek: `KONUT`, `İŞYERİ`, `İBADETHANELER` |\n| `aboneSayisi` | sayı | Abone sayısı |\n\n## Sorgu örneği\n\nKonak'ın abone tiplerine göre 2026 abone sayıları, büyükten küçüğe:\n\n```http\nGET /AcikVeriIzsu/yillik-abone-sayilari/2026?$filter=ilceAdi eq 'KONAK'&$orderby=aboneSayisi desc\n```\n\nSorgu parametreleri için modülün giriş bölümündeki **Sorgulama (OData)** kısmına bakın.\n\n## Notlar\n\n- Ay verildiğinde de yanıtta `ay` alanı bulunmaz; kayıtlar istenen aya aittir.\n- `ay` 1–12 aralığı dışındaysa `400` döner.",
+        "parameters": [
+          {
+            "name": "yil",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "ay",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "OData süzgeci. Örnek: `yili eq 2026 and contains(bolum,'MUHASEBE')`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "ilceAdi eq 'KONAK'"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Döndürülecek alanlar, virgülle. Örnek: `yili,bolum`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Sıralama, en fazla 5 alan. Örnek: `yili desc,bolum`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "aboneSayisi desc"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "En fazla kaç kayıt dönsün (en fazla 10000).",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Baştan kaç kayıt atlansın.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$count",
+            "in": "query",
+            "description": "`true` ise süzülen toplam kayıt sayısı `@odata.count` alanında döner.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/XxbiYilAboneRecTypeUser"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/AcikVeriIzsu/yillik-abone-sayilari/{yil}/{ay}": {
+      "get": {
+        "tags": [
+          "Abone, Tarife ve Tüketim"
+        ],
+        "summary": "Yıllık ve Aylık Abone Sayıları",
+        "description": "İlçe ve abone tipi bazında abone sayıları. Yalnızca yıl verilirse o yılın, yıl ile birlikte ay\nverilirse o ayın abone sayıları döner.\n\n## İstek\n\n| Parametre | Konum | Zorunlu | Açıklama |\n| --- | --- | --- | --- |\n| `yil` | path | evet | Dört haneli yıl. Örnek: `2026` |\n| `ay` | path | hayır | Ay, `1`–`12` arası. Örnek: `3` veya `03` |\n\n```http\nGET /AcikVeriIzsu/yillik-abone-sayilari/2026\nGET /AcikVeriIzsu/yillik-abone-sayilari/2026/03\n```\n\n## Yanıt alanları\n\n| Alan | Tip | Açıklama |\n| --- | --- | --- |\n| `yil` | sayı | Yıl |\n| `ilceAdi` | metin | İlçe adı |\n| `aboneTipiAdi` | metin | Abone tipi. Örnek: `KONUT`, `İŞYERİ`, `İBADETHANELER` |\n| `aboneSayisi` | sayı | Abone sayısı |\n\n## Sorgu örneği\n\nKonak'ın abone tiplerine göre 2026 abone sayıları, büyükten küçüğe:\n\n```http\nGET /AcikVeriIzsu/yillik-abone-sayilari/2026?$filter=ilceAdi eq 'KONAK'&$orderby=aboneSayisi desc\n```\n\nSorgu parametreleri için modülün giriş bölümündeki **Sorgulama (OData)** kısmına bakın.\n\n## Notlar\n\n- Ay verildiğinde de yanıtta `ay` alanı bulunmaz; kayıtlar istenen aya aittir.\n- `ay` 1–12 aralığı dışındaysa `400` döner.",
+        "parameters": [
+          {
+            "name": "yil",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "ay",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "OData süzgeci. Örnek: `yili eq 2026 and contains(bolum,'MUHASEBE')`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "ilceAdi eq 'KONAK'"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Döndürülecek alanlar, virgülle. Örnek: `yili,bolum`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Sıralama, en fazla 5 alan. Örnek: `yili desc,bolum`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "aboneSayisi desc"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "En fazla kaç kayıt dönsün (en fazla 10000).",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Baştan kaç kayıt atlansın.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$count",
+            "in": "query",
+            "description": "`true` ise süzülen toplam kayıt sayısı `@odata.count` alanında döner.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/XxbiYilAboneRecTypeUser"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari/{yil}/{ay}": {
+      "get": {
+        "tags": [
+          "Abone, Tarife ve Tüketim"
+        ],
+        "summary": "Mahalle Bazlı Su Tüketimi",
+        "description": "İlçe ve mahalle bazında, abone grubu, abonelik türü ve abone tipine göre aylık su ve atık su\ntüketim miktarları ile tüketimi okunan abone sayıları. Adında \"oran\" geçse de değerler oran değil,\nmiktardır.\n\n## İstek\n\n`yil` ve `ay` **birlikte** verilir.\n\n| Parametre | Konum | Zorunlu | Açıklama |\n| --- | --- | --- | --- |\n| `yil` | path | evet | Dört haneli yıl. Örnek: `2026` |\n| `ay` | path | evet | Ay, `1`–`12` arası. Örnek: `3` veya `03` |\n\n```http\nGET /AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari/2026/03\n```\n\n## Yanıt alanları\n\n| Alan | Tip | Açıklama |\n| --- | --- | --- |\n| `yil` | sayı | Yıl |\n| `ay` | sayı | Ay |\n| `ilce` | metin | İlçe adı |\n| `mahalle` | metin | Mahalle adı |\n| `grup` | metin | Abone grubu: `Konut`, `Konut Dışı`, `Sanayi`, `Tarım Hayvan`, `Diğer` |\n| `tur` | metin | Abonelik türü: `Su` veya `Atıksu` |\n| `abonetipi` | metin | Abone tipi. Örnek: `KONUT`, `İŞYERİ` |\n| `okunanabonesayisi` | sayı | Tüketimi okunan abone sayısı |\n| `tuketim` | sayı | Gruptaki abonelerin toplam tüketimi (m³) |\n\n## Sorgu örneği\n\nBornova'da Mart 2026'da su tüketimi en yüksek on kayıt:\n\n```http\nGET /AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari/2026/03?$filter=ilce eq 'BORNOVA' and tur eq 'Su'&$orderby=tuketim desc&$top=10\n```\n\nSorgu parametreleri için modülün giriş bölümündeki **Sorgulama (OData)** kısmına bakın.\n\n## Notlar\n\n- Yalnızca yıl verilirse (`/2026`) `400` döner.\n- Parametresiz çağrı (`/AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari`) tüm dönemleri ister;\n  veri çok büyük olduğu için kaynak servis zaman aşımına uğrayabilir; bu durumda `502` veya `504`\n  döner. Dönem bazında sorgulayın.\n- Bir ayın yanıtı on binlerce kayıt (birkaç MB) içerebilir.",
+        "parameters": [
+          {
+            "name": "yil",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "ay",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "OData süzgeci. Örnek: `yili eq 2026 and contains(bolum,'MUHASEBE')`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "ilce eq 'BORNOVA' and tur eq 'Su'"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Döndürülecek alanlar, virgülle. Örnek: `yili,bolum`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Sıralama, en fazla 5 alan. Örnek: `yili desc,bolum`",
+            "schema": {
+              "type": "string"
+            },
+            "example": "tuketim desc"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "En fazla kaç kayıt dönsün (en fazla 10000).",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 10
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Baştan kaç kayıt atlansın.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$count",
+            "in": "query",
+            "description": "`true` ise süzülen toplam kayıt sayısı `@odata.count` alanında döner.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/XxbiGrTuketimRecTypeUser"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "XxbiAskiFatRecTypeUser": {
+        "type": "object",
+        "properties": {
+          "faturaAdet": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "ilce": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "mahalle": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tutar": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "kapanmaTarihi": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "XxbiGrTuketimRecTypeUser": {
+        "type": "object",
+        "properties": {
+          "ilce": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ay": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "yil": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "mahalle": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tuketim": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "tur": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "abonetipi": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "okunanabonesayisi": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "grup": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "XxbiIlkAbonelikRecTypeUser": {
+        "type": "object",
+        "properties": {
+          "baglamaSure": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "ortAboneSure": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "kesifSure": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "subeBolge": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "yil": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "tahsilatSure": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "dilekceSayi": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "XxbiKanalAbonelikRecTypeUser": {
+        "type": "object",
+        "properties": {
+          "baglamaSure": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "ortAboneSure": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "kesifSure": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "subeBolge": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "yil": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "tahsilatSure": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "dilekceSayi": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "XxbiSuKayipRecTypeUser": {
+        "type": "object",
+        "properties": {
+          "teminServisBaglantisiKayip": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "fizikiKayiplar": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "izinliTuketim": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "faturalanmayanIzinliTuketim": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "gelirGetirmeyenSuMiktari": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "faturalanOlculmeyenKullanim": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "ilce": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "faturalanmynOlclmyenKullanim": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "sayaclardakiOlcumHatasi": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "sistemeGirenSuMiktari": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "yil": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "faturalanOlculenKullanim": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "idariKayiplar": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "izinsizTuketim": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "faturalanIzinliSuTuketim": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "faturalanmayanOlclenKullanim": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "gelirGetirenSuMiktari": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "depolardaMeydanaGelenKacak": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "suKayiplari": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "XxbiTarifelerRecTypeUser": {
+        "type": "object",
+        "properties": {
+          "barajMetrekup": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "suFiyat": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "aboneTipi": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "atiksuFiyat": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "tur": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "gecTarih": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "XxbiVezneDilRecTypeUser": {
+        "type": "object",
+        "properties": {
+          "dilekceSayisi": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "ay": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "yil": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "islemTipi": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "vezneBolge": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ortSure": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "XxbiYilAboneRecTypeUser": {
+        "type": "object",
+        "properties": {
+          "yil": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "aboneTipiAdi": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ilceAdi": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "aboneSayisi": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Abone, Tarife ve Tüketim"
+    }
+  ]
+}
