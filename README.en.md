@@ -10,7 +10,7 @@ TypeScript and JavaScript client SDK, terminal CLI utility, and Model Context Pr
 [![Pages Deployment](https://github.com/AtaCanYmc/izmir-open-data-js/actions/workflows/pages.yml/badge.svg)](https://github.com/AtaCanYmc/izmir-open-data-js/actions/workflows/pages.yml)
 [![npm version](https://img.shields.io/npm/v/izmir-open-data-js.svg)](https://www.npmjs.com/package/izmir-open-data-js)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12-339933.svg)](https://nodejs.org)
+[![Node Version](https://img.shields.io/node/v/izmir-open-data-js.svg)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
 
 [English](README.en.md) | [Türkçe](README.md) | [Live Showcase Site](https://atacanymc.github.io/izmir-open-data-js/)
@@ -32,7 +32,7 @@ TypeScript and JavaScript client SDK, terminal CLI utility, and Model Context Pr
 
 | Environment | Requirement and behavior |
 | --- | --- |
-| Node.js | 22.12 or later. CI runs on 22.x and 24.x. `commander` declares 22.12+ and `cheerio` declares 20.18+. |
+| Node.js | 22.12 or later. CI runs on 22.x and 24.x. `package.json` `engines.node` declares `>=22.12.0`. |
 | Browser | Works with an ESM-capable bundler. CKAN requests use JSONP by default; set `browserTransport: "fetch"` or `"fetch-first"` to change this. |
 | Module format | ESM only (`"type": "module"`). Type definitions (`.d.ts`) ship with the package. |
 | Authentication | Not required. Municipal servers may apply IP-based rate limits. |
@@ -48,6 +48,7 @@ TypeScript and JavaScript client SDK, terminal CLI utility, and Model Context Pr
 | [Official Specifications](docs/specs/README.md) | Web service specifications from municipal departments. |
 | [Agent Skills](skills/README.md) | Skill packages for coding agents. |
 | [Roadmap](ROADMAP.md) and [Changelog](CHANGELOG.md) | Release goals and published changes. |
+| [Wiki](https://github.com/AtaCanYmc/izmir-open-data-js/wiki) | Guides for installation, the CKAN workflow, CLI recipes, MCP setup, and troubleshooting (Turkish). |
 | [Website](https://atacanymc.github.io/izmir-open-data-js/) | Live playground, endpoint catalog, CLI, and MCP pages. |
 
 ---
