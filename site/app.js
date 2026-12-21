@@ -59,60 +59,6 @@ console.log("Canlı Konumlar:", konumlar);`,
     ]
   },
 
-  bisim: {
-    name: "BİSİM İstasyonları",
-    badge: "Mikro Mobilite",
-    endpoint: "api.bisim.getIstasyonList()",
-    tsCode: `import { IzmirAPI, toGeoJSON } from "izmir-open-data-js";
-
-const api = new IzmirAPI({ cache: true });
-
-// BİSİM istasyon doluluk ve kapasite bilgileri
-const istasyonlar = await api.bisim.getIstasyonList();
-
-// CBS verisini doğrudan standart GeoJSON formatına dönüştürme
-const geojson = toGeoJSON(istasyonlar);
-console.log("FeatureCollection:", geojson.features.length);`,
-    jsonResult: [
-      {
-        IstasyonId: 101,
-        Adi: "Konak İskele",
-        Kapasite: 30,
-        BosKapasite: 12,
-        BisikletSayisi: 18,
-        BOYLAM: 27.1287,
-        ENLEM: 38.4189,
-        Durum: "Aktif"
-      },
-      {
-        IstasyonId: 102,
-        Adi: "Alsancak Liman",
-        Kapasite: 24,
-        BosKapasite: 8,
-        BisikletSayisi: 16,
-        BOYLAM: 27.1442,
-        ENLEM: 38.4412,
-        Durum: "Aktif"
-      },
-      {
-        IstasyonId: 103,
-        Adi: "Karşıyaka Vapur İskelesi",
-        Kapasite: 36,
-        BosKapasite: 15,
-        BisikletSayisi: 21,
-        BOYLAM: 27.1198,
-        ENLEM: 38.4561,
-        Durum: "Aktif"
-      }
-    ],
-    tableHeaders: ["Adi", "Kapasite", "BisikletSayisi", "Durum"],
-    tableRows: [
-      ["Konak İskele", "30", "18", "Aktif"],
-      ["Alsancak Liman", "24", "16", "Aktif"],
-      ["Karşıyaka Vapur İskelesi", "36", "21", "Aktif"]
-    ]
-  },
-
   eczaneler: {
     name: "Nöbetçi Eczaneler",
     badge: "Sağlık",
@@ -161,44 +107,34 @@ eczaneler.forEach(e => {
   izsu: {
     name: "İZSU Baraj Doluluk",
     badge: "Altyapı",
-    endpoint: "api.izsu.getBarajDurumList()",
+    endpoint: "api.izsu.getBarajSuDurumu()",
     tsCode: `import { IzmirAPI } from "izmir-open-data-js";
 
 const api = new IzmirAPI();
 
-// İzmir barajlarının anlık doluluk ve su hacim verileri
-const barajlar = await api.izsu.getBarajDurumList();
-const tahtali = barajlar.find(b => b.BarajAdi.includes("Tahtalı"));
+// İzmir barajlarının en güncel doluluk ve su seviyesi verileri
+const durum = await api.izsu.getBarajSuDurumu();
+const tahtali = durum.data.find(b => b.damWellFacility.name.includes("Tahtalı"));
 
-console.log(\`Tahtalı Barajı Doluluk Oranı: %\${tahtali.DolulukOrani}\`);`,
-    jsonResult: [
-      {
-        BarajAdi: "Tahtalı Barajı",
-        KapasiteM3: 287000000,
-        MevcutSuHacmiM3: 98500000,
-        DolulukOrani: 34.32,
-        Tarih: "2026-11-20"
-      },
-      {
-        BarajAdi: "Balçova Barajı",
-        KapasiteM3: 7750000,
-        MevcutSuHacmiM3: 3100000,
-        DolulukOrani: 40.0,
-        Tarih: "2026-11-20"
-      },
-      {
-        BarajAdi: "Gördes Barajı",
-        KapasiteM3: 448000000,
-        MevcutSuHacmiM3: 32000000,
-        DolulukOrani: 7.14,
-        Tarih: "2026-11-20"
-      }
-    ],
-    tableHeaders: ["BarajAdi", "KapasiteM3", "DolulukOrani", "Tarih"],
+console.log(\`Tahtalı Barajı Doluluk Oranı: %\${tahtali.occupancyRate}\`);`,
+    jsonResult: {
+      date: "2026-12-18",
+      data: [
+        {
+          date: "2026-12-18",
+          waterStatus: 131423000,
+          occupancyRate: 38.96,
+          waterLevel: 51.41,
+          damWellFacility: { id: "c7623aa5-5e0d-4fa5-5f6e-08de4e88add2", name: "Tahtalı Barajı" }
+        }
+      ],
+      statusCode: 200,
+      ok: true,
+      errorMessage: null
+    },
+    tableHeaders: ["Baraj", "Su Miktarı", "Doluluk", "Tarih"],
     tableRows: [
-      ["Tahtalı Barajı", "287,000,000 m³", "%34.32", "2026-11-20"],
-      ["Balçova Barajı", "7,750,000 m³", "%40.00", "2026-11-20"],
-      ["Gördes Barajı", "448,000,000 m³", "%7.14", "2026-11-20"]
+      ["Tahtalı Barajı", "131,423,000 m³", "%38.96", "2026-12-18"]
     ]
   },
 

@@ -15,7 +15,7 @@
 ## Bisim (`client.bisim`)
 | Metod Adı | Açıklama |
 |---|---|
-| `getIstasyonList()` | İstasyonların konum, kapasite ve bisiklet sayılarını içeren web servisi. |
+| `getIstasyonList()` | Kullanımdan kaldırıldı: servis HTTP 503 döndürüyor ve BİSİM istasyon veri seti güncel katalogda yer almıyor. |
 
 ## Cografi (`client.cografi`)
 | Metod Adı | Açıklama |
@@ -99,16 +99,26 @@
 ## Izsu (`client.izsu`)
 | Metod Adı | Açıklama |
 |---|---|
-| `getArizaKaynakliKesintiList()` | Arıza kaynaklı düzensiz su kesintilerinin ilçe, mahalle, kesinti süresi, sebebi ve açıklama verilerini içeren web servisi. |
-| `getBarajDolulukOranlari()` | Barajların doluluk oranlarını içeren web servisi. |
-| `getBarajSuKaliteRaporlari()` | Baraj su kalite raporlarını içeren web servisi. |
-| `getBarajVeKuyuList()` | Baraj ve kuyuların listesi ve konum bilgilerini içeren web servisi. |
+| `getAskidaFaturaListesi({ limit?, offset?, filter?, orderBy? })` | Askıda fatura kampanyasında ödenen faturaların ilçe ve mahalle kayıtları (OData, `acikveriwapi.izmir.bel.tr`). |
+| `getBarajSuDurumu({ tarih?, yil? })` | Barajların su miktarı, doluluk oranı ve su seviyesi; en güncel gün, belirli bir gün veya bir yılın tamamı (`acikveriwapi.izmir.bel.tr`). |
+| `getBarajTesisleri()` | Baraj, kuyu ve tesislerin kapasite bilgileri ve su kalitesi raporlarında kullanılan UUID'ler (`acikveriwapi.izmir.bel.tr`). |
+| `getSuKaliteRaporu(facilityId, analysisDate?)` | Bir tesisin su kalitesi ölçüm sonuçları (`acikveriwapi.izmir.bel.tr`). |
+| `getSuKaliteRaporuGruplu(facilityId, analysisDate?)` | Bir tesisin su kalitesi ölçüm sonuçları, analiz türüne göre gruplanmış (`acikveriwapi.izmir.bel.tr`). |
 | `getGunlukSuUretimi()` | Günlük su üretimi miktarlarını içeren web servisi. |
-| `getHaftalikSuAnalizi()` | Güncel haftalık analiz sonuçlarını içeren web servisi. |
 | `getIzsuSubeList()` | Şube adresleri, telefonları ve konum bilgilerini içeren web servisi. |
 | `getIzsuVezneList()` | Vezne adresleri, telefonları ve konum bilgilerini içeren web servisi. |
 | `getCevreIlceSuAnalizi()` | Çevre ilçe merkezlerinde bulunan analiz noktalarının analiz sonuçlarını içeren web servisi. |
 | `getSuUretimiDagilimi(yil?)` | Su üretiminin aylara ve kaynaklara göre dağılımını içeren web servisi. |
+
+Kullanımdan kaldırılan İZSU metodları:
+
+| Metod Adı | Durum | Yerine |
+|---|---|---|
+| `getBarajDolulukOranlari()` | HTTP 410 (Gone) | `getBarajSuDurumu()` |
+| `getBarajSuKaliteRaporlari()` | HTTP 410 (Gone) | `getSuKaliteRaporu(facilityId)` |
+| `getBarajVeKuyuList()` | HTTP 410 (Gone) | `getBarajTesisleri()` |
+| `getHaftalikSuAnalizi()` | HTTP 410 (Gone) | `getSuKaliteRaporuGruplu(facilityId)` |
+| `getArizaKaynakliKesintiList()` | HTTP 500, katalogda yok | Karşılığı yok. |
 
 ## Iztek (`client.iztek`)
 | Metod Adı | Açıklama |
@@ -210,9 +220,9 @@
 ## Spor (`client.spor`)
 | Metod Adı | Açıklama |
 |---|---|
-| `getHipodromList()` | Hipodrom konum bilgilerini içeren web servisi. |
-| `getSporSalonlariList()` | Spor salonları ve sahaları konum bilgilerini içeren web servisi. |
-| `getStadyumlarList()` | Stadyumlar konum bilgilerini içeren web servisi. |
+| `getHipodromList()` | Kullanımdan kaldırıldı: servis HTTP 404 döndürüyor ve güncel katalogda karşılığı yok. |
+| `getSporSalonlariList()` | Kullanımdan kaldırıldı: servis HTTP 404 döndürüyor ve güncel katalogda karşılığı yok. |
+| `getStadyumlarList()` | Kullanımdan kaldırıldı: servis HTTP 404 döndürüyor ve güncel katalogda karşılığı yok. |
 | `getYuruyusYollari()` | Yürüyüş ve bisiklet parkurlarının bilgilerini içeren web servisi (CSV). |
 
 ## Taksi (`client.taksi`)
@@ -287,7 +297,7 @@
 | `getHatList()` | Tramvay hatları bilgisini içeren web servis: |
 | `getIstasyonList()` | Sefer numarasına göre tramvay istasyonları listesini içeren web servis. |
 | `getPlanlananiSeferSayilari()` | Metro ve tramvay hatları için aylık planlanan sefer sayılarını içeren web servisi (CSV). |
-| `getSeferList()` | Tramvay sefer ve istasyon id bilgilerini içeren web servisi. |
+| `getSeferList()` | Kullanımdan kaldırıldı: servis HTTP 404 döndürüyor. Yerine `getSeferSiklikList(hatId)`. |
 | `getSeferSiklikList()` | Sefer numarasına göre tramvay sefer sıklıkları bilgisini veren web servisi. |
 
 ## Tren (`client.tren`)

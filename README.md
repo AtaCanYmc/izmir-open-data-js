@@ -120,9 +120,9 @@ console.log(`Nöbetçi eczane sayısı: ${eczaneler.length}`);
 const hatlar = await api.eshot.getHatlar();
 console.log(`Toplam hat sayısı: ${hatlar.length}`);
 
-// BİSİM istasyon doluluk oranlarını alma
-const bisim = await api.bisim.getIstasyonList();
-console.log("BİSİM Durumu:", bisim);
+// Baraj doluluk oranlarını alma
+const barajlar = await api.izsu.getBarajSuDurumu();
+console.log("Baraj durumu:", barajlar.data);
 ```
 
 ### 2. Terminal CLI Aracı
@@ -148,8 +148,8 @@ izmir get nobetcieczaneler
 # veya
 npx izmir-cli get nobetcieczaneler
 
-# BİSİM istasyonlarını sorgulama
-izmir get cbs/bisimistasyon
+# Kütüphane konumlarını sorgulama
+izmir get cbs/kutuphaneler
 
 # Hastane konumlarını sorgulama
 izmir get cbs/hastaneler
@@ -321,9 +321,6 @@ Depo, belediye servislerine canlı istek gönderen TypeScript örnekleri içerir
 ```bash
 # ESHOT durak ve hat sorgu örnekleri
 npx --yes tsx examples/eshot-example.ts
-
-# BİSİM istasyon sorgu örnekleri
-npx --yes tsx examples/bisim-example.ts
 
 # İZSU baraj doluluk ve su üretim örnekleri
 npx --yes tsx examples/izsu.ts

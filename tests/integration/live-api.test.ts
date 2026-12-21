@@ -96,13 +96,41 @@ describeIfLive("Canlı API Integration Testleri", () => {
             expect(Array.isArray(data)).toBe(true);
         });
 
-        it("getBarajDolulukOranlari: array döner", async () => {
-            const data = await withTimeout(
-                withRetry(() => api.izsu.getBarajDolulukOranlari(), RETRY_OPTIONS),
+        it("getBarajSuDurumu: ok zarfı ve baraj listesi döner", async () => {
+            const res = await withTimeout(
+                withRetry(() => api.izsu.getBarajSuDurumu(), RETRY_OPTIONS),
                 TIMEOUT_MS,
             );
 
-            expect(Array.isArray(data)).toBe(true);
+            expect(res.ok).toBe(true);
+            expect(Array.isArray(res.data)).toBe(true);
+            expect(res.data?.[0]).toHaveProperty("occupancyRate");
+        });
+
+        it("getBarajTesisleri ve getSuKaliteRaporu: tesis UUID'si ile rapor döner", async () => {
+            const tesisler = await withTimeout(
+                withRetry(() => api.izsu.getBarajTesisleri(), RETRY_OPTIONS),
+                TIMEOUT_MS,
+            );
+            const tesis = tesisler.data?.find((t) => t.showAnalysisStatus);
+            expect(tesis).toBeDefined();
+
+            const rapor = await withTimeout(
+                withRetry(() => api.izsu.getSuKaliteRaporu(tesis!.id), RETRY_OPTIONS),
+                TIMEOUT_MS,
+            );
+            expect(rapor.ok).toBe(true);
+            expect(Array.isArray(rapor.data)).toBe(true);
+        });
+
+        it("getAskidaFaturaListesi: OData sayfası döner", async () => {
+            const page = await withTimeout(
+                withRetry(() => api.izsu.getAskidaFaturaListesi({ limit: 2 }), RETRY_OPTIONS),
+                TIMEOUT_MS,
+            );
+
+            expect(page.value.length).toBeLessThanOrEqual(2);
+            expect(typeof page["@odata.count"]).toBe("number");
         });
 
         it("getGunlukSuUretimi: obje döner", async () => {

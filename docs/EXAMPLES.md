@@ -47,14 +47,14 @@ npx --yes tsx examples/mcp-client.ts
 | Dosya | Gösterdiği sorgular |
 | --- | --- |
 | `examples/all.ts` | Eczane, ulaşım, su, sağlık, eğitim, kültür, kamu, coğrafya, tarih, Wi-Fi ve afet servislerinden sıralı sorgular. |
-| `examples/bisim-example.ts` | BİSİM istasyonları, konum ve bisiklet sayıları. |
+| `examples/bisim-example.ts` | BİSİM istasyonları. `bisim.getIstasyonList()` kullanımdan kaldırıldı; servis HTTP 503 döndürüyor. |
 | `examples/ckan-ve-yeni-moduller.ts` | CKAN araması, akıllı tuvaletler, itfaiye grupları ve İZUM trafik verisi. |
 | `examples/cografi.ts` | Dağ, göl, orman, körfez, meydan ve tarihi yerler. |
 | `examples/diger.ts` | Wi-Fi, muhtarlık, pazar, taksi, afet, hizmet noktaları, huzurevi ve plajlar. |
 | `examples/eczaneler.ts` | Nöbetçi eczaneler ve eczane konumları. |
 | `examples/egitim.ts` | Üniversite, okul ve halk eğitim verileri. |
 | `examples/eshot-example.ts` | Yakın durak ve ESHOT hat sorguları. |
-| `examples/izsu.ts` | Baraj, su üretimi ve analizi, kesintiler, şubeler ve vezneler. |
+| `examples/izsu.ts` | Baraj doluluğu, su üretimi, tesisler ve su kalitesi, şubeler ve vezneler. |
 | `examples/kamu.ts` | Banka, belediye, PTT, noter, vergi dairesi, itfaiye ve konsolosluk verileri. |
 | `examples/kultur.ts` | Etkinlik, kütüphane, müze, tiyatro ve sinema sorguları. |
 | `examples/mcp-client.ts` | MCP araçlarıyla CKAN kataloğunda arama, veri seti inceleme ve sınırlı kayıt sorgusu. |

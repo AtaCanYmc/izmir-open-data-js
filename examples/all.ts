@@ -28,8 +28,8 @@ async function main() {
 
     // İZSU
     console.log("\n💧 İZSU");
-    const baraj = await api.izsu.getBarajDolulukOranlari();
-    console.log(`   Baraj/Kuyu: ${baraj.length} adet`);
+    const baraj = await api.izsu.getBarajSuDurumu();
+    console.log(`   Baraj: ${baraj.data?.length ?? 0} adet`);
 
     // Sağlık
     console.log("\n🏥 SAĞLIK");

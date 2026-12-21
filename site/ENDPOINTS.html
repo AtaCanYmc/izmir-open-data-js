@@ -158,7 +158,7 @@
               >
             </div>
             <div class="doc-search-stats" id="endpoint-search-stats" aria-live="polite">
-              Toplam 36 servis grubu ve 187 metot listeleniyor.
+              Toplam 36 servis grubu ve 192 metot listeleniyor.
             </div>
           </div>
 
@@ -263,9 +263,9 @@
             </thead>
             <tbody>
               
-                <tr class="endpoint-row" data-search="getistasyonlist() i̇stasyonların konum, kapasite ve bisiklet sayılarını içeren web servisi.">
+                <tr class="endpoint-row" data-search="getistasyonlist() kullanımdan kaldırıldı: servis http 503 döndürüyor ve bi̇si̇m istasyon veri seti güncel katalogda yer almıyor.">
                   <td><code class="method-chip">getIstasyonList()</code></td>
-                  <td>İstasyonların konum, kapasite ve bisiklet sayılarını içeren web servisi.</td>
+                  <td>Kullanımdan kaldırıldı: servis HTTP 503 döndürüyor ve BİSİM istasyon veri seti güncel katalogda yer almıyor.</td>
                 </tr>
               
             </tbody>
@@ -760,7 +760,7 @@
           </div>
           <div style="display: flex; align-items: center; gap: 0.75rem;">
             <span class="doc-card-badge" style="background: rgba(2, 132, 199, 0.05); color: var(--text-muted);">Kentsel Yaşam</span>
-            <span class="text-muted" style="font-size: 0.8125rem;">10 metot</span>
+            <span class="text-muted" style="font-size: 0.8125rem;">15 metot</span>
           </div>
         </div>
         <div class="doc-table-wrapper">
@@ -773,34 +773,34 @@
             </thead>
             <tbody>
               
-                <tr class="endpoint-row" data-search="getarizakaynaklikesintilist() arıza kaynaklı düzensiz su kesintilerinin ilçe, mahalle, kesinti süresi, sebebi ve açıklama verilerini içeren web servisi.">
-                  <td><code class="method-chip">getArizaKaynakliKesintiList()</code></td>
-                  <td>Arıza kaynaklı düzensiz su kesintilerinin ilçe, mahalle, kesinti süresi, sebebi ve açıklama verilerini içeren web servisi.</td>
+                <tr class="endpoint-row" data-search="getaskidafaturalistesi({ limit?, offset?, filter?, orderby? }) askıda fatura kampanyasında ödenen faturaların ilçe ve mahalle kayıtları (odata, `acikveriwapi.izmir.bel.tr`).">
+                  <td><code class="method-chip">getAskidaFaturaListesi({ limit?, offset?, filter?, orderBy? })</code></td>
+                  <td>Askıda fatura kampanyasında ödenen faturaların ilçe ve mahalle kayıtları (OData, `acikveriwapi.izmir.bel.tr`).</td>
                 </tr>
               
-                <tr class="endpoint-row" data-search="getbarajdolulukoranlari() barajların doluluk oranlarını içeren web servisi.">
-                  <td><code class="method-chip">getBarajDolulukOranlari()</code></td>
-                  <td>Barajların doluluk oranlarını içeren web servisi.</td>
+                <tr class="endpoint-row" data-search="getbarajsudurumu({ tarih?, yil? }) barajların su miktarı, doluluk oranı ve su seviyesi; en güncel gün, belirli bir gün veya bir yılın tamamı (`acikveriwapi.izmir.bel.tr`).">
+                  <td><code class="method-chip">getBarajSuDurumu({ tarih?, yil? })</code></td>
+                  <td>Barajların su miktarı, doluluk oranı ve su seviyesi; en güncel gün, belirli bir gün veya bir yılın tamamı (`acikveriwapi.izmir.bel.tr`).</td>
                 </tr>
               
-                <tr class="endpoint-row" data-search="getbarajsukaliteraporlari() baraj su kalite raporlarını içeren web servisi.">
-                  <td><code class="method-chip">getBarajSuKaliteRaporlari()</code></td>
-                  <td>Baraj su kalite raporlarını içeren web servisi.</td>
+                <tr class="endpoint-row" data-search="getbarajtesisleri() baraj, kuyu ve tesislerin kapasite bilgileri ve su kalitesi raporlarında kullanılan uuid'ler (`acikveriwapi.izmir.bel.tr`).">
+                  <td><code class="method-chip">getBarajTesisleri()</code></td>
+                  <td>Baraj, kuyu ve tesislerin kapasite bilgileri ve su kalitesi raporlarında kullanılan UUID'ler (`acikveriwapi.izmir.bel.tr`).</td>
                 </tr>
               
-                <tr class="endpoint-row" data-search="getbarajvekuyulist() baraj ve kuyuların listesi ve konum bilgilerini içeren web servisi.">
-                  <td><code class="method-chip">getBarajVeKuyuList()</code></td>
-                  <td>Baraj ve kuyuların listesi ve konum bilgilerini içeren web servisi.</td>
+                <tr class="endpoint-row" data-search="getsukaliteraporu(facilityid, analysisdate?) bir tesisin su kalitesi ölçüm sonuçları (`acikveriwapi.izmir.bel.tr`).">
+                  <td><code class="method-chip">getSuKaliteRaporu(facilityId, analysisDate?)</code></td>
+                  <td>Bir tesisin su kalitesi ölçüm sonuçları (`acikveriwapi.izmir.bel.tr`).</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="getsukaliteraporugruplu(facilityid, analysisdate?) bir tesisin su kalitesi ölçüm sonuçları, analiz türüne göre gruplanmış (`acikveriwapi.izmir.bel.tr`).">
+                  <td><code class="method-chip">getSuKaliteRaporuGruplu(facilityId, analysisDate?)</code></td>
+                  <td>Bir tesisin su kalitesi ölçüm sonuçları, analiz türüne göre gruplanmış (`acikveriwapi.izmir.bel.tr`).</td>
                 </tr>
               
                 <tr class="endpoint-row" data-search="getgunluksuuretimi() günlük su üretimi miktarlarını içeren web servisi.">
                   <td><code class="method-chip">getGunlukSuUretimi()</code></td>
                   <td>Günlük su üretimi miktarlarını içeren web servisi.</td>
-                </tr>
-              
-                <tr class="endpoint-row" data-search="gethaftaliksuanalizi() güncel haftalık analiz sonuçlarını içeren web servisi.">
-                  <td><code class="method-chip">getHaftalikSuAnalizi()</code></td>
-                  <td>Güncel haftalık analiz sonuçlarını içeren web servisi.</td>
                 </tr>
               
                 <tr class="endpoint-row" data-search="getizsusubelist() şube adresleri, telefonları ve konum bilgilerini içeren web servisi.">
@@ -821,6 +821,31 @@
                 <tr class="endpoint-row" data-search="getsuuretimidagilimi(yil?) su üretiminin aylara ve kaynaklara göre dağılımını içeren web servisi.">
                   <td><code class="method-chip">getSuUretimiDagilimi(yil?)</code></td>
                   <td>Su üretiminin aylara ve kaynaklara göre dağılımını içeren web servisi.</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="getbarajdolulukoranlari() http 410 (gone)">
+                  <td><code class="method-chip">getBarajDolulukOranlari()</code></td>
+                  <td>HTTP 410 (Gone)</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="getbarajsukaliteraporlari() http 410 (gone)">
+                  <td><code class="method-chip">getBarajSuKaliteRaporlari()</code></td>
+                  <td>HTTP 410 (Gone)</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="getbarajvekuyulist() http 410 (gone)">
+                  <td><code class="method-chip">getBarajVeKuyuList()</code></td>
+                  <td>HTTP 410 (Gone)</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="gethaftaliksuanalizi() http 410 (gone)">
+                  <td><code class="method-chip">getHaftalikSuAnalizi()</code></td>
+                  <td>HTTP 410 (Gone)</td>
+                </tr>
+              
+                <tr class="endpoint-row" data-search="getarizakaynaklikesintilist() http 500, katalogda yok">
+                  <td><code class="method-chip">getArizaKaynakliKesintiList()</code></td>
+                  <td>HTTP 500, katalogda yok</td>
                 </tr>
               
             </tbody>
@@ -1427,19 +1452,19 @@
             </thead>
             <tbody>
               
-                <tr class="endpoint-row" data-search="gethipodromlist() hipodrom konum bilgilerini içeren web servisi.">
+                <tr class="endpoint-row" data-search="gethipodromlist() kullanımdan kaldırıldı: servis http 404 döndürüyor ve güncel katalogda karşılığı yok.">
                   <td><code class="method-chip">getHipodromList()</code></td>
-                  <td>Hipodrom konum bilgilerini içeren web servisi.</td>
+                  <td>Kullanımdan kaldırıldı: servis HTTP 404 döndürüyor ve güncel katalogda karşılığı yok.</td>
                 </tr>
               
-                <tr class="endpoint-row" data-search="getsporsalonlarilist() spor salonları ve sahaları konum bilgilerini içeren web servisi.">
+                <tr class="endpoint-row" data-search="getsporsalonlarilist() kullanımdan kaldırıldı: servis http 404 döndürüyor ve güncel katalogda karşılığı yok.">
                   <td><code class="method-chip">getSporSalonlariList()</code></td>
-                  <td>Spor salonları ve sahaları konum bilgilerini içeren web servisi.</td>
+                  <td>Kullanımdan kaldırıldı: servis HTTP 404 döndürüyor ve güncel katalogda karşılığı yok.</td>
                 </tr>
               
-                <tr class="endpoint-row" data-search="getstadyumlarlist() stadyumlar konum bilgilerini içeren web servisi.">
+                <tr class="endpoint-row" data-search="getstadyumlarlist() kullanımdan kaldırıldı: servis http 404 döndürüyor ve güncel katalogda karşılığı yok.">
                   <td><code class="method-chip">getStadyumlarList()</code></td>
-                  <td>Stadyumlar konum bilgilerini içeren web servisi.</td>
+                  <td>Kullanımdan kaldırıldı: servis HTTP 404 döndürüyor ve güncel katalogda karşılığı yok.</td>
                 </tr>
               
                 <tr class="endpoint-row" data-search="getyuruyusyollari() yürüyüş ve bisiklet parkurlarının bilgilerini içeren web servisi (csv).">
@@ -1884,9 +1909,9 @@
                   <td>Metro ve tramvay hatları için aylık planlanan sefer sayılarını içeren web servisi (CSV).</td>
                 </tr>
               
-                <tr class="endpoint-row" data-search="getseferlist() tramvay sefer ve istasyon id bilgilerini içeren web servisi.">
+                <tr class="endpoint-row" data-search="getseferlist() kullanımdan kaldırıldı: servis http 404 döndürüyor. yerine `getsefersikliklist(hatid)`.">
                   <td><code class="method-chip">getSeferList()</code></td>
-                  <td>Tramvay sefer ve istasyon id bilgilerini içeren web servisi.</td>
+                  <td>Kullanımdan kaldırıldı: servis HTTP 404 döndürüyor. Yerine `getSeferSiklikList(hatId)`.</td>
                 </tr>
               
                 <tr class="endpoint-row" data-search="getsefersikliklist() sefer numarasına göre tramvay sefer sıklıkları bilgisini veren web servisi.">
@@ -2195,7 +2220,7 @@
       const statsEl = document.getElementById("endpoint-search-stats");
       const cards = document.querySelectorAll(".endpoint-module-card");
       const filterBtns = document.querySelectorAll(".quick-filter-btn");
-      const totalCount = 187;
+      const totalCount = 192;
 
       let activeCategory = "all";
 

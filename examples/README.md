@@ -43,14 +43,14 @@ npx --yes tsx examples/mcp-client.ts
 | File | Demonstrates |
 | --- | --- |
 | `all.ts` | Sequential queries across pharmacy, transit, water, health, education, culture, public services, geography, history, Wi-Fi, and disaster endpoints. |
-| `bisim-example.ts` | BİSİM station locations and bike availability. |
+| `bisim-example.ts` | BİSİM stations. `bisim.getIstasyonList()` is deprecated; the service returns HTTP 503. |
 | `ckan-ve-yeni-moduller.ts` | CKAN search, smart toilets, fire stations, and İZUM traffic data. |
 | `cografi.ts` | Geographic and historical places, including mountains, lakes, bays, and monuments. |
 | `diger.ts` | Wi-Fi, neighborhood offices, markets, taxi stands, disaster areas, municipal service points, care homes, and beaches. |
 | `eczaneler.ts` | On-duty pharmacies and pharmacy locations. |
 | `egitim.ts` | Universities, schools, and adult education centers. |
 | `eshot-example.ts` | Nearby stops and ESHOT bus lines. |
-| `izsu.ts` | Dam levels, water production, water analysis, outages, offices, and payment locations. |
+| `izsu.ts` | Dam levels, water production, facilities and water quality, offices, and payment locations. |
 | `kamu.ts` | Banks, municipal offices, post offices, notaries, tax offices, fire stations, and consulates. |
 | `kultur.ts` | Events, libraries, museums, theaters, and cinemas. |
 | `mcp-client.ts` | MCP dataset search, resource inspection, and a bounded datastore query. |

@@ -52,5 +52,5 @@ normalizeDate("29.02.2025"); // null (not a leap year)
 ```bash
 # Export duty pharmacies as compact JSON or NDJSON for downstream GIS scripts
 izmir-cli --compact get nobetcieczaneler --format json > pharmacies.json
-izmir-cli get cbs/bisimistasyon --format ndjson > bisim.ndjson
+izmir-cli get cbs/kutuphaneler --format ndjson > kutuphaneler.ndjson
 ```

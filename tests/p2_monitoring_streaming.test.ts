@@ -225,10 +225,24 @@ describe("P2: Bounded-Memory CSV/NDJSON Streaming & CLI health/ndjson", () => {
                     json: [{ Adi: "E1", Telefon: "1", Adres: "A", Bolge: "B", LokasyonX: "38", LokasyonY: "27" }],
                 },
             },
-            { match: "izulas/bisim/istasyonlar", response: { json: { istasyonlar: [{ IstasyonId: 1 }] } } },
             {
-                match: "barajdurum",
-                response: { json: [{ BarajKuyuAdi: "Tahtalı", DolulukOrani: 50, DurumTarihi: "2026-01-01" }] },
+                match: "DamWaterStatus",
+                response: {
+                    json: {
+                        data: [
+                            {
+                                date: "2026-01-01",
+                                waterStatus: 1,
+                                occupancyRate: 50,
+                                waterLevel: 40,
+                                damWellFacility: { id: "x", name: "Tahtalı Barajı" },
+                            },
+                        ],
+                        statusCode: 200,
+                        ok: true,
+                        errorMessage: null,
+                    },
+                },
             },
             { match: "package_list", response: { json: { success: true, result: ["ds-1"] } } },
             {
@@ -242,7 +256,7 @@ describe("P2: Bounded-Memory CSV/NDJSON Streaming & CLI health/ndjson", () => {
         await createProgram(() => client).parseAsync(["node", "izmir-cli", "health", "--format", "json"]);
         const healthReport = JSON.parse(String(logSpy.mock.calls[0][0]));
         expect(healthReport.overallStatus).toBe("healthy");
-        expect(healthReport.totalProbes).toBe(4);
+        expect(healthReport.totalProbes).toBe(3);
 
         logSpy.mockClear();
         await createProgram(() => client).parseAsync(["node", "izmir-cli", "datastore", "res-1", "--format", "ndjson"]);
