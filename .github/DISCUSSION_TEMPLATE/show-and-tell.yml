@@ -1,0 +1,19 @@
+title: "[Proje] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        izmir-open-data-js ile geliştirdiğiniz uygulama, harita, bot veya analizleri paylaşın.
+        Share apps, maps, bots, or analyses built with izmir-open-data-js.
+  - type: input
+    id: link
+    attributes:
+      label: Bağlantı / Link
+      placeholder: "https://"
+  - type: textarea
+    id: description
+    attributes:
+      label: Açıklama / Description
+      description: Ne yapıyor ve hangi servisleri kullanıyor? / What does it do and which services does it use?
+    validations:
+      required: true

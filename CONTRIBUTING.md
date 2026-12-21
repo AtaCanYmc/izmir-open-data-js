@@ -10,7 +10,7 @@ Contributions that improve API coverage, fix defects, or optimize types and perf
 
 ### Prerequisites
 
-- Node.js >= 18.0.0
+- Node.js >= 22.12.0 (`package.json` `engines.node`)
 - npm >= 9.0.0
 
 ### Local Setup

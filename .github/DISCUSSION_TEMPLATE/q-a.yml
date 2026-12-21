@@ -1,0 +1,37 @@
+title: "[Soru] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sormadan önce [Sorun Giderme](https://github.com/AtaCanYmc/izmir-open-data-js/wiki/Sorun-Giderme) sayfasına bakın. Hata bildirimi için [issue](https://github.com/AtaCanYmc/izmir-open-data-js/issues/new/choose) açın.
+        Check the troubleshooting page first. Questions in English are welcome.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Bileşen / Component
+      options:
+        - SDK (IzmirAPI)
+        - CLI (izmir-cli)
+        - MCP (izmir-mcp)
+        - CKAN katalog / catalog
+        - Diğer / Other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Soru / Question
+      description: Ne yapmaya çalışıyorsunuz ve ne oldu? / What are you trying to do and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Kod veya komut / Code or command
+      render: typescript
+  - type: input
+    id: versions
+    attributes:
+      label: Sürümler / Versions
+      placeholder: "izmir-open-data-js 2.4.0, Node.js 22.12.0"
