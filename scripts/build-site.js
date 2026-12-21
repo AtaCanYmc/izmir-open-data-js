@@ -125,6 +125,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <a href="${relativeRoot}index.html#features" class="nav-link">Özellikler</a>
         <a href="${relativeRoot}index.html#categories" class="nav-link">Kategoriler</a>
         <a href="${relativeRoot}ENDPOINTS.html" class="nav-link ${activePage === "endpoints" ? "active" : ""}" ${activePage === "endpoints" ? 'aria-current="page"' : ""}>Uç Noktalar</a>
+        <a href="${relativeRoot}EXAMPLES.html" class="nav-link ${activePage === "examples" ? "active" : ""}" ${activePage === "examples" ? 'aria-current="page"' : ""}>Örnekler</a>
         <a href="${relativeRoot}CLI.html" class="nav-link ${activePage === "cli" ? "active" : ""}" ${activePage === "cli" ? 'aria-current="page"' : ""}>CLI</a>
         <a href="${relativeRoot}MCP.html" class="nav-link ${activePage === "mcp" ? "active" : ""}" ${activePage === "mcp" ? 'aria-current="page"' : ""}>MCP</a>
         <a href="${relativeRoot}specs/index.html" class="nav-link ${activePage === "specs" ? "active" : ""}" ${activePage === "specs" ? 'aria-current="page"' : ""}>Şartnameler</a>
@@ -171,6 +172,7 @@ function getCommonFooter(relativeRoot = "") {
           <div class="footer-heading">Dokümantasyon</div>
           <ul class="footer-links">
             <li><a href="${relativeRoot}ENDPOINTS.html" class="footer-link">Uç Nokta Listesi</a></li>
+            <li><a href="${relativeRoot}EXAMPLES.html" class="footer-link">Kod Örnekleri</a></li>
             <li><a href="${relativeRoot}CLI.html" class="footer-link">CLI Kılavuzu</a></li>
             <li><a href="${relativeRoot}MCP.html" class="footer-link">Model Context Protocol (MCP)</a></li>
             <li><a href="${relativeRoot}specs/index.html" class="footer-link">Resmi Şartnameler (Specs)</a></li>
@@ -618,23 +620,38 @@ npx izmir-cli get cbs/bisimistasyon</div>
               <tbody>
                 <tr>
                   <td><code class="method-chip">get</code></td>
-                  <td><code>&lt;dataset_id&gt; [--format table|json]</code></td>
-                  <td>Veri setini çeker ve tablo veya JSON olarak gösterir.</td>
+                  <td><code>&lt;dataset_id&gt; [--format table|json|csv]</code></td>
+                  <td>Veri setini çeker ve tablo, JSON veya CSV olarak gösterir.</td>
                 </tr>
                 <tr>
                   <td><code class="method-chip">search</code></td>
-                  <td><code>&lt;query&gt; [-l limit] [--offset number] [--format table|json]</code></td>
-                  <td>CKAN kataloğunda arama yapar.</td>
+                  <td><code>&lt;query&gt; [-l limit] [--offset number] [--fq expr] [--organization slug] [--tag tag] [--sort expr] [--format table|json|csv]</code></td>
+                  <td>CKAN kataloğunda arama, katalog filtreleme ve sıralama yapar.</td>
                 </tr>
                 <tr>
                   <td><code class="method-chip">inspect</code></td>
-                  <td><code>&lt;dataset&gt; [--format table|json]</code></td>
+                  <td><code>&lt;dataset&gt; [--format table|json|csv]</code></td>
                   <td>Veri seti açıklamasını, kaynaklarını, biçimlerini, kimliklerini ve sorgulanabilir kaynakların alanlarını gösterir.</td>
                 </tr>
                 <tr>
                   <td><code class="method-chip">datastore</code></td>
-                  <td><code>&lt;resource_id&gt; [-l limit] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--offset number] [--format table|json]</code></td>
+                  <td><code>&lt;resource_id&gt; [-l limit] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--offset number] [--format table|json|csv]</code></td>
                   <td>CKAN Datastore kayıtlarını arar, filtreler, sıralar ve sayfalar. <code>--filter</code> tekrarlanabilir.</td>
+                </tr>
+                <tr>
+                  <td><code class="method-chip">stats</code></td>
+                  <td><code>&lt;resource_id&gt; [--by field] [-l limit] [--format table|json|csv]</code></td>
+                  <td>Datastore kayıt sayısını, alan listesini ve isteğe bağlı alan değer dağılımını özetler.</td>
+                </tr>
+                <tr>
+                  <td><code class="method-chip">health</code></td>
+                  <td><code>[--format table|json|csv|ndjson] [--timeout ms]</code></td>
+                  <td>Belediye OpenAPI ve CKAN servislerinin erişilebilirliğini, yanıt süresini ve şema kaymasını kontrol eder.</td>
+                </tr>
+                <tr>
+                  <td><code class="method-chip">completion</code></td>
+                  <td><code>&lt;bash|zsh|fish&gt;</code></td>
+                  <td>İlgili kabuk için otomatik tamamlama betiği üretir.</td>
                 </tr>
               </tbody>
             </table>
@@ -865,10 +882,10 @@ function buildMcpHtml() {
         <div class="doc-code-block">
           <div class="doc-code-header">
             <span>bash</span>
-            <button type="button" class="copy-btn" data-copy="npx -y izmir-open-data-js" aria-label="Kopyala">Kopyala</button>
+            <button type="button" class="copy-btn" data-copy="npx -y -p izmir-open-data-js izmir-mcp" aria-label="Kopyala">Kopyala</button>
           </div>
           <div class="doc-code-content"># npx ile anında çalıştırma (Önerilen)
-npx -y izmir-open-data-js
+npx -y -p izmir-open-data-js izmir-mcp
 
 # Global paket kurulu ise:
 izmir-mcp</div>
@@ -886,13 +903,13 @@ izmir-mcp</div>
         <div class="doc-code-block">
           <div class="doc-code-header">
             <span>claude_desktop_config.json</span>
-            <button type="button" class="copy-btn" data-copy='{\n  "mcpServers": {\n    "izmir-open-data": {\n      "command": "npx",\n      "args": ["-y", "izmir-open-data-js"]\n    }\n  }\n}' aria-label="Kopyala">Kopyala</button>
+            <button type="button" class="copy-btn" data-copy='{\n  "mcpServers": {\n    "izmir-open-data": {\n      "command": "npx",\n      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]\n    }\n  }\n}' aria-label="Kopyala">Kopyala</button>
           </div>
           <div class="doc-code-content">{
   "mcpServers": {
     "izmir-open-data": {
       "command": "npx",
-      "args": ["-y", "izmir-open-data-js"]
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
     }
   }
 }</div>
@@ -906,13 +923,13 @@ izmir-mcp</div>
         <div class="doc-code-block">
           <div class="doc-code-header">
             <span>.cursor/mcp.json</span>
-            <button type="button" class="copy-btn" data-copy='{\n  "mcpServers": {\n    "izmir-api": {\n      "command": "npx",\n      "args": ["-y", "izmir-open-data-js"]\n    }\n  }\n}' aria-label="Kopyala">Kopyala</button>
+            <button type="button" class="copy-btn" data-copy='{\n  "mcpServers": {\n    "izmir-api": {\n      "command": "npx",\n      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]\n    }\n  }\n}' aria-label="Kopyala">Kopyala</button>
           </div>
           <div class="doc-code-content">{
   "mcpServers": {
     "izmir-api": {
       "command": "npx",
-      "args": ["-y", "izmir-open-data-js"]
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
     }
   }
 }</div>
@@ -944,6 +961,16 @@ izmir-mcp</div>
                 <td><code>query_datastore</code></td>
                 <td><code>resource_id</code>, <code>filters</code>, <code>fields</code>, <code>query</code>, <code>sort</code>, <code>limit</code>, <code>offset</code></td>
                 <td>Datastore kayıtları ve CKAN sayfalama metaverisi. Limit varsayılan 20, en fazla 100.</td>
+              </tr>
+              <tr>
+                <td><code>find_nearby_stops</code></td>
+                <td><code>latitude</code>, <code>longitude</code>, <code>limit</code> (1-50, varsayılan 10)</td>
+                <td>Koordinata en yakın ESHOT otobüs durakları, mesafeye göre sıralı.</td>
+              </tr>
+              <tr>
+                <td><code>summarize_datastore</code></td>
+                <td><code>resource_id</code>, <code>group_by</code>, <code>sample_limit</code> (1-1000, varsayılan 500), <code>top_n</code> (1-100, varsayılan 20)</td>
+                <td>Toplam kayıt sayısı, alan şeması ve isteğe bağlı alan değer dağılımı.</td>
               </tr>
               <tr>
                 <td><code>list_endpoints</code> / <code>call_endpoint</code></td>
@@ -1109,7 +1136,148 @@ function buildSpecsHtml() {
     console.log("Generated site/specs/index.html");
 }
 
+// ----------------------------------------------------------------------------
+// 5. Build EXAMPLES.html
+// ----------------------------------------------------------------------------
+function escapeHtml(value) {
+    return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function inlineCode(value) {
+    return escapeHtml(value).replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+function buildExamplesHtml() {
+    const mdContent = fs.readFileSync(path.join(docsDir, "EXAMPLES.md"), "utf8");
+    const rows = mdContent
+        .split("\n")
+        .filter((line) => line.startsWith("| `examples/"))
+        .map((line) => {
+            const [file, description] = line
+                .split("|")
+                .slice(1, 3)
+                .map((cell) => cell.trim().replace(/^`|`$/g, ""));
+            return { file, description };
+        });
+    if (rows.length === 0) {
+        throw new Error("docs/EXAMPLES.md içinde örnek dosyası tablosu bulunamadı.");
+    }
+
+    const tableRows = rows
+        .map(({ file, description }) => {
+            const command = file.endsWith(".sh") ? `bash ${file}` : `npx --yes tsx ${file}`;
+            return `                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/${file}" class="footer-link" target="_blank" rel="noopener noreferrer"><code>${escapeHtml(file.replace("examples/", ""))}</code> ↗</a></td>
+                  <td>${inlineCode(description)}</td>
+                  <td><code>${escapeHtml(command)}</code></td>
+                </tr>`;
+        })
+        .join("\n");
+
+    const bodyContent = `
+  <main class="doc-page">
+    <div class="container" style="max-width: 920px;">
+      <nav class="breadcrumb-nav" aria-label="Ekmek kırıntısı">
+        <a href="index.html" class="breadcrumb-link">Ana Sayfa</a>
+        <span>/</span>
+        <span class="text-secondary">Dokümantasyon</span>
+        <span>/</span>
+        <span aria-current="page">Kod Örnekleri</span>
+      </nav>
+
+      <div class="doc-hero-with-illustration">
+        <div class="doc-hero-text">
+          <h1 class="doc-title">Kod Örnekleri</h1>
+          <p class="doc-lead">
+            <code>examples/</code> dizinindeki ${rows.length} betik belediye servislerine ve CKAN kataloğuna canlı istek gönderir. Komutları depo kök dizininden çalıştırın.
+          </p>
+        </div>
+        <div class="doc-hero-image-wrap">
+          <img src="assets/illustrations/city_analytics.svg" alt="" class="doc-hero-img" width="220" height="180">
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2>Gereksinimler</h2>
+        <div class="doc-card" style="padding: 1.5rem;">
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.9375rem; color: var(--text-secondary);">
+            <li><strong>Node.js:</strong> 22.12 veya üzeri.</li>
+            <li><strong>Bağımlılıklar:</strong> <code>npm ci</code> ile kurulmuş proje bağımlılıkları.</li>
+            <li><strong>Ağ:</strong> Örneklerin sorguladığı belediye servislerine erişim. Upstream servis erişilemezse örnek hata verir.</li>
+            <li><strong>tsx:</strong> Paket doğrudan <code>tsx</code> bağımlılığı içermez; <code>npx --yes tsx</code> gerektiğinde aracı indirir.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2>Çalıştırma</h2>
+        <div class="doc-code-block">
+          <div class="doc-code-header">
+            <span>bash</span>
+            <button type="button" class="copy-btn" data-copy="npx --yes tsx examples/eczaneler.ts" aria-label="Komutu kopyala">Kopyala</button>
+          </div>
+          <div class="doc-code-content"># Tek alan örneği
+npx --yes tsx examples/eczaneler.ts
+
+# Birden fazla servisi sırayla sorgulama
+npx --yes tsx examples/all.ts
+
+# CLI örneği derlenmiş paketi kullanır
+npm run build
+bash examples/run-cli.sh</div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2>Örnek Dosyaları</h2>
+        <div class="doc-card" style="margin-top: 1rem;">
+          <div class="doc-table-wrapper">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Dosya</th>
+                  <th>Gösterdiği sorgular</th>
+                  <th style="width: 34%;">Komut</th>
+                </tr>
+              </thead>
+              <tbody>
+${tableRows}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2>Çevrimdışı Doğrulama</h2>
+        <p class="text-secondary">README'deki SDK çağrıları ile CLI ve MCP iş akışları mock yanıtlarla test edilir. Bu testler belediye servislerini çağırmaz.</p>
+        <div class="doc-code-block">
+          <div class="doc-code-header">
+            <span>bash</span>
+            <button type="button" class="copy-btn" data-copy="npx vitest run tests/examples.test.ts tests/cli.test.ts tests/mcp.test.ts" aria-label="Komutu kopyala">Kopyala</button>
+          </div>
+          <div class="doc-code-content">npx vitest run tests/examples.test.ts tests/cli.test.ts tests/mcp.test.ts</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  `;
+
+    const finalHtml = `${getCommonHead(
+        "Kod Örnekleri",
+        "İzmir Açık Veri servisleri için çalıştırılabilir TypeScript, CLI ve MCP örnek betikleri ve çalıştırma komutları.",
+        "",
+        "examples",
+        "EXAMPLES.html",
+        "Kod Örnekleri",
+    )}\n${bodyContent}\n${getCommonFooter()}`;
+
+    fs.writeFileSync(path.join(siteDir, "EXAMPLES.html"), finalHtml, "utf8");
+    console.log("Generated site/EXAMPLES.html");
+}
+
 buildEndpointsHtml();
 buildCliHtml();
 buildMcpHtml();
 buildSpecsHtml();
+buildExamplesHtml();

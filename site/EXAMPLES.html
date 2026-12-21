@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const stored = localStorage.getItem("color-scheme");
+      if (stored) {
+        document.querySelector('meta[name="color-scheme"]').content = stored;
+        document.documentElement.setAttribute("data-theme", stored);
+        document.documentElement.style.colorScheme = stored;
+      }
+    } catch (e) {}
+  </script>
+  
+  <title>Kod Örnekleri — izmir-open-data-js</title>
+  <meta name="description" content="İzmir Açık Veri servisleri için çalıştırılabilir TypeScript, CLI ve MCP örnek betikleri ve çalıştırma komutları.">
+  <link rel="canonical" href="https://atacanymc.github.io/izmir-open-data-js/EXAMPLES.html">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="İzmir Open Data JS">
+  <meta property="og:url" content="https://atacanymc.github.io/izmir-open-data-js/EXAMPLES.html">
+  <meta property="og:title" content="Kod Örnekleri — izmir-open-data-js">
+  <meta property="og:description" content="İzmir Açık Veri servisleri için çalıştırılabilir TypeScript, CLI ve MCP örnek betikleri ve çalıştırma komutları.">
+  <meta property="og:image" content="https://atacanymc.github.io/izmir-open-data-js/assets/logo.svg">
+  <meta property="og:locale" content="tr_TR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:url" content="https://atacanymc.github.io/izmir-open-data-js/EXAMPLES.html">
+  <meta name="twitter:title" content="Kod Örnekleri — izmir-open-data-js">
+  <meta name="twitter:description" content="İzmir Açık Veri servisleri için çalıştırılabilir TypeScript, CLI ve MCP örnek betikleri ve çalıştırma komutları.">
+  <meta name="twitter:image" content="https://atacanymc.github.io/izmir-open-data-js/assets/logo.svg">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://atacanymc.github.io/izmir-open-data-js/EXAMPLES.html",
+      "url": "https://atacanymc.github.io/izmir-open-data-js/EXAMPLES.html",
+      "name": "Kod Örnekleri — izmir-open-data-js",
+      "description": "İzmir Açık Veri servisleri için çalıştırılabilir TypeScript, CLI ve MCP örnek betikleri ve çalıştırma komutları.",
+      "inLanguage": "tr",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://atacanymc.github.io/izmir-open-data-js/#website",
+        "url": "https://atacanymc.github.io/izmir-open-data-js/",
+        "name": "İzmir Open Data JS"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "https://atacanymc.github.io/izmir-open-data-js/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kod Örnekleri",
+          "item": "https://atacanymc.github.io/izmir-open-data-js/EXAMPLES.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-link" aria-label="İzmir Open Data JS Ana Sayfa">
+        <img src="assets/logo.svg" alt="Logo" class="brand-logo" width="32" height="32">
+        <span>izmir-open-data-js</span>
+        <span class="version-pill">v2.4.0</span><!-- x-release-please-version -->
+      </a>
+
+      <nav class="nav-menu" aria-label="Ana Gezinti">
+        <a href="index.html#playground" class="nav-link">Canlı Demo</a>
+        <a href="index.html#features" class="nav-link">Özellikler</a>
+        <a href="index.html#categories" class="nav-link">Kategoriler</a>
+        <a href="ENDPOINTS.html" class="nav-link " >Uç Noktalar</a>
+        <a href="EXAMPLES.html" class="nav-link active" aria-current="page">Örnekler</a>
+        <a href="CLI.html" class="nav-link " >CLI</a>
+        <a href="MCP.html" class="nav-link " >MCP</a>
+        <a href="specs/index.html" class="nav-link " >Şartnameler</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle Button -->
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Temayı değiştir">
+          <svg class="theme-icon-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="theme-icon-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="https://github.com/AtaCanYmc/izmir-open-data-js" class="btn-github" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <div class="container" style="max-width: 920px;">
+      <nav class="breadcrumb-nav" aria-label="Ekmek kırıntısı">
+        <a href="index.html" class="breadcrumb-link">Ana Sayfa</a>
+        <span>/</span>
+        <span class="text-secondary">Dokümantasyon</span>
+        <span>/</span>
+        <span aria-current="page">Kod Örnekleri</span>
+      </nav>
+
+      <div class="doc-hero-with-illustration">
+        <div class="doc-hero-text">
+          <h1 class="doc-title">Kod Örnekleri</h1>
+          <p class="doc-lead">
+            <code>examples/</code> dizinindeki 15 betik belediye servislerine ve CKAN kataloğuna canlı istek gönderir. Komutları depo kök dizininden çalıştırın.
+          </p>
+        </div>
+        <div class="doc-hero-image-wrap">
+          <img src="assets/illustrations/city_analytics.svg" alt="" class="doc-hero-img" width="220" height="180">
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2>Gereksinimler</h2>
+        <div class="doc-card" style="padding: 1.5rem;">
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.9375rem; color: var(--text-secondary);">
+            <li><strong>Node.js:</strong> 22.12 veya üzeri.</li>
+            <li><strong>Bağımlılıklar:</strong> <code>npm ci</code> ile kurulmuş proje bağımlılıkları.</li>
+            <li><strong>Ağ:</strong> Örneklerin sorguladığı belediye servislerine erişim. Upstream servis erişilemezse örnek hata verir.</li>
+            <li><strong>tsx:</strong> Paket doğrudan <code>tsx</code> bağımlılığı içermez; <code>npx --yes tsx</code> gerektiğinde aracı indirir.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2>Çalıştırma</h2>
+        <div class="doc-code-block">
+          <div class="doc-code-header">
+            <span>bash</span>
+            <button type="button" class="copy-btn" data-copy="npx --yes tsx examples/eczaneler.ts" aria-label="Komutu kopyala">Kopyala</button>
+          </div>
+          <div class="doc-code-content"># Tek alan örneği
+npx --yes tsx examples/eczaneler.ts
+
+# Birden fazla servisi sırayla sorgulama
+npx --yes tsx examples/all.ts
+
+# CLI örneği derlenmiş paketi kullanır
+npm run build
+bash examples/run-cli.sh</div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2>Örnek Dosyaları</h2>
+        <div class="doc-card" style="margin-top: 1rem;">
+          <div class="doc-table-wrapper">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Dosya</th>
+                  <th>Gösterdiği sorgular</th>
+                  <th style="width: 34%;">Komut</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/all.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>all.ts</code> ↗</a></td>
+                  <td>Eczane, ulaşım, su, sağlık, eğitim, kültür, kamu, coğrafya, tarih, Wi-Fi ve afet servislerinden sıralı sorgular.</td>
+                  <td><code>npx --yes tsx examples/all.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/bisim-example.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>bisim-example.ts</code> ↗</a></td>
+                  <td>BİSİM istasyonları, konum ve bisiklet sayıları.</td>
+                  <td><code>npx --yes tsx examples/bisim-example.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/ckan-ve-yeni-moduller.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>ckan-ve-yeni-moduller.ts</code> ↗</a></td>
+                  <td>CKAN araması, akıllı tuvaletler, itfaiye grupları ve İZUM trafik verisi.</td>
+                  <td><code>npx --yes tsx examples/ckan-ve-yeni-moduller.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/cografi.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>cografi.ts</code> ↗</a></td>
+                  <td>Dağ, göl, orman, körfez, meydan ve tarihi yerler.</td>
+                  <td><code>npx --yes tsx examples/cografi.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/diger.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>diger.ts</code> ↗</a></td>
+                  <td>Wi-Fi, muhtarlık, pazar, taksi, afet, hizmet noktaları, huzurevi ve plajlar.</td>
+                  <td><code>npx --yes tsx examples/diger.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/eczaneler.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>eczaneler.ts</code> ↗</a></td>
+                  <td>Nöbetçi eczaneler ve eczane konumları.</td>
+                  <td><code>npx --yes tsx examples/eczaneler.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/egitim.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>egitim.ts</code> ↗</a></td>
+                  <td>Üniversite, okul ve halk eğitim verileri.</td>
+                  <td><code>npx --yes tsx examples/egitim.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/eshot-example.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>eshot-example.ts</code> ↗</a></td>
+                  <td>Yakın durak ve ESHOT hat sorguları.</td>
+                  <td><code>npx --yes tsx examples/eshot-example.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/izsu.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>izsu.ts</code> ↗</a></td>
+                  <td>Baraj, su üretimi ve analizi, kesintiler, şubeler ve vezneler.</td>
+                  <td><code>npx --yes tsx examples/izsu.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/kamu.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>kamu.ts</code> ↗</a></td>
+                  <td>Banka, belediye, PTT, noter, vergi dairesi, itfaiye ve konsolosluk verileri.</td>
+                  <td><code>npx --yes tsx examples/kamu.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/kultur.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>kultur.ts</code> ↗</a></td>
+                  <td>Etkinlik, kütüphane, müze, tiyatro ve sinema sorguları.</td>
+                  <td><code>npx --yes tsx examples/kultur.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/mcp-client.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>mcp-client.ts</code> ↗</a></td>
+                  <td>MCP araçlarıyla CKAN kataloğunda arama, veri seti inceleme ve sınırlı kayıt sorgusu.</td>
+                  <td><code>npx --yes tsx examples/mcp-client.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/run-cli.sh" class="footer-link" target="_blank" rel="noopener noreferrer"><code>run-cli.sh</code> ↗</a></td>
+                  <td>Paketi derleyip iki canlı CLI veri seti sorgusu çalıştırma.</td>
+                  <td><code>bash examples/run-cli.sh</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/saglik.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>saglik.ts</code> ↗</a></td>
+                  <td>Hastane, acil yardım, aile sağlığı, kan merkezi ve veterinerlik verileri.</td>
+                  <td><code>npx --yes tsx examples/saglik.ts</code></td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/AtaCanYmc/izmir-open-data-js/blob/main/examples/ulasim.ts" class="footer-link" target="_blank" rel="noopener noreferrer"><code>ulasim.ts</code> ↗</a></td>
+                  <td>ESHOT, metro, tramvay, İZBAN, vapur, otopark, havaalanı, tren ve otobüs terminali verileri.</td>
+                  <td><code>npx --yes tsx examples/ulasim.ts</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2>Çevrimdışı Doğrulama</h2>
+        <p class="text-secondary">README'deki SDK çağrıları ile CLI ve MCP iş akışları mock yanıtlarla test edilir. Bu testler belediye servislerini çağırmaz.</p>
+        <div class="doc-code-block">
+          <div class="doc-code-header">
+            <span>bash</span>
+            <button type="button" class="copy-btn" data-copy="npx vitest run tests/examples.test.ts tests/cli.test.ts tests/mcp.test.ts" aria-label="Komutu kopyala">Kopyala</button>
+          </div>
+          <div class="doc-code-content">npx vitest run tests/examples.test.ts tests/cli.test.ts tests/mcp.test.ts</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.125rem;">
+            <img src="assets/logo.svg" alt="Logo" width="24" height="24">
+            <span>izmir-open-data-js</span>
+          </div>
+          <p class="footer-brand-desc">
+            İzmir Büyükşehir Belediyesi Açık Veri Portalı için bağımsız, açık kaynaklı TypeScript istemcisi, terminal aracı ve Model Context Protocol sunucusu.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Dokümantasyon</div>
+          <ul class="footer-links">
+            <li><a href="ENDPOINTS.html" class="footer-link">Uç Nokta Listesi</a></li>
+            <li><a href="EXAMPLES.html" class="footer-link">Kod Örnekleri</a></li>
+            <li><a href="CLI.html" class="footer-link">CLI Kılavuzu</a></li>
+            <li><a href="MCP.html" class="footer-link">Model Context Protocol (MCP)</a></li>
+            <li><a href="specs/index.html" class="footer-link">Resmi Şartnameler (Specs)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Topluluk & Dağıtım</div>
+          <ul class="footer-links">
+            <li><a href="https://github.com/AtaCanYmc/izmir-open-data-js" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub Deposu</a></li>
+            <li><a href="https://www.npmjs.com/package/izmir-open-data-js" class="footer-link" target="_blank" rel="noopener noreferrer">npm Paketi</a></li>
+            <li><a href="https://github.com/AtaCanYmc/homebrew-tap" class="footer-link" target="_blank" rel="noopener noreferrer">Homebrew Tap</a></li>
+            <li><a href="https://acikveri.bizizmir.com/" class="footer-link" target="_blank" rel="noopener noreferrer">İzmir Açık Veri Portalı</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>Apache-2.0 Lisansı · Copyright © 2026 Ata Can Yaymacı.</div>
+        <div>İzmir Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan açık kaynak topluluk projesidir.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

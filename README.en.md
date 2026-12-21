@@ -10,7 +10,7 @@ TypeScript and JavaScript client SDK, terminal CLI utility, and Model Context Pr
 [![Pages Deployment](https://github.com/AtaCanYmc/izmir-open-data-js/actions/workflows/pages.yml/badge.svg)](https://github.com/AtaCanYmc/izmir-open-data-js/actions/workflows/pages.yml)
 [![npm version](https://img.shields.io/npm/v/izmir-open-data-js.svg)](https://www.npmjs.com/package/izmir-open-data-js)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Node Version](https://img.shields.io/node/v/izmir-open-data-js.svg)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12-339933.svg)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
 
 [English](README.en.md) | [Türkçe](README.md) | [Live Showcase Site](https://atacanymc.github.io/izmir-open-data-js/)
@@ -19,8 +19,42 @@ TypeScript and JavaScript client SDK, terminal CLI utility, and Model Context Pr
 
 ---
 
+## At a Glance
+
+| Component | Entry point | Scope |
+| --- | --- | --- |
+| Library | `import { IzmirAPI } from "izmir-open-data-js"` | 35 service namespaces, CKAN query builder, cache, retry, timeouts, typed errors, and GeoJSON conversion. |
+| CLI | `izmir-cli` (`izmir` via Homebrew) | `get`, `search`, `inspect`, `datastore`, `stats`, `health`, and `completion` commands with table, JSON, and CSV output. |
+| MCP server | `izmir-mcp` | 7 tools for the CKAN catalog, Datastore queries, nearby stop lookup, and service methods. |
+| Agent skills | `npx skills add AtaCanYmc/izmir-open-data-js` | 5 skills for the SDK, CKAN, GeoJSON, public transit, and MCP operations. |
+
+### Compatibility
+
+| Environment | Requirement and behavior |
+| --- | --- |
+| Node.js | 22.12 or later. CI runs on 22.x and 24.x. `commander` declares 22.12+ and `cheerio` declares 20.18+. |
+| Browser | Works with an ESM-capable bundler. CKAN requests use JSONP by default; set `browserTransport: "fetch"` or `"fetch-first"` to change this. |
+| Module format | ESM only (`"type": "module"`). Type definitions (`.d.ts`) ship with the package. |
+| Authentication | Not required. Municipal servers may apply IP-based rate limits. |
+
+### Documentation
+
+| Document | Contents |
+| --- | --- |
+| [Endpoint Reference](docs/ENDPOINTS.md) | Every method across the 35 namespaces, with descriptions. |
+| [CLI Guide](docs/CLI.md) | Commands, options, output formats, and shell pipeline examples. |
+| [MCP Guide](docs/MCP.md) | Client configurations, tool schemas, and response limits. |
+| [Code Examples](docs/EXAMPLES.md) | Index of the runnable scripts in `examples/`. |
+| [Official Specifications](docs/specs/README.md) | Web service specifications from municipal departments. |
+| [Agent Skills](skills/README.md) | Skill packages for coding agents. |
+| [Roadmap](ROADMAP.md) and [Changelog](CHANGELOG.md) | Release goals and published changes. |
+| [Website](https://atacanymc.github.io/izmir-open-data-js/) | Live playground, endpoint catalog, CLI, and MCP pages. |
+
+---
+
 ## Table of Contents
 
+- [At a Glance](#at-a-glance)
 - [System Architecture](#system-architecture)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
@@ -130,11 +164,11 @@ dataset=$(npx izmir-cli search otopark --format json | jq -r '.results[0].name')
 npx izmir-cli inspect "$dataset" --format json | jq '.resources[] | select(.datastore_active) | {id, format, fields}'
 ```
 
-Use `search` to find a dataset, `inspect` to identify a queryable resource and its fields, then `datastore` to query its records. See [docs/CLI.md](docs/CLI.md) for options and examples.
+Use `search` to find a dataset, `inspect` to identify a queryable resource and its fields, then `datastore` to query its records. `stats` summarizes field distributions and `health` checks municipal service availability. See [docs/CLI.md](docs/CLI.md) for options and examples.
 
 ### 3. Model Context Protocol (MCP) Server
 
-`izmir-open-data-js` includes a Model Context Protocol server (`izmir-mcp`) for municipal data. Use `search_datasets`, `inspect_dataset`, and `query_datastore` to move from the CKAN catalog to records. `list_endpoints` and `call_endpoint` remain available for advanced use.
+`izmir-open-data-js` includes a Model Context Protocol server (`izmir-mcp`) for municipal data. Use `search_datasets`, `inspect_dataset`, and `query_datastore` to move from the CKAN catalog to records. `find_nearby_stops` returns ESHOT stops near a coordinate and `summarize_datastore` summarizes a resource. `list_endpoints` and `call_endpoint` are for advanced use.
 
 Add to `claude_desktop_config.json`:
 
@@ -143,7 +177,7 @@ Add to `claude_desktop_config.json`:
   "mcpServers": {
     "izmir-open-data": {
       "command": "npx",
-      "args": ["-y", "izmir-open-data-js"]
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
     }
   }
 }
@@ -266,14 +300,14 @@ The library organizes municipal services into distinct domain namespaces:
 
 | Domain | Namespace | Scope and Primary Methods |
 | --- | --- | --- |
-| **Public Transit** | `api.eshot`, `api.metro`, `api.tramvay`, `api.izban`, `api.vapur` | Bus lines, stops, timetables, routes, and active vehicle GPS coordinates. |
-| **Micro-mobility** | `api.bisim`, `api.taksi` | BİSİM bike stations, real-time bicycle counts, and taxi stands. |
-| **Healthcare** | `api.eczaneler`, `api.saglik` | On-duty pharmacies, all registered pharmacies, hospitals, and emergency stations. |
-| **Utilities and Civil** | `api.izsu`, `api.otopark`, `api.afetler` | Dam water levels, water production, parking occupancy, and disaster assembly zones. |
-| **City & Hygiene** | `api.tuvalet`, `api.turuncucember`, `api.itfaiye`, `api.izum`, `api.trafik` | Smart public restrooms, Orange Circle hygiene-certified businesses, fire incidents, and İZUM traffic speeds. |
-| **Culture and Education** | `api.kultur`, `api.etkinlikler`, `api.egitim` | Libraries, museums, theaters, public schools, and municipal event calendars. |
-| **Public Administration** | `api.kamu`, `api.cografi`, `api.muhtarliklar` | Notaries, neighborhood administration offices, post offices, lakes, and peaks. |
-| **Open Data CKAN** | `api.ckan`, `client.getCKAN()`, `client.getCKANDump()` | Search 260+ datasets (`searchPackages`), filter datastores (`searchDatastore`), and download dumps. |
+| **Public Transit** | `api.eshot`, `api.metro`, `api.tramvay`, `api.izban`, `api.vapur`, `api.tren`, `api.izmirimkart` | Lines, stops, timetables, live bus positions, stations, terminals, and İzmirimKart top-up points. |
+| **Micro-mobility and Traffic** | `api.bisim`, `api.taksi`, `api.otopark`, `api.trafik`, `api.izum` | BİSİM stations, taxi stands, parking occupancy, traffic cameras, vehicle counts, and İZUM speed data. |
+| **Healthcare** | `api.eczaneler`, `api.saglik` | On-duty and registered pharmacies, hospitals, family health centers, and emergency stations. |
+| **Water, Disaster, and Environment** | `api.izsu`, `api.afetler`, `api.iklim`, `api.itfaiye` | Dam levels, water production, assembly areas, air quality, and fire incidents. |
+| **City Services** | `api.tuvalet`, `api.turuncucember`, `api.pazarlar`, `api.hizmet`, `api.wizmirnet`, `api.muhtarliklar` | Smart restrooms, Orange Circle businesses, district markets and wholesale prices, service points, free Wi-Fi, and neighborhood offices. |
+| **Culture, Education, and Social** | `api.kutuphane`, `api.etkinlikler`, `api.egitim`, `api.tarihi`, `api.sosyal`, `api.spor`, `api.plaj` | Libraries, museums, events, schools, historic sites, social facilities, sports venues, and beaches. |
+| **Public Administration and Geography** | `api.kamu`, `api.cografi`, `api.iztek` | Notaries, post offices, tax offices, squares, lakes, peaks, and suspended İzmirimKart statistics. |
+| **Open Data CKAN** | `api.ckan` | Search 260+ datasets (`searchPackages`), the `query()` builder, `searchDatastore`, and `dumpDatastore`. |
 
 For the complete parameter list and response types, consult [docs/ENDPOINTS.md](docs/ENDPOINTS.md). For official municipality web service specifications, see [Official Specifications (Specs)](docs/specs/README.md).
 

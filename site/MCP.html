@@ -99,6 +99,7 @@
         <a href="index.html#features" class="nav-link">Özellikler</a>
         <a href="index.html#categories" class="nav-link">Kategoriler</a>
         <a href="ENDPOINTS.html" class="nav-link " >Uç Noktalar</a>
+        <a href="EXAMPLES.html" class="nav-link " >Örnekler</a>
         <a href="CLI.html" class="nav-link " >CLI</a>
         <a href="MCP.html" class="nav-link active" aria-current="page">MCP</a>
         <a href="specs/index.html" class="nav-link " >Şartnameler</a>
@@ -154,10 +155,10 @@
         <div class="doc-code-block">
           <div class="doc-code-header">
             <span>bash</span>
-            <button type="button" class="copy-btn" data-copy="npx -y izmir-open-data-js" aria-label="Kopyala">Kopyala</button>
+            <button type="button" class="copy-btn" data-copy="npx -y -p izmir-open-data-js izmir-mcp" aria-label="Kopyala">Kopyala</button>
           </div>
           <div class="doc-code-content"># npx ile anında çalıştırma (Önerilen)
-npx -y izmir-open-data-js
+npx -y -p izmir-open-data-js izmir-mcp
 
 # Global paket kurulu ise:
 izmir-mcp</div>
@@ -179,7 +180,7 @@ izmir-mcp</div>
   "mcpServers": {
     "izmir-open-data": {
       "command": "npx",
-      "args": ["-y", "izmir-open-data-js"]
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
     }
   }
 }' aria-label="Kopyala">Kopyala</button>
@@ -188,7 +189,7 @@ izmir-mcp</div>
   "mcpServers": {
     "izmir-open-data": {
       "command": "npx",
-      "args": ["-y", "izmir-open-data-js"]
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
     }
   }
 }</div>
@@ -206,7 +207,7 @@ izmir-mcp</div>
   "mcpServers": {
     "izmir-api": {
       "command": "npx",
-      "args": ["-y", "izmir-open-data-js"]
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
     }
   }
 }' aria-label="Kopyala">Kopyala</button>
@@ -215,7 +216,7 @@ izmir-mcp</div>
   "mcpServers": {
     "izmir-api": {
       "command": "npx",
-      "args": ["-y", "izmir-open-data-js"]
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
     }
   }
 }</div>
@@ -247,6 +248,16 @@ izmir-mcp</div>
                 <td><code>query_datastore</code></td>
                 <td><code>resource_id</code>, <code>filters</code>, <code>fields</code>, <code>query</code>, <code>sort</code>, <code>limit</code>, <code>offset</code></td>
                 <td>Datastore kayıtları ve CKAN sayfalama metaverisi. Limit varsayılan 20, en fazla 100.</td>
+              </tr>
+              <tr>
+                <td><code>find_nearby_stops</code></td>
+                <td><code>latitude</code>, <code>longitude</code>, <code>limit</code> (1-50, varsayılan 10)</td>
+                <td>Koordinata en yakın ESHOT otobüs durakları, mesafeye göre sıralı.</td>
+              </tr>
+              <tr>
+                <td><code>summarize_datastore</code></td>
+                <td><code>resource_id</code>, <code>group_by</code>, <code>sample_limit</code> (1-1000, varsayılan 500), <code>top_n</code> (1-100, varsayılan 20)</td>
+                <td>Toplam kayıt sayısı, alan şeması ve isteğe bağlı alan değer dağılımı.</td>
               </tr>
               <tr>
                 <td><code>list_endpoints</code> / <code>call_endpoint</code></td>
@@ -309,6 +320,7 @@ query_datastore({
           <div class="footer-heading">Dokümantasyon</div>
           <ul class="footer-links">
             <li><a href="ENDPOINTS.html" class="footer-link">Uç Nokta Listesi</a></li>
+            <li><a href="EXAMPLES.html" class="footer-link">Kod Örnekleri</a></li>
             <li><a href="CLI.html" class="footer-link">CLI Kılavuzu</a></li>
             <li><a href="MCP.html" class="footer-link">Model Context Protocol (MCP)</a></li>
             <li><a href="specs/index.html" class="footer-link">Resmi Şartnameler (Specs)</a></li>

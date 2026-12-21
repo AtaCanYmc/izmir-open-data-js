@@ -1,13 +1,15 @@
 # İzmir Open Data JS (izmir-open-data-js)
 
-> İzmir Büyükşehir Belediyesi Açık Veri Portalı için modern, tip güvenli TypeScript SDK, terminal CLI aracı ve Model Context Protocol (MCP) sunucusu.
+> İzmir Büyükşehir Belediyesi Açık Veri Portalı için TypeScript SDK, terminal CLI aracı (`izmir-cli`) ve Model Context Protocol sunucusu (`izmir-mcp`).
 
 ## Genel Bakış
-- Paket: `izmir-open-data-js` (npm & Homebrew)
+- Paket: `izmir-open-data-js` (npm), `izmir-cli` (Homebrew)
 - Lisans: Apache-2.0
+- Ortam: Node.js 22.12+ ve ESM destekli tarayıcı paketleyicileri. Yalnızca ESM.
 - GitHub: https://github.com/AtaCanYmc/izmir-open-data-js
 - Web Sitesi: https://atacanymc.github.io/izmir-open-data-js/
 - API Uç Noktaları: https://atacanymc.github.io/izmir-open-data-js/ENDPOINTS.html
+- Kod Örnekleri: https://atacanymc.github.io/izmir-open-data-js/EXAMPLES.html
 - CLI Kılavuzu: https://atacanymc.github.io/izmir-open-data-js/CLI.html
 - MCP Sunucusu: https://atacanymc.github.io/izmir-open-data-js/MCP.html
 - Resmi Şartnameler: https://atacanymc.github.io/izmir-open-data-js/specs/index.html
@@ -24,42 +26,47 @@ brew install izmir-cli
 
 ## Temel Kullanım (TypeScript)
 ```typescript
-import { IzmirClient } from "izmir-open-data-js";
+import { IzmirAPI } from "izmir-open-data-js";
 
-const client = new IzmirClient({
-  cache: { ttlMs: 60_000 },
-  retry: { maxAttempts: 3, baseDelayMs: 500 }
-});
-
-// Canlı ESHOT otobüs konumları
-const buses = await client.eshot.getLiveBusLocations("249");
+const api = new IzmirAPI({ cache: true, retry: true, timeoutMs: 8000 });
 
 // Nöbetçi eczaneler
-const pharmacies = await client.health.getOnDutyPharmacies();
+const eczaneler = await api.eczaneler.getNobetciList();
 
-// BİSİM bisiklet istasyonları
-const bisim = await client.transport.getBisimStations();
+// ESHOT hatları
+const hatlar = await api.eshot.getHatlar();
 
-// CKAN Veri Seti Arama
-const datasets = await client.ckan.searchDatasets({ q: "ulaşım" });
+// BİSİM istasyonları
+const bisim = await api.bisim.getIstasyonList();
+
+// CKAN katalog araması ve Datastore sorgusu
+const paketler = await api.ckan.listPackages();
+const sonuc = await api.ckan.query("<resource_id>").where("ILCE", "KONAK").page(1, 20).execute();
 ```
 
+`IzmirAPI` 35 ad alanı sunar: `afetler`, `bisim`, `ckan`, `cografi`, `eczaneler`, `egitim`, `eshot`, `etkinlikler`, `hizmet`, `iklim`, `itfaiye`, `izban`, `izmirimkart`, `izsu`, `iztek`, `izum`, `kamu`, `kutuphane`, `metro`, `muhtarliklar`, `otopark`, `pazarlar`, `plaj`, `saglik`, `sosyal`, `spor`, `taksi`, `tarihi`, `trafik`, `tramvay`, `tren`, `turuncucember`, `tuvalet`, `vapur`, `wizmirnet`.
+
 ## CLI Komutları
-- `izmir eshot buses <hatKodu>`: Hat üzerindeki canlı otobüsler
-- `izmir health pharmacies`: Güncel nöbetçi eczaneler
-- `izmir transport bisim`: Canlı bisiklet istasyonu dolulukları
-- `izmir ckan search <query>`: CKAN açık veri katalog araması
+- `izmir-cli get <dataset_id>`: Veri setini tablo, JSON veya CSV olarak gösterir.
+- `izmir-cli search <query>`: CKAN kataloğunda arama yapar.
+- `izmir-cli inspect <dataset>`: Veri setinin kaynaklarını ve sorgulanabilir alanlarını gösterir.
+- `izmir-cli datastore <resource_id>`: Datastore kayıtlarını filtreler, sıralar ve sayfalar.
+- `izmir-cli stats <resource_id>`: Kayıt sayısını ve alan değer dağılımını özetler.
+- `izmir-cli health`: Belediye servislerinin erişilebilirliğini ve şema kaymasını kontrol eder.
+- `izmir-cli completion <bash|zsh|fish>`: Kabuk tamamlama betiği üretir.
+
+Tüm komutlar `--format json` ile tam sonucu stdout'a yazar. Homebrew kurulumu `izmir` kısa adını da ekler.
 
 ## Model Context Protocol (MCP)
-LLM ajanları (Claude Desktop, Cursor, vb.) için MCP sunucusu:
+LLM istemcileri (Claude Desktop, Cursor ve diğerleri) için stdio sunucusu:
 ```json
 {
   "mcpServers": {
     "izmir-open-data": {
       "command": "npx",
-      "args": ["-y", "izmir-open-data-js@latest", "--mcp"]
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
     }
   }
 }
 ```
-Sağlanan araçlar: `get_live_bus_locations`, `get_on_duty_pharmacies`, `get_bisim_stations`, `get_dam_occupancy`, `search_ckan_datasets`, `query_ckan_datastore`.
+Sağlanan araçlar: `search_datasets`, `inspect_dataset`, `query_datastore`, `find_nearby_stops`, `summarize_datastore`, `list_endpoints`, `call_endpoint`. Yanıtlar 64 KiB ile sınırlıdır; sınır aşılırsa `RESPONSE_TOO_LARGE` hatası döner.
