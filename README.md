@@ -10,7 +10,7 @@
 [![Pages Deployment](https://github.com/AtaCanYmc/izmir-open-data-js/actions/workflows/pages.yml/badge.svg)](https://github.com/AtaCanYmc/izmir-open-data-js/actions/workflows/pages.yml)
 [![npm version](https://img.shields.io/npm/v/izmir-open-data-js.svg)](https://www.npmjs.com/package/izmir-open-data-js)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Node Version](https://img.shields.io/node/v/izmir-open-data-js.svg)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12-339933.svg)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
 
 [Türkçe](README.md) | [English](README.en.md) | [Canlı Tanıtım Ekranı](https://atacanymc.github.io/izmir-open-data-js/)
@@ -19,8 +19,42 @@
 
 ---
 
+## Bir Bakışta
+
+| Bileşen | Giriş noktası | Kapsam |
+| --- | --- | --- |
+| Kütüphane | `import { IzmirAPI } from "izmir-open-data-js"` | 35 servis ad alanı, CKAN sorgu oluşturucu, önbellek, retry, zaman aşımı, tip güvenli hatalar ve GeoJSON dönüştürücü. |
+| CLI | `izmir-cli` (Homebrew ile `izmir`) | `get`, `search`, `inspect`, `datastore`, `stats`, `health` ve `completion` komutları; tablo, JSON ve CSV çıktısı. |
+| MCP sunucusu | `izmir-mcp` | CKAN kataloğu, Datastore sorguları, yakın durak araması ve servis metotları için 7 araç. |
+| Ajan skilleri | `npx skills add AtaCanYmc/izmir-open-data-js` | SDK, CKAN, GeoJSON, toplu ulaşım ve MCP işletimi için 5 skill. |
+
+### Uyumluluk
+
+| Ortam | Gereksinim ve davranış |
+| --- | --- |
+| Node.js | 22.12 veya üzeri. CI, 22.x ve 24.x sürümlerinde çalışır. `commander` 22.12+, `cheerio` 20.18+ bildirir. |
+| Tarayıcı | ESM destekli paketleyici ile çalışır. CKAN istekleri varsayılan olarak JSONP kullanır; `browserTransport: "fetch"` veya `"fetch-first"` ile değiştirilebilir. |
+| Modül biçimi | Yalnızca ESM (`"type": "module"`). Tip tanımları (`.d.ts`) pakete dahildir. |
+| Kimlik doğrulama | Gerekmez. Belediye sunucuları IP bazlı hız sınırı uygulayabilir. |
+
+### Dokümantasyon
+
+| Belge | İçerik |
+| --- | --- |
+| [Uç Nokta Referansı](docs/ENDPOINTS.md) | 35 ad alanındaki tüm metotlar ve açıklamaları. |
+| [CLI Kılavuzu](docs/CLI.md) | Komutlar, seçenekler, çıktı biçimleri ve kabuk betiği örnekleri. |
+| [MCP Kılavuzu](docs/MCP.md) | İstemci yapılandırmaları, araç şemaları ve yanıt sınırları. |
+| [Kod Örnekleri](docs/EXAMPLES.md) | `examples/` dizinindeki çalıştırılabilir betiklerin dizini. |
+| [Resmi Şartnameler](docs/specs/README.md) | Belediye birimlerinin web servis şartnameleri. |
+| [Ajan Skilleri](skills/README.md) | Kodlama ajanları için skill paketleri. |
+| [Yol Haritası](ROADMAP.md) ve [Değişiklik Günlüğü](CHANGELOG.md) | Sürüm hedefleri ve yayımlanan değişiklikler. |
+| [Web sitesi](https://atacanymc.github.io/izmir-open-data-js/) | Canlı deneme alanı, uç nokta kataloğu, CLI ve MCP sayfaları. |
+
+---
+
 ## İçindekiler
 
+- [Bir Bakışta](#bir-bakışta)
 - [Sistem Mimarisi](#sistem-mimarisi)
 - [Kurulum](#kurulum)
 - [Hızlı Başlangıç](#hızlı-başlangıç)
@@ -130,11 +164,11 @@ dataset=$(npx izmir-cli search otopark --format json | jq -r '.results[0].name')
 npx izmir-cli inspect "$dataset" --format json | jq '.resources[] | select(.datastore_active) | {id, format, fields}'
 ```
 
-Veri setini `search` ile bulup `inspect` ile sorgulanabilir kaynak ve alanlarını belirleyin, ardından kayıtları `datastore` ile sorgulayın. Seçenekler ve örnekler için [CLI Dokümantasyonu](docs/CLI.md) sayfasına bakın.
+Veri setini `search` ile bulup `inspect` ile sorgulanabilir kaynak ve alanlarını belirleyin, ardından kayıtları `datastore` ile sorgulayın. `stats` alan dağılımını özetler, `health` belediye servislerinin erişilebilirliğini kontrol eder. Seçenekler ve örnekler için [CLI Dokümantasyonu](docs/CLI.md) sayfasına bakın.
 
 ### 3. Model Context Protocol (MCP) Sunucusu
 
-`izmir-open-data-js`, Claude Desktop veya Cursor gibi MCP istemcilerine belediye verilerini sunar. Sunucu `search_datasets`, `inspect_dataset` ve `query_datastore` araçlarıyla CKAN kataloğundan kayıtlara giden akışı sağlar. `list_endpoints` ve `call_endpoint` gelişmiş kullanım için kullanılabilir.
+`izmir-open-data-js`, Claude Desktop veya Cursor gibi MCP istemcilerine belediye verilerini sunar. Sunucu `search_datasets`, `inspect_dataset` ve `query_datastore` araçlarıyla CKAN kataloğundan kayıtlara giden akışı sağlar. `find_nearby_stops` koordinata yakın ESHOT duraklarını, `summarize_datastore` kaynak özetini döndürür. `list_endpoints` ve `call_endpoint` gelişmiş kullanım içindir.
 
 `claude_desktop_config.json` dosyasına ekleyin:
 
@@ -143,7 +177,7 @@ Veri setini `search` ile bulup `inspect` ile sorgulanabilir kaynak ve alanların
   "mcpServers": {
     "izmir-open-data": {
       "command": "npx",
-      "args": ["-y", "izmir-open-data-js"]
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
     }
   }
 }
@@ -266,14 +300,14 @@ Kütüphane, İzmir Açık Veri Portalı üzerindeki servisleri modüler ad alan
 
 | Modül | Ad Alanı | Kapsam ve Temel Metotlar |
 | --- | --- | --- |
-| **Toplu Ulaşım** | `api.eshot`, `api.metro`, `api.tramvay`, `api.izban`, `api.vapur` | Hatlar, duraklar, hareket saatleri, güzergahlar ve canlı otobüs konumları. |
-| **Mikro Hareketlilik** | `api.bisim`, `api.taksi` | BİSİM akıllı bisiklet istasyonları, bisiklet dolulukları ve taksi durakları. |
-| **Sağlık & Eczane** | `api.eczaneler`, `api.saglik` | Nöbetçi eczaneler, tüm eczaneler, hastaneler ve acil yardım istasyonları. |
-| **Su & Altyapı** | `api.izsu`, `api.otopark`, `api.afetler` | Baraj doluluk oranları, su üretimi, otopark dolulukları ve toplanma alanları. |
-| **Kent & Hijyen** | `api.tuvalet`, `api.turuncucember`, `api.itfaiye`, `api.izum`, `api.trafik` | Akıllı tuvaletler, Turuncu Çember sertifikalı işletmeler, itfaiye acil müdahaleleri, İZUM hız verileri. |
-| **Kültür & Sosyal** | `api.kultur`, `api.etkinlikler`, `api.egitim` | Kütüphaneler, müzeler, sinemalar, okullar ve belediye etkinlik takvimi. |
-| **Kamu & Coğrafya** | `api.kamu`, `api.cografi`, `api.muhtarliklar` | Noterler, muhtarlıklar, PTT, göller, dağlar ve kıyı şeridi bilgileri. |
-| **Açık Veri CKAN** | `api.ckan`, `client.getCKAN()`, `client.getCKANDump()` | 260+ veri setinde arama (`packageSearch`), filtreleme, `searchDatastore` ve dump indirme. |
+| **Toplu Ulaşım** | `api.eshot`, `api.metro`, `api.tramvay`, `api.izban`, `api.vapur`, `api.tren`, `api.izmirimkart` | Hatlar, duraklar, hareket saatleri, canlı otobüs konumları, garlar, terminaller ve İzmirimKart dolum noktaları. |
+| **Mikro Hareketlilik ve Trafik** | `api.bisim`, `api.taksi`, `api.otopark`, `api.trafik`, `api.izum` | BİSİM istasyonları, taksi durakları, otopark doluluğu, trafik kameraları, araç sayımları ve İZUM hız verileri. |
+| **Sağlık** | `api.eczaneler`, `api.saglik` | Nöbetçi ve tüm eczaneler, hastaneler, aile sağlığı merkezleri ve acil yardım istasyonları. |
+| **Su, Afet ve Çevre** | `api.izsu`, `api.afetler`, `api.iklim`, `api.itfaiye` | Baraj doluluğu, su üretimi, toplanma alanları, hava kalitesi ve itfaiye müdahaleleri. |
+| **Kent Hizmetleri** | `api.tuvalet`, `api.turuncucember`, `api.pazarlar`, `api.hizmet`, `api.wizmirnet`, `api.muhtarliklar` | Akıllı tuvaletler, Turuncu Çember işletmeleri, semt pazarları ve hal fiyatları, hizmet noktaları, ücretsiz Wi-Fi ve muhtarlıklar. |
+| **Kültür, Eğitim ve Sosyal** | `api.kutuphane`, `api.etkinlikler`, `api.egitim`, `api.tarihi`, `api.sosyal`, `api.spor`, `api.plaj` | Kütüphaneler, müzeler, etkinlikler, okullar, tarihi yapılar, sosyal tesisler, spor alanları ve plajlar. |
+| **Kamu ve Coğrafya** | `api.kamu`, `api.cografi`, `api.iztek` | Noterler, PTT, vergi daireleri, meydanlar, göller, dağlar ve Askıda İzmirim Kart istatistikleri. |
+| **Açık Veri CKAN** | `api.ckan` | 260+ veri setinde arama (`searchPackages`), `query()` sorgu oluşturucu, `searchDatastore` ve `dumpDatastore`. |
 
 Uç noktaların tam parametre listesi için [Uç Nokta Referansı](docs/ENDPOINTS.md), belediye birimlerinin resmi şartnameleri için [Resmi Şartnameler (Specs)](docs/specs/README.md) sayfasına bakabilirsiniz.
 
@@ -378,7 +412,7 @@ Evet. Kütüphane evrensel modül yapısına (`ESM`) sahiptir. Node.js ortamınd
 Hayır. İzmir Büyükşehir Belediyesi Açık Veri Portalı uç noktaları halka açık olarak sunulmaktadır. Çoğu uç nokta kimlik doğrulama gerektirmez. Ancak aşırı istek durumunda belediye sunucuları IP bazlı hız kısıtlaması (rate limiting) uygulayabilir.
 
 ### MCP sunucusu internet erişimi olmadan çalışır mı?
-`izmir-mcp` yerel bir `stdio` sürecidir. Ancak asistanın talep ettiği verileri getirmek için belediyenin açık veri sunucularına giden giden HTTPS bağlantısına ihtiyaç duyar.
+`izmir-mcp` yerel bir `stdio` sürecidir. Ancak asistanın talep ettiği verileri getirmek için belediyenin açık veri sunucularına giden HTTPS bağlantısına ihtiyaç duyar.
 
 ---
 

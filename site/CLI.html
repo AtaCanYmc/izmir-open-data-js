@@ -99,6 +99,7 @@
         <a href="index.html#features" class="nav-link">Özellikler</a>
         <a href="index.html#categories" class="nav-link">Kategoriler</a>
         <a href="ENDPOINTS.html" class="nav-link " >Uç Noktalar</a>
+        <a href="EXAMPLES.html" class="nav-link " >Örnekler</a>
         <a href="CLI.html" class="nav-link active" aria-current="page">CLI</a>
         <a href="MCP.html" class="nav-link " >MCP</a>
         <a href="specs/index.html" class="nav-link " >Şartnameler</a>
@@ -196,23 +197,38 @@ npx izmir-cli get cbs/bisimistasyon</div>
               <tbody>
                 <tr>
                   <td><code class="method-chip">get</code></td>
-                  <td><code>&lt;dataset_id&gt; [--format table|json]</code></td>
-                  <td>Veri setini çeker ve tablo veya JSON olarak gösterir.</td>
+                  <td><code>&lt;dataset_id&gt; [--format table|json|csv]</code></td>
+                  <td>Veri setini çeker ve tablo, JSON veya CSV olarak gösterir.</td>
                 </tr>
                 <tr>
                   <td><code class="method-chip">search</code></td>
-                  <td><code>&lt;query&gt; [-l limit] [--offset number] [--format table|json]</code></td>
-                  <td>CKAN kataloğunda arama yapar.</td>
+                  <td><code>&lt;query&gt; [-l limit] [--offset number] [--fq expr] [--organization slug] [--tag tag] [--sort expr] [--format table|json|csv]</code></td>
+                  <td>CKAN kataloğunda arama, katalog filtreleme ve sıralama yapar.</td>
                 </tr>
                 <tr>
                   <td><code class="method-chip">inspect</code></td>
-                  <td><code>&lt;dataset&gt; [--format table|json]</code></td>
+                  <td><code>&lt;dataset&gt; [--format table|json|csv]</code></td>
                   <td>Veri seti açıklamasını, kaynaklarını, biçimlerini, kimliklerini ve sorgulanabilir kaynakların alanlarını gösterir.</td>
                 </tr>
                 <tr>
                   <td><code class="method-chip">datastore</code></td>
-                  <td><code>&lt;resource_id&gt; [-l limit] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--offset number] [--format table|json]</code></td>
+                  <td><code>&lt;resource_id&gt; [-l limit] [-q query] [--filter field=value] [--fields field,...] [--sort field] [--offset number] [--format table|json|csv]</code></td>
                   <td>CKAN Datastore kayıtlarını arar, filtreler, sıralar ve sayfalar. <code>--filter</code> tekrarlanabilir.</td>
+                </tr>
+                <tr>
+                  <td><code class="method-chip">stats</code></td>
+                  <td><code>&lt;resource_id&gt; [--by field] [-l limit] [--format table|json|csv]</code></td>
+                  <td>Datastore kayıt sayısını, alan listesini ve isteğe bağlı alan değer dağılımını özetler.</td>
+                </tr>
+                <tr>
+                  <td><code class="method-chip">health</code></td>
+                  <td><code>[--format table|json|csv|ndjson] [--timeout ms]</code></td>
+                  <td>Belediye OpenAPI ve CKAN servislerinin erişilebilirliğini, yanıt süresini ve şema kaymasını kontrol eder.</td>
+                </tr>
+                <tr>
+                  <td><code class="method-chip">completion</code></td>
+                  <td><code>&lt;bash|zsh|fish&gt;</code></td>
+                  <td>İlgili kabuk için otomatik tamamlama betiği üretir.</td>
                 </tr>
               </tbody>
             </table>
@@ -413,6 +429,7 @@ npx izmir-cli datastore d87de3c1-9bc0-4a8c-842a-90cd2a30d03a \
           <div class="footer-heading">Dokümantasyon</div>
           <ul class="footer-links">
             <li><a href="ENDPOINTS.html" class="footer-link">Uç Nokta Listesi</a></li>
+            <li><a href="EXAMPLES.html" class="footer-link">Kod Örnekleri</a></li>
             <li><a href="CLI.html" class="footer-link">CLI Kılavuzu</a></li>
             <li><a href="MCP.html" class="footer-link">Model Context Protocol (MCP)</a></li>
             <li><a href="specs/index.html" class="footer-link">Resmi Şartnameler (Specs)</a></li>

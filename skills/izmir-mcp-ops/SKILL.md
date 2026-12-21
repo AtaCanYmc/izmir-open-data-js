@@ -19,7 +19,7 @@ Add the stdio server to Claude Desktop, Cursor, or Antigravity MCP configuration
   "mcpServers": {
     "izmir-open-data": {
       "command": "npx",
-      "args": ["-y", "izmir-open-data-js"]
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
     }
   }
 }

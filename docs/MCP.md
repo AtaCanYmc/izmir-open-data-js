@@ -15,7 +15,7 @@ MCP sunucusu standart girdi ve çıktı (`stdio`) üzerinden çalışır:
 izmir-mcp
 
 # npx üzerinden çalıştırma:
-npx -y izmir-open-data-js
+npx -y -p izmir-open-data-js izmir-mcp
 ```
 
 MCP el sıkışma yanıtındaki sunucu sürümü, `package.json` içindeki paket sürümünden alınır.
@@ -33,7 +33,7 @@ MCP el sıkışma yanıtındaki sunucu sürümü, `package.json` içindeki paket
   "mcpServers": {
     "izmir-open-data": {
       "command": "npx",
-      "args": ["-y", "izmir-open-data-js"]
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
     }
   }
 }
