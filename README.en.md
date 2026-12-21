@@ -48,6 +48,7 @@ TypeScript and JavaScript client SDK, terminal CLI utility, and Model Context Pr
 | [Official Specifications](docs/specs/README.md) | Web service specifications from municipal departments. |
 | [Agent Skills](skills/README.md) | Skill packages for coding agents. |
 | [Roadmap](ROADMAP.md) and [Changelog](CHANGELOG.md) | Release goals and published changes. |
+| [Wiki](https://github.com/AtaCanYmc/izmir-open-data-js/wiki) | Guides for installation, the CKAN workflow, CLI recipes, MCP setup, and troubleshooting (Turkish). |
 | [Website](https://atacanymc.github.io/izmir-open-data-js/) | Live playground, endpoint catalog, CLI, and MCP pages. |
 
 ---

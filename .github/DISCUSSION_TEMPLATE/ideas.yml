@@ -1,0 +1,33 @@
+title: "[Fikir] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Yeni uç nokta, veri seti veya özellik önerileri. Kesinleşmiş ve uygulanabilir istekler için [feature request](https://github.com/AtaCanYmc/izmir-open-data-js/issues/new/choose) açabilirsiniz.
+        Propose new endpoints, datasets, or features.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Öneri türü / Kind
+      options:
+        - Yeni uç nokta veya veri seti / New endpoint or dataset
+        - SDK özelliği / SDK feature
+        - CLI özelliği / CLI feature
+        - MCP aracı / MCP tool
+        - Dokümantasyon / Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Kullanım senaryosu / Use case
+      description: Bu öneri hangi sorunu çözer? / What problem does it solve?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Veri kaynağı / Data source
+      description: İlgili belediye servisi veya CKAN veri seti adresi. / Upstream service or CKAN dataset URL.
+      placeholder: "https://acikveri.bizizmir.com/dataset/..."

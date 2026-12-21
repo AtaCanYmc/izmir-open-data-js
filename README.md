@@ -48,6 +48,7 @@
 | [Resmi Şartnameler](docs/specs/README.md) | Belediye birimlerinin web servis şartnameleri. |
 | [Ajan Skilleri](skills/README.md) | Kodlama ajanları için skill paketleri. |
 | [Yol Haritası](ROADMAP.md) ve [Değişiklik Günlüğü](CHANGELOG.md) | Sürüm hedefleri ve yayımlanan değişiklikler. |
+| [Wiki](https://github.com/AtaCanYmc/izmir-open-data-js/wiki) | Kurulum, CKAN iş akışı, CLI tarifleri, MCP kurulumu ve sorun giderme kılavuzları. |
 | [Web sitesi](https://atacanymc.github.io/izmir-open-data-js/) | Canlı deneme alanı, uç nokta kataloğu, CLI ve MCP sayfaları. |
 
 ---
