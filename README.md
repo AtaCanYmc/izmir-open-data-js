@@ -10,7 +10,7 @@
 [![Pages Deployment](https://github.com/AtaCanYmc/izmir-open-data-js/actions/workflows/pages.yml/badge.svg)](https://github.com/AtaCanYmc/izmir-open-data-js/actions/workflows/pages.yml)
 [![npm version](https://img.shields.io/npm/v/izmir-open-data-js.svg)](https://www.npmjs.com/package/izmir-open-data-js)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12-339933.svg)](https://nodejs.org)
+[![Node Version](https://img.shields.io/node/v/izmir-open-data-js.svg)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
 
 [Türkçe](README.md) | [English](README.en.md) | [Canlı Tanıtım Ekranı](https://atacanymc.github.io/izmir-open-data-js/)
@@ -32,7 +32,7 @@
 
 | Ortam | Gereksinim ve davranış |
 | --- | --- |
-| Node.js | 22.12 veya üzeri. CI, 22.x ve 24.x sürümlerinde çalışır. `commander` 22.12+, `cheerio` 20.18+ bildirir. |
+| Node.js | 22.12 veya üzeri. CI, 22.x ve 24.x sürümlerinde çalışır. `package.json` `engines.node` alanı `>=22.12.0` değerini belirtir. |
 | Tarayıcı | ESM destekli paketleyici ile çalışır. CKAN istekleri varsayılan olarak JSONP kullanır; `browserTransport: "fetch"` veya `"fetch-first"` ile değiştirilebilir. |
 | Modül biçimi | Yalnızca ESM (`"type": "module"`). Tip tanımları (`.d.ts`) pakete dahildir. |
 | Kimlik doğrulama | Gerekmez. Belediye sunucuları IP bazlı hız sınırı uygulayabilir. |
