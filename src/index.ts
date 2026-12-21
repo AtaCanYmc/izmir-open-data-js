@@ -147,6 +147,7 @@ export {
     IzmirLogger,
     IzmirRequestContext,
     IzmirResponseContext,
+    OpenDataParams,
     RequestOptions,
 } from "./client.js";
 export * from "./common/cache/memoryCache.js";

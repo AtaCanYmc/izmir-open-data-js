@@ -36,7 +36,7 @@ export function spor(client: IzmirClient) {
         /**
          * Hipodrom konum bilgilerini içeren web servisi.
          * Kaynak: https://openapi.izmir.bel.tr/api/ibb/cbs/hipodrom
-         * @deprecated API'de henüz aktif değil
+         * @deprecated Servis HTTP 404 döndürüyor ve güncel katalogda karşılığı yok.
          */
         getHipodromList() {
             return client.get<OnemliYerWrapper<SporTesisi>>("ibb/cbs/hipodrom");
@@ -45,7 +45,7 @@ export function spor(client: IzmirClient) {
         /**
          * Spor salonları ve sahaları konum bilgilerini içeren web servisi.
          * Kaynak: https://openapi.izmir.bel.tr/api/ibb/cbs/sporsalonlari
-         * @deprecated API'de henüz aktif değil
+         * @deprecated Servis HTTP 404 döndürüyor ve güncel katalogda karşılığı yok.
          */
         getSporSalonlariList() {
             return client.get<OnemliYerWrapper<SporTesisi>>("ibb/cbs/sporsalonlari");
@@ -54,7 +54,7 @@ export function spor(client: IzmirClient) {
         /**
          * Stadyumlar konum bilgilerini içeren web servisi.
          * Kaynak: https://openapi.izmir.bel.tr/api/ibb/cbs/stadyumlar
-         * @deprecated API'de henüz aktif değil
+         * @deprecated Servis HTTP 404 döndürüyor ve güncel katalogda karşılığı yok.
          */
         getStadyumlarList() {
             return client.get<OnemliYerWrapper<SporTesisi>>("ibb/cbs/stadyumlar");

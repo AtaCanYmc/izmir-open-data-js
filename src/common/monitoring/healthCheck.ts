@@ -114,13 +114,9 @@ export const DEFAULT_HEALTH_PROBES: HealthProbe[] = [
         expectedFields: ["Adi", "Telefon", "Adres", "Bolge", "LokasyonX", "LokasyonY"],
     },
     {
-        name: "bisim.getIstasyonList",
-        run: (api) => api.bisim.getIstasyonList(),
-    },
-    {
-        name: "izsu.getBarajDolulukOranlari",
-        run: (api) => api.izsu.getBarajDolulukOranlari(),
-        expectedFields: ["BarajKuyuAdi", "DolulukOrani", "DurumTarihi"],
+        name: "izsu.getBarajSuDurumu",
+        run: async (api) => (await api.izsu.getBarajSuDurumu()).data,
+        expectedFields: ["date", "waterStatus", "occupancyRate", "waterLevel", "damWellFacility"],
     },
     {
         name: "ckan.listPackages",

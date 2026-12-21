@@ -120,9 +120,9 @@ console.log(`Active duty pharmacies: ${pharmacies.length}`);
 const busLines = await api.eshot.getHatlar();
 console.log(`Total bus lines: ${busLines.length}`);
 
-// Query smart bike station availability
-const bisim = await api.bisim.getIstasyonList();
-console.log("BİSİM status:", bisim);
+// Query dam occupancy rates
+const dams = await api.izsu.getBarajSuDurumu();
+console.log("Dam status:", dams.data);
 ```
 
 ### 2. Terminal CLI Utility
@@ -148,8 +148,8 @@ izmir get nobetcieczaneler
 # or
 npx izmir-cli get nobetcieczaneler
 
-# Query smart bike station statuses
-izmir get cbs/bisimistasyon
+# Query library locations
+izmir get cbs/kutuphaneler
 
 # Query hospital locations and contact details
 izmir get cbs/hastaneler
@@ -321,9 +321,6 @@ The repository includes TypeScript examples that make live requests to municipal
 ```bash
 # ESHOT bus line and stop queries
 npx --yes tsx examples/eshot-example.ts
-
-# BİSİM smart bike station queries
-npx --yes tsx examples/bisim-example.ts
 
 # İZSU dam water levels and production metrics
 npx --yes tsx examples/izsu.ts

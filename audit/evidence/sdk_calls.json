@@ -1,0 +1,1387 @@
+[
+  {
+    "method": "eczaneler.getNobetciList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/nobetcieczaneler"
+    ],
+    "err": null
+  },
+  {
+    "method": "eczaneler.getList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/eczaneler"
+    ],
+    "err": null
+  },
+  {
+    "method": "muhtarliklar.getList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/muhtarliklar"
+    ],
+    "err": null
+  },
+  {
+    "method": "wizmirnet.getList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/wizmirnetnoktalari"
+    ],
+    "err": null
+  },
+  {
+    "method": "izsu.getSuUretimiDagilimi",
+    "arity": 1,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izsu/suuretiminindagilimi/ARG0"
+    ],
+    "err": null
+  },
+  {
+    "method": "izsu.getGunlukSuUretimi",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izsu/gunluksuuretimi"
+    ],
+    "err": null
+  },
+  {
+    "method": "izsu.getBarajDolulukOranlari",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izsu/barajdurum"
+    ],
+    "err": null
+  },
+  {
+    "method": "izsu.getHaftalikSuAnalizi",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izsu/haftaliksuanalizleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "izsu.getCevreIlceSuAnalizi",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izsu/cevreilcesuanalizleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "izsu.getBarajSuKaliteRaporlari",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izsu/barajsukaliteraporlari"
+    ],
+    "err": null
+  },
+  {
+    "method": "izsu.getArizaKaynakliKesintiList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izsu/arizakaynaklisukesintileri"
+    ],
+    "err": null
+  },
+  {
+    "method": "izsu.getBarajVeKuyuList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izsu/barajvekuyular"
+    ],
+    "err": null
+  },
+  {
+    "method": "izsu.getIzsuSubeList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izsu/subeler"
+    ],
+    "err": null
+  },
+  {
+    "method": "izsu.getIzsuVezneList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izsu/vezneler"
+    ],
+    "err": null
+  },
+  {
+    "method": "afetler.getAcilDurumToplanmaAlanlari",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/afetaciltoplanmaalani"
+    ],
+    "err": null
+  },
+  {
+    "method": "pazarlar.getList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/pazaryerleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "pazarlar.getBalikHalFiyatlari",
+    "arity": 1,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/halfiyatlari/balik/2026-12-20"
+    ],
+    "err": null
+  },
+  {
+    "method": "pazarlar.getSebzeMeyveHalFiyatlari",
+    "arity": 1,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/halfiyatlari/sebzemeyve/2026-12-20"
+    ],
+    "err": null
+  },
+  {
+    "method": "taksi.getDurakList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/taksiduraklari"
+    ],
+    "err": null
+  },
+  {
+    "method": "etkinlikler.getList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/kultursanat/etkinlikler"
+    ],
+    "err": null
+  },
+  {
+    "method": "etkinlikler.getEtkinlikById",
+    "arity": 1,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/kultursanat/etkinlik/ARG0"
+    ],
+    "err": null
+  },
+  {
+    "method": "iklim.getGununHavaKalitesi",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cevre/havadegerleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "iklim.getGunlukHavaKalitesiOlcumleri",
+    "arity": 1,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cevre/havadegerleri/2026-12-20"
+    ],
+    "err": null
+  },
+  {
+    "method": "iklim.getHavaKalitesiIstasyonlari",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/dataset/3712094a-ded4-40cf-ac94-2102eeb73cbc/resource/7b0edbda-350a-4240-b2c5-a4deb1b4bdfc/download/hava-kalitesi-olcum-istasyonlari.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "eshot.getHatlar",
+    "arity": 0,
+    "urls": [
+      "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-hatlari.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "eshot.getHareketSaatleri",
+    "arity": 0,
+    "urls": [
+      "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-hareketsaatleri.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "eshot.getDuraklar",
+    "arity": 0,
+    "urls": [
+      "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-duraklari.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "eshot.getHatGuzergahlari",
+    "arity": 0,
+    "urls": [
+      "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-hat-guzergahlari.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "eshot.getBaglantiTipleri",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/dataset/f0964595-53e0-4b94-bf11-9423f8bb595e/resource/c228da75-adfd-422a-a480-2a4c7ffa7586/download/eshot-otobus-baglanti-tipleri.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "eshot.getBaglantiHatlari",
+    "arity": 0,
+    "urls": [
+      "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-baglantili-hatlar.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "eshot.getYakinDurakList",
+    "arity": 2,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/noktayayakinduraklar?x=ARG1&y=ARG0&inCoordSys=EPSG:4326&outCoordSys=EPSG:4326"
+    ],
+    "err": null
+  },
+  {
+    "method": "eshot.getDuragaYaklasanOtobusList",
+    "arity": 1,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/iztek/duragayaklasanotobusler/ARG0"
+    ],
+    "err": null
+  },
+  {
+    "method": "eshot.getHattinYaklasanOtobusleri",
+    "arity": 2,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/iztek/hattinyaklasanotobusleri/ARG0/ARG1"
+    ],
+    "err": null
+  },
+  {
+    "method": "eshot.getHatOtobusKonumlari",
+    "arity": 1,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/iztek/hatotobuskonumlari/ARG0"
+    ],
+    "err": null
+  },
+  {
+    "method": "eshot.scrapEshotSiraliDurakListesi",
+    "arity": 3,
+    "urls": [
+      "https://www.eshot.gov.tr/tr/UlasimSaatleri/ARG0/288"
+    ],
+    "err": null
+  },
+  {
+    "method": "bisim.getIstasyonList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izulas/bisim/istasyonlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "tramvay.getHatList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/tramvay/hatlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "tramvay.getSeferList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/tramvay/sefer"
+    ],
+    "err": null
+  },
+  {
+    "method": "tramvay.getIstasyonList",
+    "arity": 1,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/tramvay/istasyonlar/ARG0"
+    ],
+    "err": null
+  },
+  {
+    "method": "tramvay.getSeferSiklikList",
+    "arity": 1,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/tramvay/seferler/ARG0"
+    ],
+    "err": null
+  },
+  {
+    "method": "tramvay.getPlanlananiSeferSayilari",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/dataset/ace45290-413e-4786-82e4-d23fd56591b1/resource/2fc4d0cf-9628-43b7-95d3-df5742a95f02/download/planlanan_sefer_sayilari.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "tramvay.getDurakMesafeleri",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/45d03ae3-f928-441f-bed3-e26c5edd9f42/download/tramvay-karsiyaka-durak-mesafeleri.csv",
+      "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/32930780-fd3a-4b9d-a1b5-a299440a1d6c/download/tramvay-konak-durak-mesafeleri-sag.csv",
+      "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/33480acc-873b-43e5-aa3d-2bd6d5fb2134/download/tramvay-konak-durak-mesafeleri-sol.csv",
+      "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/b29426e4-39ae-4b89-8bbd-be6104161fb7/download/tramvay-cigili-durak-mesafeleri.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "metro.getIstasyonList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/metro/istasyonlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "metro.getSeferSaatleri",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/metro/sefersaatleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "metro.getDurakMesafeleri",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/9a503344-25d5-4f34-8811-65e3108303ca/download/metro-durak-mesafeleri.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "izban.getTarife",
+    "arity": 4,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izban/tutarhesaplama/ARG0/ARG1/ARG2/ARG2"
+    ],
+    "err": null
+  },
+  {
+    "method": "izban.getIstasyonList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izban/istasyonlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "izban.getHareketSaatleri",
+    "arity": 2,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izban/sefersaatleri/ARG0/ARG1"
+    ],
+    "err": null
+  },
+  {
+    "method": "izban.getDurakMesafeleri",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/dataset/c40b5759-9394-41b0-a479-0e7c53e18072/resource/53ff5f4b-c514-43aa-a4cd-4a12e03976e1/download/izban-duraklar-arasi-mesafe.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "otopark.getList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/izum/otoparklar"
+    ],
+    "err": null
+  },
+  {
+    "method": "otopark.getUcretler",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?resource_id=b45d2e9f-f258-476e-a12d-d0ff62471ee0&limit=100&offset=0"
+    ],
+    "err": null
+  },
+  {
+    "method": "hizmet.getHizmetNoktaList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/izbbhizmetnoktalari"
+    ],
+    "err": null
+  },
+  {
+    "method": "vapur.getHareketSaatleri",
+    "arity": 3,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izdeniz/vapursaatleri/ARG0/ARG1/ARG2/0"
+    ],
+    "err": null
+  },
+  {
+    "method": "vapur.getCalismaGunleri",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izdeniz/gunler"
+    ],
+    "err": null
+  },
+  {
+    "method": "vapur.getHareketSaatleriByHat",
+    "arity": 2,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izdeniz/iskelesefersaatleri/ARG0/ARG1"
+    ],
+    "err": null
+  },
+  {
+    "method": "vapur.getIskeleList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/izdeniz/iskeleler"
+    ],
+    "err": null
+  },
+  {
+    "method": "vapur.getDetayList",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/dataset/87b38b23-4f73-4650-9d96-c72ad6ee73e3/resource/e6d7425a-694c-4f39-b452-4aade132635c/download/vapurdetay.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getEngelliOkullariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/engelliokullari"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getAnaokullarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/anaokullari"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getEtutMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/etutmerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getHalkEgitimList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/halkegitim"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getIlkokullarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/ilkokullar"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getKolejlerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/kolejler"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getLiselerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/liseler"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getMeslekLiseleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/meslekliseleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getOrtaokullarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/ortaokullar"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getSanatOkullariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/sanatokullari"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getUniversitelerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/universiteler"
+    ],
+    "err": null
+  },
+  {
+    "method": "egitim.getMilliEgitimList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/milliegitim"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getAcilYardimIstasyonlariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/acilyardimistasyonu"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getAileSagligiMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/ailesagligimerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getAgizDisSagligiMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/agizvedissagligimerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getAnaCocukSagligiMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/anacocuksagligimerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getDalMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/dalmerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getHastanelerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/hastaneler"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getKanMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/kanmerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getLaboratuvarlarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/laboratuvarlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getPolikliniklerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/poliklinikler"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getTipMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/tipmerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getToplumSagligiMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/toplumsagligimerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getVeremSavasDispanserleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/veremsavasdispanserleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "saglik.getVeterinerliklerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/veterinerlikler"
+    ],
+    "err": null
+  },
+  {
+    "method": "kutuphane.getKutuphanelerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/kutuphaneler"
+    ],
+    "err": null
+  },
+  {
+    "method": "kutuphane.getKulturMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/kulturmerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "kutuphane.getOperaVeBaleList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/operavebale"
+    ],
+    "err": null
+  },
+  {
+    "method": "kutuphane.getGaleriVeSalonlarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/galerivesalonlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "kutuphane.getSenfoniOrkestrasiList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/senfoniorkestrasi"
+    ],
+    "err": null
+  },
+  {
+    "method": "kutuphane.getSinemalarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/sinemalar"
+    ],
+    "err": null
+  },
+  {
+    "method": "kutuphane.getTiyatrolarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/tiyatrolar"
+    ],
+    "err": null
+  },
+  {
+    "method": "kutuphane.getMuzelerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/muzeler"
+    ],
+    "err": null
+  },
+  {
+    "method": "tarihi.getAntikKentlerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/antikkentler"
+    ],
+    "err": null
+  },
+  {
+    "method": "tarihi.getAntikKentYapilariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/antikkentyapilari"
+    ],
+    "err": null
+  },
+  {
+    "method": "tarihi.getKoskVeKonaklarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/koskvekonaklar"
+    ],
+    "err": null
+  },
+  {
+    "method": "tarihi.getKuleAnitHeykellerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/kuleanitveheykeller"
+    ],
+    "err": null
+  },
+  {
+    "method": "tarihi.getTarihiCarsiHanlarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihicarsivehanlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "tarihi.getTarihiSuYapilariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihisuyapilari"
+    ],
+    "err": null
+  },
+  {
+    "method": "tarihi.getTarihiYapilarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihiyapilar"
+    ],
+    "err": null
+  },
+  {
+    "method": "plaj.getPlajlarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/plajlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "plaj.getHamamlarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/hamamlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "plaj.getKaplicalarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/kaplicalar"
+    ],
+    "err": null
+  },
+  {
+    "method": "plaj.getFuarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/fuar"
+    ],
+    "err": null
+  },
+  {
+    "method": "tren.getTrenGarlariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/trengarlari"
+    ],
+    "err": null
+  },
+  {
+    "method": "tren.getHavaalaniList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/havaalani"
+    ],
+    "err": null
+  },
+  {
+    "method": "tren.getOtobusTerminalleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/otobusterminalleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "tren.getAracMuayeneIstasyonlariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/aracmuayeneistasyonlari"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getBankalarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/bankalar"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getBelediyelerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/belediyeler"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getBolgeMudurlukleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/bolgemudurlukleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getDefterdarliklarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/defterdarliklar"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getDerneklerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/dernekler"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getEvlendirmeDaireleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/evlendirmedaireleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getIlIlceMudurlukleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/ilveilcemudurlukleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getItfaiyeGruplariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/itfaiyegruplari"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getKonsolosluklarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/konsolosluklar"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getMeslekOdalariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/meslekodalari"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getNoterlerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/noterler"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getNufusMudurlukleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/nufusmudurlukleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getPttList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/ptt"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getTurizmDanismaList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/turizmdanisma"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getVergiDaireleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/vergidaireleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "kamu.getMaskematikNoktalariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/maskematiknoktalari"
+    ],
+    "err": null
+  },
+  {
+    "method": "sosyal.getAileDayanismaMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/ailedayanismamerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "sosyal.getCocukGenclikMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/cocukvegenclikmerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "sosyal.getCocukYuvalariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/cocukyuvalari"
+    ],
+    "err": null
+  },
+  {
+    "method": "sosyal.getHuzurevleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/huzurevleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "sosyal.getToplumMerkezleriList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/toplummerkezleri"
+    ],
+    "err": null
+  },
+  {
+    "method": "sosyal.getYetistirmeYurtlariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/yetistirmeyurtlari"
+    ],
+    "err": null
+  },
+  {
+    "method": "spor.getHipodromList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/hipodrom"
+    ],
+    "err": null
+  },
+  {
+    "method": "spor.getSporSalonlariList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/sporsalonlari"
+    ],
+    "err": null
+  },
+  {
+    "method": "spor.getStadyumlarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/stadyumlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "spor.getYuruyusYollari",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/dataset/48fa21a3-b286-40f2-a286-28aa9dc328df/resource/4896beb8-0139-4135-9475-d790c18bbb19/download/yuruyus-yollar.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "cografi.getAdaYarimadaList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/adayarimada"
+    ],
+    "err": null
+  },
+  {
+    "method": "cografi.getBurunlarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/burunlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "cografi.getDagTepeList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/dagtepe"
+    ],
+    "err": null
+  },
+  {
+    "method": "cografi.getGollerList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/goller"
+    ],
+    "err": null
+  },
+  {
+    "method": "cografi.getKorfezKoylarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/korfezvekoylar"
+    ],
+    "err": null
+  },
+  {
+    "method": "cografi.getNehirCaylarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/nehirvecaylar"
+    ],
+    "err": null
+  },
+  {
+    "method": "cografi.getOrmanlarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/ormanlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "cografi.getMeydanlarList",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/meydanlar"
+    ],
+    "err": null
+  },
+  {
+    "method": "iztek.getAskidaIzmirimKartIstatistik",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/iztek/askidaizmirimkart"
+    ],
+    "err": null
+  },
+  {
+    "method": "trafik.getKameraList",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/dataset/a5cda2f2-ccbd-4fac-a4bb-c691abff28f1/resource/b91cb15d-05c6-45b7-8a75-48e030aad368/download/trafikkameralari.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "trafik.getAnaArterHizVeSure",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?0=A&1=R&2=G&3=0&resource_id=a3bd880f-dfc6-4f65-bbfd-5fcc998268c3"
+    ],
+    "err": null
+  },
+  {
+    "method": "trafik.getIsikliYonlendirmePanolari",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?0=A&1=R&2=G&3=0&resource_id=c1bcea54-bdf6-417f-b807-6d695afed56f"
+    ],
+    "err": null
+  },
+  {
+    "method": "trafik.getAracSayimVerileri",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?0=A&1=R&2=G&3=0&resource_id=25866cc4-298a-4ee7-bfd3-719ea7f530b2"
+    ],
+    "err": null
+  },
+  {
+    "method": "izmirimkart.getDolumNoktalari",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/dataset/a0bb148a-f1f0-4a68-a534-4a273573d132/resource/7a3efbec-fa4f-4b1e-9f9a-ac28f3608b40/download/izmirimkart-dolum-noktalari.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "ckan.searchPackages",
+    "arity": 3,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/package_search?0=A&1=R&2=G&3=1&q=ARG0"
+    ],
+    "err": null
+  },
+  {
+    "method": "ckan.getPackage",
+    "arity": 2,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/package_show?id=ARG0"
+    ],
+    "err": null
+  },
+  {
+    "method": "ckan.listPackages",
+    "arity": 2,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/package_list?0=A&1=R&2=G&3=0"
+    ],
+    "err": null
+  },
+  {
+    "method": "ckan.query",
+    "arity": 1,
+    "urls": [],
+    "err": null
+  },
+  {
+    "method": "ckan.searchDatastore",
+    "arity": 3,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?0=A&1=R&2=G&3=1&resource_id=ARG0"
+    ],
+    "err": null
+  },
+  {
+    "method": "ckan.dumpDatastore",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/datastore/dump/ARG0?format=json"
+    ],
+    "err": null
+  },
+  {
+    "method": "ckan.listOrganizations",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/organization_list"
+    ],
+    "err": null
+  },
+  {
+    "method": "ckan.listGroups",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/group_list"
+    ],
+    "err": null
+  },
+  {
+    "method": "ckan.listTags",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/tag_list"
+    ],
+    "err": null
+  },
+  {
+    "method": "tuvalet.getAkilliTuvaletler",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?0=A&1=R&2=G&3=0&resource_id=d87de3c1-9bc0-4a8c-842a-90cd2a30d03a"
+    ],
+    "err": null
+  },
+  {
+    "method": "tuvalet.getModulerTuvaletler",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?0=A&1=R&2=G&3=0&resource_id=8f6e905d-3f76-45e5-b52a-b89be7d4631b"
+    ],
+    "err": null
+  },
+  {
+    "method": "tuvalet.dumpAkilliTuvaletler",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/datastore/dump/d87de3c1-9bc0-4a8c-842a-90cd2a30d03a?format=json"
+    ],
+    "err": null
+  },
+  {
+    "method": "tuvalet.dumpModulerTuvaletler",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/datastore/dump/8f6e905d-3f76-45e5-b52a-b89be7d4631b?format=json"
+    ],
+    "err": null
+  },
+  {
+    "method": "itfaiye.getGruplar",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/cbs/itfaiyegruplari"
+    ],
+    "err": null
+  },
+  {
+    "method": "itfaiye.getAcilMudahaleIstatistigi",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?0=A&1=R&2=G&3=0&resource_id=4b7a8da1-94ed-487f-8b7a-e13d40a5cd33"
+    ],
+    "err": null
+  },
+  {
+    "method": "itfaiye.getEgitimHizmetleri",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?0=A&1=R&2=G&3=0&resource_id=db592f6e-4694-470f-be03-64444fc0bb88"
+    ],
+    "err": null
+  },
+  {
+    "method": "itfaiye.dumpAcilMudahale",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/datastore/dump/4b7a8da1-94ed-487f-8b7a-e13d40a5cd33?format=json"
+    ],
+    "err": null
+  },
+  {
+    "method": "itfaiye.dumpEgitimHizmetleri",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/datastore/dump/db592f6e-4694-470f-be03-64444fc0bb88?format=json"
+    ],
+    "err": null
+  },
+  {
+    "method": "izum.getAnaArterHizVeSure",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?0=A&1=R&2=G&3=0&resource_id=a3bd880f-dfc6-4f65-bbfd-5fcc998268c3"
+    ],
+    "err": null
+  },
+  {
+    "method": "izum.getVmsPanolari",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?0=A&1=R&2=G&3=0&resource_id=c1bcea54-bdf6-417f-b807-6d695afed56f"
+    ],
+    "err": null
+  },
+  {
+    "method": "izum.getAracSayimVerileri",
+    "arity": 1,
+    "urls": [
+      "https://acikveri.bizizmir.com/api/3/action/datastore_search?0=A&1=R&2=G&3=0&resource_id=25866cc4-298a-4ee7-bfd3-719ea7f530b2"
+    ],
+    "err": null
+  },
+  {
+    "method": "izum.getOtoparklar",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/izum/otoparklar"
+    ],
+    "err": null
+  },
+  {
+    "method": "izum.getKameralar",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/dataset/a5cda2f2-ccbd-4fac-a4bb-c691abff28f1/resource/b91cb15d-05c6-45b7-8a75-48e030aad368/download/trafikkameralari.csv"
+    ],
+    "err": null
+  },
+  {
+    "method": "izum.dumpAnaArterHizVeSure",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/datastore/dump/a3bd880f-dfc6-4f65-bbfd-5fcc998268c3?format=json"
+    ],
+    "err": null
+  },
+  {
+    "method": "izum.dumpAracSayimVerileri",
+    "arity": 0,
+    "urls": [
+      "https://acikveri.bizizmir.com/datastore/dump/25866cc4-298a-4ee7-bfd3-719ea7f530b2?format=json"
+    ],
+    "err": null
+  },
+  {
+    "method": "turuncucember.getIsletmeler",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/turuncucember/isletmeler"
+    ],
+    "err": null
+  },
+  {
+    "method": "turuncucember.getIsletme",
+    "arity": 1,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/turuncucember/isletme/ARG0"
+    ],
+    "err": null
+  },
+  {
+    "method": "turuncucember.getSayilar",
+    "arity": 0,
+    "urls": [
+      "https://openapi.izmir.bel.tr/api/ibb/turuncucember/sayilar"
+    ],
+    "err": null
+  }
+]

@@ -17,20 +17,19 @@ async function main() {
     // ─────────────────────────────────────────────────────────────────
     try {
         console.log("\n🏞️ Baraj Doluluk Oranları:");
-        const barajlar = await api.izsu.getBarajDolulukOranlari();
+        const durum = await api.izsu.getBarajSuDurumu();
+        const barajlar = durum.data ?? [];
 
-        console.log(`Toplam ${barajlar.length} baraj/kuyu izleniyor.\n`);
+        console.log(`${durum.date} tarihinde ${barajlar.length} baraj izleniyor.\n`);
 
-        barajlar
-            .filter((b) => b.DolulukOrani > 0)
-            .sort((a, b) => b.DolulukOrani - a.DolulukOrani)
+        [...barajlar]
+            .sort((a, b) => b.occupancyRate - a.occupancyRate)
             .slice(0, 5)
             .forEach((baraj) => {
-                const dolulukBar = "█".repeat(Math.floor(baraj.DolulukOrani / 10)) +
-                    "░".repeat(10 - Math.floor(baraj.DolulukOrani / 10));
-                console.log(`💧 ${baraj.BarajKuyuAdi}`);
-                console.log(`   [${dolulukBar}] ${baraj.DolulukOrani.toFixed(1)}%`);
-                console.log(`   Su yüksekliği: ${baraj.SuYuksekligi} m`);
+                const dolu = Math.min(10, Math.floor(baraj.occupancyRate / 10));
+                console.log(`💧 ${baraj.damWellFacility.name}`);
+                console.log(`   [${"█".repeat(dolu)}${"░".repeat(10 - dolu)}] ${baraj.occupancyRate.toFixed(1)}%`);
+                console.log(`   Su seviyesi: ${baraj.waterLevel} m`);
                 console.log();
             });
     } catch (error) {
@@ -84,68 +83,23 @@ async function main() {
     }
 
     // ─────────────────────────────────────────────────────────────────
-    // Haftalık Su Analizi
+    // Tesisler ve Su Kalitesi
     // ─────────────────────────────────────────────────────────────────
     try {
-        console.log("\n\n🔬 Haftalık Su Analizi:");
-        const analiz = await api.izsu.getHaftalikSuAnalizi();
+        console.log("\n\n🔬 Tesisler ve Su Kalitesi:");
+        const tesisler = (await api.izsu.getBarajTesisleri()).data ?? [];
+        console.log(`Toplam ${tesisler.length} tesis.`);
 
-        if (analiz.TumAnalizler && analiz.TumAnalizler.length > 0) {
-            const sonAnaliz = analiz.TumAnalizler[0];
-            console.log(`Tarih: ${new Date(sonAnaliz.Tarih).toLocaleDateString("tr-TR")}`);
-            console.log(`Nokta: ${sonAnaliz.NoktaTanimi}\n`);
-
-            console.log("Analiz Sonuçları:");
-            sonAnaliz.analizSonuclari?.slice(0, 5).forEach((sonuc) => {
-                console.log(`   ${sonuc.ParametreAdi}: ${sonuc.ParametreDegeri} ${sonuc.Birim}`);
+        const tesis = tesisler.find((t) => t.showAnalysisStatus);
+        if (tesis) {
+            const rapor = await api.izsu.getSuKaliteRaporu(tesis.id);
+            console.log(`\n${tesis.name} (${rapor.analysisDate}):`);
+            rapor.data?.slice(0, 5).forEach((olcum) => {
+                console.log(`   ${olcum.waterQualityAnalysisParameter?.name}: ${olcum.treatedWater}`);
             });
         }
     } catch (error) {
-        console.error("Su analizi alınamadı:", error);
-    }
-
-    // ─────────────────────────────────────────────────────────────────
-    // Arıza Kaynaklı Kesintiler
-    // ─────────────────────────────────────────────────────────────────
-    try {
-        console.log("\n\n⚠️ Arıza Kaynaklı Su Kesintileri:");
-        const kesintiler = await api.izsu.getArizaKaynakliKesintiList();
-
-        if (kesintiler.length === 0) {
-            console.log("Şu anda aktif kesinti bulunmuyor. ✅");
-        } else {
-            console.log(`${kesintiler.length} aktif kesinti var.\n`);
-
-            kesintiler.slice(0, 3).forEach((kesinti) => {
-                console.log(`📍 ${kesinti.IlceAdi} - ${kesinti.Mahalleler}`);
-                console.log(`   Tarih: ${new Date(kesinti.KesintiTarihi).toLocaleDateString("tr-TR")}`);
-                console.log(`   Açıklama: ${kesinti.Aciklama}`);
-                console.log(`   Durum: ${kesinti.ArizaDurumu}`);
-                console.log();
-            });
-        }
-    } catch (error) {
-        console.error("Kesinti bilgileri alınamadı:", error);
-    }
-
-    // ─────────────────────────────────────────────────────────────────
-    // Baraj ve Kuyular
-    // ─────────────────────────────────────────────────────────────────
-    try {
-        console.log("\n🗺️ Baraj ve Kuyular:");
-        const kaynaklar = await api.izsu.getBarajVeKuyuList();
-
-        const barajlar = kaynaklar.filter((k) => k.TurAdi === "Baraj");
-        const kuyular = kaynaklar.filter((k) => k.TurAdi === "Kuyu");
-
-        console.log(`Toplam ${barajlar.length} baraj, ${kuyular.length} kuyu.\n`);
-
-        console.log("Barajlar:");
-        barajlar.slice(0, 5).forEach((b) => {
-            console.log(`   🏞️ ${b.Adi}`);
-        });
-    } catch (error) {
-        console.error("Baraj ve kuyu listesi alınamadı:", error);
+        console.error("Su kalitesi raporu alınamadı:", error);
     }
 
     // ─────────────────────────────────────────────────────────────────

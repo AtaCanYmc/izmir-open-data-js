@@ -1,0 +1,941 @@
+[
+ {
+  "url": "https://acikveri.bizizmir.com/api/3/action/datastore_search?resource_id=b45d2e9f-f258-476e-a12d-d0ff62471ee0&limit=100&offset=0",
+  "status": 200,
+  "ctype": "application/json;charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"help\": \"https://acikveri.bizizmir.com/api/3/action/help_sh"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/3712094a-ded4-40cf-ac94-2102eeb73cbc/resource/7b0edbda-350a-4240-b2c5-a4deb1b4bdfc/download/hava-kalitesi-olcum-istasyonlari.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 0.5,
+  "head": "﻿_id,BOLGE,ILCE,ISTASYON_ADI,ENLEM,BOYLAM\r\n1,6,ÇİĞLİ,�"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/48fa21a3-b286-40f2-a286-28aa9dc328df/resource/4896beb8-0139-4135-9475-d790c18bbb19/download/yuruyus-yollar.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 0.6,
+  "head": "PARKUR;YURUYUS;MESAFE;MINIMUM_YUKSEKLIK;MAKSIMUM_YUKSEKLIK;Z"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/87b38b23-4f73-4650-9d96-c72ad6ee73e3/resource/e6d7425a-694c-4f39-b452-4aade132635c/download/vapurdetay.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 0.5,
+  "head": "GEMI_ADI;GEMI_TIPI;YOLCU_KAPASITESI;ARAC_KAPASITESI;BISIKLET"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/a0bb148a-f1f0-4a68-a534-4a273573d132/resource/7a3efbec-fa4f-4b1e-9f9a-ac28f3608b40/download/izmirimkart-dolum-noktalari.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 0.5,
+  "head": "ADDRESS; LONGITUDE; LATITUDE\r\n1639 Sok. No:8/D   BAYRAKLI;27"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/a5cda2f2-ccbd-4fac-a4bb-c691abff28f1/resource/b91cb15d-05c6-45b7-8a75-48e030aad368/download/trafikkameralari.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 0.3,
+  "head": "ADI;ENLEM;BOYLAM\r\nTEPECIK KAVSAGI;38.42222492;27.15298285\r\nE"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/ace45290-413e-4786-82e4-d23fd56591b1/resource/2fc4d0cf-9628-43b7-95d3-df5742a95f02/download/planlanan_sefer_sayilari.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 0.6,
+  "head": "YIL;AY;IZMIR_METROSU;KARSIYAKA_TRAMVAYI_VE_���L�_TRAMVAYI;KO"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/32930780-fd3a-4b9d-a1b5-a299440a1d6c/download/tramvay-konak-durak-mesafeleri-sag.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 0.4,
+  "head": "ISTASYON_ID;ISTASYON_ADI;ISTASYON_SIRASI;MESAFE\r\n1;Fahrettin"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/33480acc-873b-43e5-aa3d-2bd6d5fb2134/download/tramvay-konak-durak-mesafeleri-sol.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 0.2,
+  "head": "ISTASYON_ID;ISTASYON_ADI;ISTASYON_SIRASI;MESAFE\r\n1;Halkapın"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/45d03ae3-f928-441f-bed3-e26c5edd9f42/download/tramvay-karsiyaka-durak-mesafeleri.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 0.2,
+  "head": "ISTASYON_ID;ISTASYON_ADI;ISTASYON_SIRASI;MESAFE\r\n1;ALAYBEY;0"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/9a503344-25d5-4f34-8811-65e3108303ca/download/metro-durak-mesafeleri.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 0.4,
+  "head": "\"ISTASYON_ID\",\"ISTASYON_ADI\",\"ISTASYON_SIRASI\",\"MESAFE\"\n\"1\","
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/b43d973e-8b98-4572-a944-dc39373ab7cb/resource/b29426e4-39ae-4b89-8bbd-be6104161fb7/download/tramvay-cigili-durak-mesafeleri.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 3.8,
+  "head": "\"ISTASYON_ID\",\"ISTASYON_ADI\",\"ISTASYON_SIRASI\",\"MESAFE\"\n\"1\","
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/c40b5759-9394-41b0-a479-0e7c53e18072/resource/53ff5f4b-c514-43aa-a4cd-4a12e03976e1/download/izban-duraklar-arasi-mesafe.csv",
+  "status": 200,
+  "ctype": "text/csv",
+  "secs": 0.2,
+  "head": "ISTASYON_ID;ISTASYON_ADI;ISTAYON_SIRASI;MESAFE\r\n1; Aliağa;4"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/dataset/f0964595-53e0-4b94-bf11-9423f8bb595e/resource/c228da75-adfd-422a-a480-2a4c7ffa7586/download/eshot-otobus-baglanti-tipleri.csv",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"Kod\":0,\"DataId\":null,\"Mesaj\":\"\",\"Data\":[{\"Id\":1.0,\"Adi\":\"M"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/datastore/dump/25866cc4-298a-4ee7-bfd3-719ea7f530b2?format=json",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 3.2,
+  "head": "{\n  \"fields\": [{\"type\":\"int\",\"id\":\"_id\"},{\"info\":{\"notes\":\"A"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/datastore/dump/4b7a8da1-94ed-487f-8b7a-e13d40a5cd33?format=json",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 17.1,
+  "head": "{\n  \"fields\": [{\"type\":\"int\",\"id\":\"_id\"},{\"info\":{\"notes\":\"M"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/datastore/dump/8f6e905d-3f76-45e5-b52a-b89be7d4631b?format=json",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.3,
+  "head": "{\n  \"fields\": [{\"type\":\"int\",\"id\":\"_id\"},{\"info\":{\"notes\":\"T"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/datastore/dump/a3bd880f-dfc6-4f65-bbfd-5fcc998268c3?format=json",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 2.1,
+  "head": "{\n  \"fields\": [{\"type\":\"int\",\"id\":\"_id\"},{\"type\":\"timestamp\""
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/datastore/dump/d87de3c1-9bc0-4a8c-842a-90cd2a30d03a?format=json",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.2,
+  "head": "{\n  \"fields\": [{\"type\":\"int\",\"id\":\"_id\"},{\"info\":{\"notes\":\"T"
+ },
+ {
+  "url": "https://acikveri.bizizmir.com/datastore/dump/db592f6e-4694-470f-be03-64444fc0bb88?format=json",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\n  \"fields\": [{\"type\":\"int\",\"id\":\"_id\"},{\"type\":\"numeric\",\""
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/acilyardimistasyonu",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.8,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":124,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/adayarimada",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":15,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/afetaciltoplanmaalani",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 14.3,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":2383,\"sayfa_numar"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/agizvedissagligimerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":14,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/ailedayanismamerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.3,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":2,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/ailesagligimerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 2.6,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":352,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/anacocuksagligimerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 2.0,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":21,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/anaokullari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 1.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":321,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/antikkentler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.8,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":36,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/antikkentyapilari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 1.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":78,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/aracmuayeneistasyonlari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":11,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/bankalar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 2.0,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":613,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/belediyeler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 6.2,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":1599,\"sayfa_numar"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/bolgemudurlukleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":53,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/burunlar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":9,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/cocukvegenclikmerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":15,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/cocukyuvalari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":1,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/dagtepe",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":9,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/dalmerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":78,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/defterdarliklar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.2,
+  "head": "{\"sayfadaki_kayitsayisi\":0,\"kayit_sayisi\":0,\"sayfa_numarasi\""
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/dernekler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":62,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/engelliokullari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.8,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":142,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/etutmerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":23,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/evlendirmedaireleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":23,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/fuar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":2,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/galerivesalonlar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.7,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":60,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/goller",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":9,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/halkegitim",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":38,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/hamamlar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":24,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/hastaneler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.6,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":80,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/havaalani",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":5,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/hipodrom",
+  "status": 404,
+  "secs": 0.2
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/huzurevleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.6,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":64,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/ilkokullar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 2.6,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":723,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/ilveilcemudurlukleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 1.0,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":192,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/itfaiyegruplari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.2,
+  "head": "{\"sayfadaki_kayitsayisi\":0,\"kayit_sayisi\":0,\"sayfa_numarasi\""
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/izbbhizmetnoktalari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 1.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":265,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/kanmerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 2.1,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":17,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/kaplicalar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":4,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/kolejler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 1.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":339,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/konsolosluklar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":58,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/korfezvekoylar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":17,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/koskvekonaklar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.6,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":49,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/kuleanitveheykeller",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.8,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":37,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/kulturmerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.6,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":68,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/kutuphaneler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.7,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":81,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/laboratuvarlar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":48,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/liseler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 1.3,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":246,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/maskematiknoktalari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.3,
+  "head": "{\"sayfadaki_kayitsayisi\":0,\"kayit_sayisi\":0,\"sayfa_numarasi\""
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/meslekliseleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.9,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":131,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/meslekodalari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 1.1,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":161,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/meydanlar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.7,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":96,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/milliegitim",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":28,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/muhtarliklar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 8.6,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":1297,\"sayfa_numar"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/muzeler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.9,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":77,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/nehirvecaylar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.3,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":7,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/noterler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.7,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":105,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/nufusmudurlukleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":30,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/operavebale",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":3,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/ormanlar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":15,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/ortaokullar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 2.2,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":544,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/otobusterminalleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":20,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/pazaryerleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 2.1,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":269,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/plajlar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":35,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/poliklinikler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":54,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/ptt",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.8,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":118,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/sanatokullari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":33,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/senfoniorkestrasi",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.3,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":1,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/sinemalar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":27,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/sporsalonlari",
+  "status": 404,
+  "secs": 0.1
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/stadyumlar",
+  "status": 404,
+  "secs": 0.1
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/taksiduraklari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 2.0,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":472,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihicarsivehanlar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 1.1,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":40,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihisuyapilari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.8,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":56,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihiyapilar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 4.0,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":201,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/tipmerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.8,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":78,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/tiyatrolar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":33,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/toplummerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":51,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/toplumsagligimerkezleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":23,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/trengarlari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":12,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/turizmdanisma",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.3,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":6,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/universiteler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":48,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/veremsavasdispanserleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":9,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/vergidaireleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.5,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":40,\"sayfa_numaras"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/veterinerlikler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 2.3,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":618,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/wizmirnetnoktalari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 1.7,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":454,\"sayfa_numara"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/yetistirmeyurtlari",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.3,
+  "head": "{\"sayfadaki_kayitsayisi\":10,\"kayit_sayisi\":5,\"sayfa_numarasi"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/cevre/havadegerleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "[{\"OlcumTarihi\":\"2026-12-17T00:00:00\",\"BolgeId\":6,\"OlcumDege"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/eczaneler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "[{\"LokasyonY\":\"27.197760\",\"LokasyonX\":\"38.425863\",\"Adi\":\"ALT"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/izum/otoparklar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 48.0,
+  "head": "[{\"status\":\"Closed\",\"openingHours\":{\"tuesday\":\"07:00 – 22:"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/kultursanat/etkinlikler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.2,
+  "head": "[{\"Tur\":\"SERGİ\",\"Id\":6835,\"Adi\":\"İzmir Mutfak Müzesinin T"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/nobetcieczaneler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "[{\"Tarih\":\"2026-12-20T08:00:00\",\"LokasyonY\":\"27.196828\",\"Lok"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/turuncucember/isletmeler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 1.0,
+  "head": "[{\"EklenmeTarihi\":\"2020-06-19T21:17:58\",\"LokasyonY\":\"26.7853"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/ibb/turuncucember/sayilar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.2,
+  "head": "{\"KabulEdilen\":483,\"IslemdeBekleyen\":2,\"BasvuruSayisi\":583,\""
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izban/istasyonlar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.6,
+  "head": "[{\"Boylam\":\"26.9669\",\"IstasyonId\":1,\"Enlem\":\"38.7889\",\"Istas"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izdeniz/gunler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "[{\"GunId\":1,\"Gun\":\"Pazartesi\"},{\"GunId\":2,\"Gun\":\"Salı\"},{\"G"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izdeniz/iskeleler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.4,
+  "head": "[{\"Enlem\":38.418611111111,\"AktifMi\":true,\"Boylam\":27.1258333"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izsu/arizakaynaklisukesintileri",
+  "status": 500,
+  "secs": 0.2
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izsu/barajdurum",
+  "status": 410,
+  "secs": 0.1
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izsu/barajsukaliteraporlari",
+  "status": 410,
+  "secs": 0.1
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izsu/barajvekuyular",
+  "status": 410,
+  "secs": 0.1
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izsu/cevreilcesuanalizleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.1,
+  "head": "[{\"Noktalar\":[],\"IlceKodu\":17,\"AnalizTarihi\":null,\"IlceAdi\":"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izsu/gunluksuuretimi",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.2,
+  "head": "{\"UretimTarihi\":\"2025-12-28T00:00:00\",\"BarajKuyuUretimleri\":"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izsu/haftaliksuanalizleri",
+  "status": 410,
+  "secs": 0.1
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izsu/subeler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.1,
+  "head": "[{\"AktifMi\":true,\"SubeAdresi\":\"CUMHURİYET BULVARI NO:16 KON"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izsu/vezneler",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.2,
+  "head": "[{\"VezneAdi\":\"KONAK -YENİ İŞLEM\",\"VezneAdresi\":\"Cumhuriye"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/iztek/askidaizmirimkart",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 1.3,
+  "head": "{\"ToplamOdenenTutar\":22394.2,\"AskidanAlinanKart\":386,\"Askida"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/izulas/bisim/istasyonlar",
+  "status": 503,
+  "secs": 0.2
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/metro/istasyonlar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.3,
+  "head": "[{\"Boylam\":27.2289,\"IstasyonId\":12,\"Adi\":\"Evka - 3\",\"Enlem\":"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/metro/sefersaatleri",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.2,
+  "head": "[{\"Sira\":1,\"BaslangicSaati\":\"06:00:00\",\"TarifeId\":1,\"BitisSa"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/tramvay/hatlar",
+  "status": 200,
+  "ctype": "application/json; charset=utf-8",
+  "secs": 0.2,
+  "head": "[{\"Aciklama\":\"Kara Tarafı\",\"Adi\":\"Fahrettin Altay - Halkap�"
+ },
+ {
+  "url": "https://openapi.izmir.bel.tr/api/tramvay/sefer",
+  "status": 404,
+  "secs": 0.1
+ },
+ {
+  "url": "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-baglantili-hatlar.csv",
+  "status": 206,
+  "ctype": "application/octet-stream",
+  "secs": 0.2,
+  "head": "BAGLANTI_TIP_ID;HAT_NO;HAT_ADI;GUZERGAH_ACIKLAMA;ACIKLAMA;HA"
+ },
+ {
+  "url": "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-duraklari.csv",
+  "status": 206,
+  "ctype": "application/octet-stream",
+  "secs": 0.1,
+  "head": "DURAK_ID;DURAK_ADI;ENLEM;BOYLAM;DURAKTAN_GECEN_HATLAR\r\n10005"
+ },
+ {
+  "url": "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-hareketsaatleri.csv",
+  "status": 206,
+  "ctype": "application/octet-stream",
+  "secs": 0.1,
+  "head": "HAT_NO;TARIFE_ID;GIDIS_SAATI;DONUS_SAATI;SIRA;GIDIS_ENGELLI_"
+ },
+ {
+  "url": "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-hat-guzergahlari.csv",
+  "status": 206,
+  "ctype": "application/octet-stream",
+  "secs": 0.1,
+  "head": "HAT_NO;YON;BOYLAM;ENLEM\r\n5;1;26.99;38.3921\r\n5;1;26.99;38.391"
+ },
+ {
+  "url": "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-hatlari.csv",
+  "status": 206,
+  "ctype": "application/octet-stream",
+  "secs": 0.2,
+  "head": "HAT_NO;HAT_ADI;GUZERGAH_ACIKLAMA;ACIKLAMA;HAT_BASLANGIC;HAT_"
+ }
+]

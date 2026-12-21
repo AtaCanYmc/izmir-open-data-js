@@ -51,12 +51,17 @@ export interface RequestOptions<T = unknown> {
     cache?: CacheMode;
 }
 
+/** Açık Veri API sorgu parametreleri. null/undefined değerler gönderilmez. */
+export type OpenDataParams = Record<string, string | number | boolean | null | undefined>;
+
 export interface CsvRequestOptions<T = unknown> extends RequestOptions<T>, CsvParseOptions {}
 
 export interface IzmirClientOptions {
     baseUrl?: string;
     ckanBaseUrl?: string;
     ckanDumpBaseUrl?: string;
+    /** Belediyenin yeni Açık Veri API'si (İZSU baraj, su kalitesi ve OData servisleri). Varsayılan: https://acikveriwapi.izmir.bel.tr/ */
+    openDataBaseUrl?: string;
     /** In-Memory TTL Cache (true: varsayılan 5dk, ayar objesi veya özel CacheProvider) */
     cache?: boolean | MemoryCacheOptions | CacheProvider;
     /** İstek yeniden deneme (retry) yapılandırması (true: varsayılan 3 deneme + jitter, false: kapalı) */
@@ -74,6 +79,8 @@ export interface IzmirClientOptions {
     /** İstek/yanıt/hata yaşam döngüsü kancaları. */
     interceptors?: IzmirInterceptors;
 }
+
+const DEFAULT_OPEN_DATA_BASE_URL = "https://acikveriwapi.izmir.bel.tr/";
 
 function isBrowserEnv(): boolean {
     return typeof window !== "undefined";
@@ -93,6 +100,7 @@ export class IzmirClient {
     private readonly baseUrl: string;
     private readonly ckanBaseUrl: string;
     private readonly ckanDumpBaseUrl: string;
+    private readonly openDataBaseUrl: string;
     private readonly cacheProvider?: CacheProvider;
     private readonly retryConfig?: boolean | RetryConfig;
     private readonly defaultTimeoutMs?: number;
@@ -111,6 +119,7 @@ export class IzmirClient {
             this.baseUrl = baseUrlOrOptions.baseUrl ?? "https://openapi.izmir.bel.tr/api/";
             this.ckanBaseUrl = baseUrlOrOptions.ckanBaseUrl ?? "https://acikveri.bizizmir.com/api/3/action/";
             this.ckanDumpBaseUrl = baseUrlOrOptions.ckanDumpBaseUrl ?? "https://acikveri.bizizmir.com/datastore/dump/";
+            this.openDataBaseUrl = baseUrlOrOptions.openDataBaseUrl ?? DEFAULT_OPEN_DATA_BASE_URL;
             this.retryConfig = baseUrlOrOptions.retry;
             this.defaultTimeoutMs = baseUrlOrOptions.timeoutMs;
             this.customFetch = baseUrlOrOptions.fetch;
@@ -132,6 +141,7 @@ export class IzmirClient {
             this.baseUrl = baseUrlOrOptions;
             this.ckanBaseUrl = ckanBaseUrl;
             this.ckanDumpBaseUrl = ckanDumpBaseUrl;
+            this.openDataBaseUrl = DEFAULT_OPEN_DATA_BASE_URL;
             this.browserTransport = "jsonp";
         }
     }
@@ -306,6 +316,48 @@ export class IzmirClient {
                 throw createHttpApiError(res, `API response error: ${res.status}`, url);
             }
             const data = await res.json();
+            return this.validateResponse<T>(data, url, options);
+        });
+    }
+
+    /**
+     * Belediyenin yeni Açık Veri API'sinden (acikveriwapi.izmir.bel.tr) JSON çeker.
+     * Sorgu parametreleri `params` ile verilir; `{ ok: false }` zarfı ApiError olarak fırlatılır.
+     */
+    async getOpenData<T = any>(path: string, params: OpenDataParams = {}, options?: RequestOptions<T>): Promise<T> {
+        const normalizedPath = path.startsWith("/") ? path.slice(1) : path;
+        if (
+            normalizedPath.includes("..") ||
+            /[?#]/.test(normalizedPath) ||
+            /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(normalizedPath)
+        ) {
+            throw new Error(`Geçersiz veya güvensiz istek yolu: ${path}`);
+        }
+        const query = new URLSearchParams();
+        for (const key of Object.keys(params).sort()) {
+            const value = params[key];
+            if (value !== null && value !== undefined) {
+                query.append(key, String(value));
+            }
+        }
+        const qs = query.toString();
+        const url = this.openDataBaseUrl + normalizedPath + (qs ? `?${qs}` : "");
+        const cacheKey = `OPENDATA:${url}`;
+
+        return this.runWithLifecycle({ url, operation: "get", cacheKey }, options, async () => {
+            const res = await this.fetchRaw(url, undefined, options);
+            if (!res.ok) {
+                throw createHttpApiError(res, `Açık Veri API response error: ${res.status}`, url);
+            }
+            const data = await res.json();
+            if (data && typeof data === "object" && (data as { ok?: unknown }).ok === false) {
+                const envelope = data as { statusCode?: unknown; errorMessage?: unknown };
+                const status =
+                    typeof envelope.statusCode === "number" && envelope.statusCode >= 400 && envelope.statusCode <= 599
+                        ? envelope.statusCode
+                        : 502;
+                throw new ApiError(String(envelope.errorMessage || "Açık Veri API hatası"), { status, url });
+            }
             return this.validateResponse<T>(data, url, options);
         });
     }

@@ -9,6 +9,7 @@ export function bisim(client: IzmirClient) {
          * İstasyonların konum, kapasite ve bisiklet sayılarını içeren web servisi.
          *
          * Kaynak: https://acikveri.bizizmir.com/dataset/bisim-istasyonlari
+         * @deprecated Servis HTTP 503 döndürüyor ve BİSİM istasyon veri seti güncel katalogda yer almıyor.
          */
         getIstasyonList() {
             return client.get<OnemliYerWrapper<BisimIstasyon>>("izulas/bisim/istasyonlar");

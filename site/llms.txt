@@ -36,8 +36,8 @@ const eczaneler = await api.eczaneler.getNobetciList();
 // ESHOT hatları
 const hatlar = await api.eshot.getHatlar();
 
-// BİSİM istasyonları
-const bisim = await api.bisim.getIstasyonList();
+// Baraj doluluk oranları
+const barajlar = await api.izsu.getBarajSuDurumu();
 
 // CKAN katalog araması ve Datastore sorgusu
 const paketler = await api.ckan.listPackages();

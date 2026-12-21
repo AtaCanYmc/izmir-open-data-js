@@ -80,12 +80,12 @@ npx izmir-cli get <dataset_id>
 
 ## Örnek Kullanımlar
 
-### 1. BİSİM İstasyonları
+### 1. Kütüphaneler
 
-İzmir genelindeki akıllı bisiklet istasyonlarını listelemek için:
+İzmir genelindeki kütüphanelerin konumlarını listelemek için:
 
 ```bash
-npx izmir-cli get cbs/bisimistasyon
+npx izmir-cli get cbs/kutuphaneler
 ```
 
 ### 2. Otopark Doluluk Oranları

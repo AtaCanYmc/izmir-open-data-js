@@ -82,6 +82,11 @@ describe("IzmirAPI endpoint route sozlesmeleri", () => {
         await api.izsu.getIzsuSubeList();
         await api.izsu.getIzsuVezneList();
         await api.izsu.getCevreIlceSuAnalizi();
+        await api.izsu.getBarajTesisleri();
+        await api.izsu.getBarajSuDurumu();
+        await api.izsu.getSuKaliteRaporu("c7623aa5-5e0d-4fa5-5f6e-08de4e88add2");
+        await api.izsu.getSuKaliteRaporuGruplu("c7623aa5-5e0d-4fa5-5f6e-08de4e88add2");
+        await api.izsu.getAskidaFaturaListesi();
         await api.iztek.getAskidaIzmirimKartIstatistik();
         await api.kamu.getBankalarList();
         await api.kamu.getBelediyelerList();

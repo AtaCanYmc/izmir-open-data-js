@@ -102,7 +102,7 @@ export function tramvay(client: IzmirClient) {
          * Tüm tramvay sefer bilgilerini içeren web servisi.
          *
          * Kaynak: https://openapi.izmir.bel.tr/api/tramvay/sefer
-         * @deprecated API'de henüz aktif değil (404 dönüyor)
+         * @deprecated Servis HTTP 404 döndürüyor. Hat bazlı sefer sıklıkları için `getSeferSiklikList(hatId)` kullanın.
          */
         getSeferList() {
             return client.get<TramvaySefer[]>("tramvay/sefer");
